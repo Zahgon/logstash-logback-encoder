@@ -19,21 +19,20 @@ import java.io.FilterOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 
-
 /**
  * A Proxy stream which acts as expected, that is it passes the method calls on
  * to the proxied stream and doesn't change which methods are being called (unlike
  * JDK {@link FilterOutputStream}).
- * 
+ *
  * <p>Note: This class is for internal use only and subject to backward incompatible change
  * at any time.
- * 
+ *
  * @author brenuart
  */
 public class ProxyOutputStream extends OutputStream {
 
     protected OutputStream delegate;
-    
+
     /**
      * Constructs a new ProxyOutputStream.
      *
@@ -43,104 +42,36 @@ public class ProxyOutputStream extends OutputStream {
         this.delegate = delegate;
     }
 
-    /**
-     * Invokes the delegate's <code>write(int)</code> method.
-     * 
-     * @param b the byte to write
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     public void write(final int b) throws IOException {
-        try {
-            assertStreamConnected().write(b);
-        } catch (final IOException e) {
-            handleIOException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the delegate's <code>write(byte[])</code> method.
-     * 
-     * @param b the bytes to write
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     public void write(final byte[] b) throws IOException {
-        try {
-            assertStreamConnected().write(b);
-        } catch (final IOException e) {
-            handleIOException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the delegate's <code>write(byte[])</code> method.
-     * 
-     * @param b the bytes to write
-     * @param off  The start offset
-     * @param len The number of bytes to write
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     public void write(final byte[] b, final int off, final int len) throws IOException {
-        try {
-            assertStreamConnected().write(b, off, len);
-        } catch (final IOException e) {
-            handleIOException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the delegate's <code>flush()</code> method.
-     * 
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     public void flush() throws IOException {
-        try {
-            assertStreamConnected().flush();
-        } catch (final IOException e) {
-            handleIOException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Invokes the delegate's <code>close()</code> method.
-     * 
-     * @throws IOException if an I/O error occurs
-     */
     @Override
     public void close() throws IOException {
-        try {
-            assertStreamConnected().close();
-        } catch (final IOException e) {
-            handleIOException(e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Handle any IOExceptions thrown.
-     * <p>
-     * This method provides a point to implement custom exception handling. The
-     * default behavior is to re-throw the exception.
-     * 
-     * @param e The IOException thrown
-     * @throws IOException if an I/O error occurs
-     */
+
     protected void handleIOException(final IOException e) throws IOException {
-        throw e;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Get the underlying OutputStream and assert it is connected.
-     * 
-     * @return the underlying OutputStream
-     * @throws IOException thrown when the stream is not connected
-     */
+
     protected OutputStream assertStreamConnected() throws IOException {
-        if (this.delegate == null) {
-            throw new IOException("Stream is not connected");
-        }
-        return this.delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

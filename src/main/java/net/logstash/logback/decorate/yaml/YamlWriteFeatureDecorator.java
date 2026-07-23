@@ -18,7 +18,6 @@ package net.logstash.logback.decorate.yaml;
 import net.logstash.logback.decorate.FeatureDecorator;
 import net.logstash.logback.decorate.JsonGeneratorDecorator;
 import net.logstash.logback.decorate.TokenStreamFactoryBuilderDecorator;
-
 import tools.jackson.dataformat.yaml.YAMLFactory;
 import tools.jackson.dataformat.yaml.YAMLFactoryBuilder;
 import tools.jackson.dataformat.yaml.YAMLWriteFeature;
@@ -26,9 +25,7 @@ import tools.jackson.dataformat.yaml.YAMLWriteFeature;
 /**
  * A {@link JsonGeneratorDecorator} that allows enabling/disabling of {@link YAMLWriteFeature} features.
  */
-public class YamlWriteFeatureDecorator
-        extends FeatureDecorator<YAMLFactoryBuilder, YAMLWriteFeature>
-        implements TokenStreamFactoryBuilderDecorator<YAMLFactory, YAMLFactoryBuilder> {
+public class YamlWriteFeatureDecorator extends FeatureDecorator<YAMLFactoryBuilder, YAMLWriteFeature> implements TokenStreamFactoryBuilderDecorator<YAMLFactory, YAMLFactoryBuilder> {
 
     public YamlWriteFeatureDecorator() {
         super(YAMLWriteFeature.class);
@@ -36,6 +33,6 @@ public class YamlWriteFeatureDecorator
 
     @Override
     protected YAMLFactoryBuilder configure(YAMLFactoryBuilder builder, YAMLWriteFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

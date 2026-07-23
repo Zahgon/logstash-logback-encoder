@@ -16,16 +16,13 @@
 package net.logstash.logback.composite.loggingevent;
 
 import java.util.function.Function;
-
 import net.logstash.logback.composite.AbstractSequenceJsonProvider;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
-
 
 public class SequenceJsonProvider extends AbstractSequenceJsonProvider<ILoggingEvent> {
 
     @Override
     protected Function<ILoggingEvent, Long> createNativeSequenceNumberFieldAccessor() {
-        return ILoggingEvent::getSequenceNumber;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,21 +16,19 @@
 package net.logstash.logback.composite.loggingevent;
 
 import net.logstash.logback.composite.UuidJsonProvider;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 
 /**
  * Outputs random UUID as field value.
  * Handy when you want to provide unique identifier for log lines.
- * 
+ *
  * @deprecated use {@link UuidJsonProvider} instead.
  */
 @Deprecated
 public class UuidProvider extends UuidJsonProvider<ILoggingEvent> {
-  
+
     @Override
     public void start() {
-        addWarn(this.getClass().getName() + " is deprecated, use " + UuidJsonProvider.class.getName() + " instead.");
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

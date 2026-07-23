@@ -22,7 +22,6 @@ import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Supplier;
 
-
 /**
  * Maintains a per-thread value created by the {@link Supplier} given to the constructor.
  *
@@ -61,8 +60,9 @@ public class ThreadLocalHolder<T> {
     /**
      * Collection of values assigned to each thread
      */
-    protected final Map<Long, HolderRef> threadValues = new ConcurrentHashMap<>(); /* visible for testing */
+    protected final Map<Long, HolderRef> threadValues = new ConcurrentHashMap<>();
 
+    /* visible for testing */
     /**
      * Reference to dead threads
      */
@@ -74,7 +74,6 @@ public class ThreadLocalHolder<T> {
      */
     private volatile boolean closed = false;
 
-
     /**
      * Create a new instance of the pool.
      *
@@ -84,90 +83,17 @@ public class ThreadLocalHolder<T> {
         this.factory = Objects.requireNonNull(factory);
     }
 
-
-    /**
-     * Get the value assigned to the current thread, creating a new one if none is assigned yet or the
-     * previous has been disposed.
-     *
-     * The value must be {@link #release()} to ensure proper life cycle before it can be {@link #acquire()}
-     * again.
-     *
-     * @return the value assigned to this thread
-     * @throws IllegalStateException if the value is already in use and {@link #release()} was not yet invoked.
-     */
     public final T acquire() {
-        Holder<T> holder = this.threadLocal.get();
-
-        if (holder.leased) {
-            throw new IllegalStateException("ThreadLocal value is already in use and not yet released.");
-        }
-
-        if (holder.value == null) {
-            holder.value = Objects.requireNonNull(createInstance());
-        }
-
-        holder.leased = true;
-        return holder.value;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Release the value and recycle it if possible.
-     *
-     * @throws IllegalStateException if the value was not previously {@link #acquire()}.
-     */
     public final void release() {
-        Holder<T> holder = this.threadLocal.get();
-
-        if (!holder.leased) {
-            throw new IllegalStateException("Invalid attempt at releasing a value that was not previously acquired.");
-        }
-        holder.leased = false;
-
-        /*
-         * Dispose value if it cannot be recycled
-         */
-        if (this.closed || !safelyRecycleInstance(holder.value)) {
-            disposeHolder(holder);
-        }
-
-        /*
-         * Dispose values assigned to threads that just died
-         */
-        processDeadThreads();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Close the holder and dispose all values.
-     * Threads are still able to {@link #acquire()} values after the holder is closed, but they will be disposed
-     * immediately when {@link #release()} instead of recycled.
-     */
     public void close() {
-        /*
-         * Indicate the holder so values released by running threads will be disposed
-         * immediately instead of being recycled.
-         */
-        this.closed = true;
-
-        /*
-         * Dispose value assigned to running threads.
-         * "inuse" values will be disposed by the owning thread when it releases it.
-         */
-        for (HolderRef holderRef: this.threadValues.values()) {
-            Holder<T> holder = holderRef.getHolder();
-            if (!holder.leased) {
-                disposeHolder(holder);
-            }
-        }
-        this.threadValues.clear();
-
-        /*
-         * Dispose values assigned to threads that just died
-         */
-        processDeadThreads();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Create a new {@link Holder} and keep track of the asking thread for clearing when the thread
@@ -189,12 +115,8 @@ public class ThreadLocalHolder<T> {
          * See https://github.com/logfellow/logstash-logback-encoder/issues/722#issuecomment-1107836944 for more
          * information.
          */
-        return threadValues.computeIfAbsent(
-                threadId,
-                ignore -> new HolderRef(currentThread, new Holder<>(), deadThreads))
-                .holder;
+        return threadValues.computeIfAbsent(threadId, ignore -> new HolderRef(currentThread, new Holder<>(), deadThreads)).holder;
     }
-
 
     /**
      * Dispose values of dead threads
@@ -203,47 +125,27 @@ public class ThreadLocalHolder<T> {
     private void processDeadThreads() {
         // Note:
         //   ReferenceQueue#poll is thread safe and doesn't block when empty.
-
         HolderRef ref = (HolderRef) deadThreads.poll();
         while (ref != null) {
             Holder<T> holder = ref.getHolder();
             disposeHolder(holder);
             threadValues.remove(ref.getThreadId());
-
             ref = (HolderRef) deadThreads.poll();
         }
     }
-
 
     private void disposeHolder(Holder<T> holder) {
         safelyDisposeInstance(holder.value);
         holder.value = null;
     }
 
-
-    /**
-     * Create a new object instance (must be non-null).
-     * Sub-classes may override this method to implement their own custom logic if needed.
-     *
-     * @return a new object instance
-     */
     protected T createInstance() {
-        return this.factory.get();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Dispose the object instance by calling its life cycle methods.
-     * Sub-classes may override this method if they wish to implement their own custom logic.
-     *
-     * @param instance the instance to dispose
-     */
     protected void disposeInstance(T instance) {
-        if (instance instanceof Lifecycle) {
-            ((Lifecycle) instance).dispose();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Safely dispose the given instance, ignoring any exception that may be thrown.
@@ -258,22 +160,9 @@ public class ThreadLocalHolder<T> {
         }
     }
 
-
-    /**
-     * Recycle the instance before returning it to the pool.
-     * Sub-classes may override this method if they wish to implement their own custom logic.
-     *
-     * @param instance the instance to recycle
-     * @return {@code true} if the instance can be recycled and returned to the pool, {@code false} if not.
-     */
     protected boolean recycleInstance(T instance) {
-        if (instance instanceof Lifecycle) {
-            return ((Lifecycle) instance).recycle();
-        } else {
-            return true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Safely call {@link ThreadLocalHolder#recycleInstance(Object)}, ignoring exceptions but returning
@@ -290,31 +179,20 @@ public class ThreadLocalHolder<T> {
         }
     }
 
-
     /**
      * Optional interface that pooled instances may implement if they wish to be notified of
      * life cycle events.
      */
     public interface Lifecycle {
-        /**
-         * Indicate whether the instance can be recycled and returned to the pool and perform
-         * the necessary recycling tasks.
-         *
-         * @return {@code true} if the instance can be returned to the pool, {@code false} if
-         *         it must be disposed instead.
-         */
+
         default boolean recycle() {
-            return true;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Dispose the instance and free allocated resources.
-         */
         default void dispose() {
-            // noop
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-
 
     /**
      * Holds the value assigned to a thread together with its "inuse" state.
@@ -323,6 +201,7 @@ public class ThreadLocalHolder<T> {
      * and prevent it from being garbage collected.
      */
     private static class Holder<T> {
+
         /**
          * Reference to the thread local instance.
          * May be null if none is already assigned or when the previous is disposed.
@@ -337,14 +216,15 @@ public class ThreadLocalHolder<T> {
         private boolean leased;
     }
 
-
     /**
      * A {@link WeakReference} to a thread with the {@link Holder} assigned to it.
      * Used to detect the death of a thread and dispose the associated value.
      */
     /* visible for testing */
     protected class HolderRef extends WeakReference<Thread> {
+
         private final Holder<T> holder;
+
         private final long threadId;
 
         HolderRef(Thread owningThread, Holder<T> holder, ReferenceQueue<Thread> referenceQueue) {
@@ -354,11 +234,11 @@ public class ThreadLocalHolder<T> {
         }
 
         public Holder<T> getHolder() {
-            return this.holder;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public long getThreadId() {
-            return this.threadId;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 }

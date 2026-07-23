@@ -33,18 +33,17 @@ public class RandomDestinationConnectionStrategy extends DestinationConnectionSt
      * random int number.
      */
     private final UnaryOperator<Integer> randomSupplier;
-    
-    
+
     public RandomDestinationConnectionStrategy() {
         this(bound -> ThreadLocalRandom.current().nextInt(bound));
     }
-    
+
     public RandomDestinationConnectionStrategy(UnaryOperator<Integer> randomSupplier) {
         this.randomSupplier = Objects.requireNonNull(randomSupplier);
     }
-    
+
     @Override
     public int selectNextDestinationIndex(int previousDestinationIndex, int numDestinations) {
-        return randomSupplier.apply(numDestinations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

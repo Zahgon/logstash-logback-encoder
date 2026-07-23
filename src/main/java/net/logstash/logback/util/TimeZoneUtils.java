@@ -23,34 +23,8 @@ public class TimeZoneUtils {
     private TimeZoneUtils() {
         // utility class
     }
-    
-    
-    /**
-     * Parse a string into the corresponding {@link TimeZone} using the format described by
-     * {@link TimeZone#getTimeZone(String)}.
-     * 
-     * <p>The value of the {@code timeZone} can be any string accepted by java's {@link TimeZone#getTimeZone(String)}
-     * method. For example "America/Los_Angeles" or "GMT+10".
-     * 
-     * @param str the string to parse into a valid {@link TimeZone}.
-     * @return the {@link TimeZone} corresponding to the input string
-     * @throws IllegalArgumentException thrown when the string is not a valid TimeZone textual
-     *                                  representation.
-     */
+
     public static TimeZone parseTimeZone(String str) {
-        TimeZone tz = TimeZone.getTimeZone(Objects.requireNonNull(str));
-        
-        /*
-         * Instead of throwing an exception when it fails to parse the string into a valid
-         * TimeZone, getTimeZone() returns a TimeZone with id "GMT".
-         * 
-         * If the returned TimeZone is GMT but the input string is not, then the input string
-         * was not a valid time zone representation.
-         */
-        if ("GMT".equals(tz.getID()) && !"GMT".equals(str)) {
-            throw new IllegalArgumentException("Invalid TimeZone value (was '" + str + "')");
-        }
-        
-        return tz;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

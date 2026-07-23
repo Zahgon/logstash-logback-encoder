@@ -20,7 +20,7 @@ import ch.qos.logback.core.Appender;
 
 /**
  * Implementation of {@link AppenderListener} for {@link IAccessEvent}s that does nothing.
- * 
+ *
  * @deprecated Replaced by default methods in interface.
  */
 @Deprecated
@@ -28,17 +28,21 @@ public class AccessEventAppenderListenerImpl implements AppenderListener<IAccess
 
     @Override
     public void appenderStarted(Appender<IAccessEvent> appender) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appenderStopped(Appender<IAccessEvent> appender) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventAppended(Appender<IAccessEvent> appender, IAccessEvent event, long durationInNanos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventAppendFailed(Appender<IAccessEvent> appender, IAccessEvent event, Throwable reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

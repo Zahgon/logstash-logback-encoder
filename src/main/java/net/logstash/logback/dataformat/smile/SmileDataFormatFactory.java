@@ -18,7 +18,6 @@ package net.logstash.logback.dataformat.smile;
 import net.logstash.logback.dataformat.DataFormatFactory;
 import net.logstash.logback.decorate.TokenStreamFactoryFeatureDecorator;
 import net.logstash.logback.decorate.smile.SmileWriteFeatureDecorator;
-
 import tools.jackson.core.StreamWriteFeature;
 import tools.jackson.core.TokenStreamFactory;
 import tools.jackson.dataformat.smile.SmileFactory;
@@ -36,30 +35,16 @@ public class SmileDataFormatFactory implements DataFormatFactory<SmileFactory, S
 
     @Override
     public String getName() {
-        return SMILE;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SmileFactoryBuilder createTokenStreamFactoryBuilder() {
-        return SmileFactory.builder()
-                /*
-                 * When SmileGenerator is flushed, flush the internal buffer to the underlying outputStream,
-                 * but don't flush the underlying outputStream.
-                 *
-                 * This allows some streaming optimizations when using an encoder.
-                 *
-                 * The encoder generally determines when the stream should be flushed
-                 * by an 'immediateFlush' property.
-                 *
-                 * The 'immediateFlush' property of the encoder can be set to false
-                 * when the appender performs the flushes at appropriate times
-                 * (such as the end of a batch in the AbstractLogstashTcpSocketAppender).
-                 */
-                .disable(StreamWriteFeature.FLUSH_PASSED_TO_STREAM);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SmileMapper.Builder createMapperBuilder(SmileFactory factory) {
-        return SmileMapper.builder(factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -17,18 +17,17 @@ package net.logstash.logback.composite.loggingevent;
 
 import net.logstash.logback.composite.AbstractThreadNameJsonProvider;
 import net.logstash.logback.composite.JsonProvider;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 
 /**
  * {@link JsonProvider} producing a single JSON field with the {@link ILoggingEvent#getThreadName()}.
- * 
+ *
  * @author brenuart
  */
 public class LoggingEventThreadNameJsonProvider extends AbstractThreadNameJsonProvider<ILoggingEvent> {
 
     @Override
     protected String getThreadName(ILoggingEvent event) {
-        return event.getThreadName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

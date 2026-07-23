@@ -16,277 +16,241 @@
 package net.logstash.logback.encoder;
 
 import java.util.List;
-
 import net.logstash.logback.LogstashFormatter;
 import net.logstash.logback.composite.AbstractCompositeJsonFormatter;
 import net.logstash.logback.composite.JsonProvider;
 import net.logstash.logback.composite.JsonProviders;
 import net.logstash.logback.composite.loggingevent.mdc.MdcEntryWriter;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.pattern.ThrowableHandlingConverter;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 
 public class LogstashEncoder extends LoggingEventCompositeJsonEncoder {
-    
+
     @Override
     protected AbstractCompositeJsonFormatter<ILoggingEvent> createFormatter() {
-        return new LogstashFormatter(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected LogstashFormatter getFormatter() {
-        return (LogstashFormatter) super.getFormatter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void addProvider(JsonProvider<ILoggingEvent> provider) {
-        getFormatter().addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isIncludeCallerData() {
-        return getFormatter().isIncludeCallerData();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setIncludeCallerData(boolean includeCallerData) {
-        getFormatter().setIncludeCallerData(includeCallerData);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setCustomFields(String customFields) {
-        getFormatter().setCustomFieldsFromString(customFields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getCustomFields() {
-        return getFormatter().getCustomFieldsAsString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public LogstashFieldNames getFieldNames() {
-        return getFormatter().getFieldNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        getFormatter().setFieldNames(fieldNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getShortenedLoggerNameLength() {
-        return getFormatter().getShortenedLoggerNameLength();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setShortenedLoggerNameLength(int length) {
-        getFormatter().setShortenedLoggerNameLength(length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isIncludeMdc() {
-        return getFormatter().isIncludeMdc();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setIncludeMdc(boolean includeMdc) {
-        getFormatter().setIncludeMdc(includeMdc);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public List<String> getIncludeMdcKeyNames() {
-        return getFormatter().getIncludeMdcKeyNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIncludeMdcKeyName(String includedMdcKeyName) {
-        getFormatter().addIncludeMdcKeyName(includedMdcKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeMdcKeyNames(List<String> includeMdcKeyNames) {
-        getFormatter().setIncludeMdcKeyNames(includeMdcKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludeMdcKeyNames() {
-        return getFormatter().getExcludeMdcKeyNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addExcludeMdcKeyName(String excludedMdcKeyName) {
-        getFormatter().addExcludeMdcKeyName(excludedMdcKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExcludeMdcKeyNames(List<String> excludeMdcKeyNames) {
-        getFormatter().setExcludeMdcKeyNames(excludeMdcKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addMdcKeyFieldName(String mdcKeyFieldName) {
-        getFormatter().addMdcKeyFieldName(mdcKeyFieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<MdcEntryWriter> getMdcEntryWriters() {
-        return getFormatter().getMdcEntryWriters();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addMdcEntryWriter(MdcEntryWriter mdcEntryWriter) {
-        getFormatter().addMdcEntryWriter(mdcEntryWriter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeKeyValuePairs() {
-        return getFormatter().isIncludeKeyValuePairs();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeKeyValuePairs(boolean includeKeyValuePairs) {
-        getFormatter().setIncludeKeyValuePairs(includeKeyValuePairs);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIncludeKeyValueKeyName(String includedKeyValueKeyName) {
-        getFormatter().addIncludeKeyValueKeyName(includedKeyValueKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getIncludeKeyValueKeyNames() {
-        return getFormatter().getIncludeKeyValueKeyNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeKeyValueKeyNames(List<String> includeKeyValueKeyNames) {
-        getFormatter().setIncludeKeyValueKeyNames(includeKeyValueKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addExcludeKeyValueKeyName(String excludedKeyValueKeyName) {
-        getFormatter().addExcludeKeyValueKeyName(excludedKeyValueKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludeKeyValueKeyNames() {
-        return getFormatter().getExcludeKeyValueKeyNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExcludeKeyValueKeyNames(List<String> excludedKeyValueKeyNames) {
-        getFormatter().setExcludeKeyValueKeyNames(excludedKeyValueKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addKeyValueKeyFieldName(String keyValueKeyFieldName) {
-        getFormatter().addKeyValueKeyFieldName(keyValueKeyFieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeTags() {
-        return getFormatter().isIncludeTags();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeTags(boolean includeTags) {
-        getFormatter().setIncludeTags(includeTags);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeContext() {
-        return getFormatter().isIncludeContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setIncludeContext(boolean includeContext) {
-        getFormatter().setIncludeContext(includeContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isIncludeStructuredArguments() {
-        return getFormatter().isIncludeStructuredArguments();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeStructuredArguments(boolean includeStructuredArguments) {
-        getFormatter().setIncludeStructuredArguments(includeStructuredArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isIncludeNonStructuredArguments() {
-        return getFormatter().isIncludeNonStructuredArguments();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeNonStructuredArguments(boolean includeNonStructuredArguments) {
-        getFormatter().setIncludeNonStructuredArguments(includeNonStructuredArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getNonStructuredArgumentsFieldPrefix() {
-        return getFormatter().getNonStructuredArgumentsFieldPrefix();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNonStructuredArgumentsFieldPrefix(String nonStructuredArgumentsFieldPrefix) {
-        getFormatter().setNonStructuredArgumentsFieldPrefix(nonStructuredArgumentsFieldPrefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public ThrowableHandlingConverter getThrowableConverter() {
-        return getFormatter().getThrowableConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThrowableConverter(ThrowableHandlingConverter throwableConverter) {
-        getFormatter().setThrowableConverter(throwableConverter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteStackTraceAsArray() {
-        return getFormatter().isWriteStackTraceAsArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWriteStackTraceAsArray(boolean writeStackTraceAsArray) {
-        this.getFormatter().setWriteStackTraceAsArray(writeStackTraceAsArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimeZone() {
-        return getFormatter().getTimeZone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimeZone(String timeZoneId) {
-        getFormatter().setTimeZone(timeZoneId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getTimestampPattern() {
-        return getFormatter().getTimestampPattern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setTimestampPattern(String pattern) {
-        getFormatter().setTimestampPattern(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVersion() {
-        return getFormatter().getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setVersion(String version) {
-        getFormatter().setVersion(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteVersionAsInteger() {
-        return getFormatter().isWriteVersionAsInteger();
-    }
-    public void setWriteVersionAsInteger(boolean writeVersionAsInteger) {
-        getFormatter().setWriteVersionAsInteger(writeVersionAsInteger);
-    }
-    
-    /**
-     * Write the message as a JSON array by splitting the message text using the specified regex.
-     *
-     * @return The regex used to split the message text
-     */
-    public String getMessageSplitRegex() {
-        return getFormatter().getMessageSplitRegex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write the message as a JSON array by splitting the message text using the specified regex.
-     *
-     * <p>The allowed values are:
-     * <ul>
-     *     <li>Null/Empty : Disable message splitting. This is also the default behavior.</li>
-     *     <li>Any valid regex : Use the specified regex.</li>
-     *     <li>{@code SYSTEM} : Use the system-default line separator.</li>
-     *     <li>{@code UNIX} : Use {@code \n}.</li>
-     *     <li>{@code WINDOWS} : Use {@code \r\n}.</li>
-     * </ul>
-     * 
-     * <p>For example, if this parameter is set to the regex {@code #+}, then the logging statement:
-     * <pre>
-     * log.info("First line##Second line###Third line")
-     * </pre>
-     * will produce:
-     * <pre>
-     * {
-     *     ...
-     *     "message": [
-     *         "First line",
-     *         "Second line",
-     *         "Third line"
-     *     ],
-     *     ...
-     * }
-     * </pre>
-     *
-     * @param messageSplitRegex The regex used to split the message text
-     */
-    public void setMessageSplitRegex(String messageSplitRegex) {
-        getFormatter().setMessageSplitRegex(messageSplitRegex);
+    public void setWriteVersionAsInteger(boolean writeVersionAsInteger) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
+
+    public String getMessageSplitRegex() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public void setMessageSplitRegex(String messageSplitRegex) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     @Override
     public void setProviders(JsonProviders<ILoggingEvent> jsonProviders) {
-        throw new IllegalArgumentException("Using the <providers> configuration property is not allowed. Use <provider> instead to register additional " + JsonProvider.class.getSimpleName() + ".");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

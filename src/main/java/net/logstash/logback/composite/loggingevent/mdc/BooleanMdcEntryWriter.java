@@ -24,16 +24,6 @@ public class BooleanMdcEntryWriter implements MdcEntryWriter {
 
     @Override
     public boolean writeMdcEntry(JsonGenerator generator, String fieldName, String mdcKey, String mdcValue) {
-        if ("true".equalsIgnoreCase(mdcValue)) {
-            generator.writeBooleanProperty(fieldName, true);
-            return true;
-        }
-        if ("false".equalsIgnoreCase(mdcValue)) {
-            generator.writeBooleanProperty(fieldName, false);
-            return true;
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

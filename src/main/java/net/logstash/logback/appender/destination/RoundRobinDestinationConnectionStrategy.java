@@ -15,7 +15,6 @@
  */
 package net.logstash.logback.appender.destination;
 
-
 /**
  * This strategy attempts connections to the destination in round robin order.
  * If a connection fails, the next destination is attempted.
@@ -32,7 +31,6 @@ public class RoundRobinDestinationConnectionStrategy extends DestinationConnecti
 
     @Override
     public int selectNextDestinationIndex(int previousDestinationIndex, int numDestinations) {
-        return nextDestinationIndex++ % numDestinations;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

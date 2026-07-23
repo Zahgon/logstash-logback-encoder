@@ -16,18 +16,16 @@
 package net.logstash.logback.composite.loggingevent;
 
 import java.util.regex.Pattern;
-
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.encoder.SeparatorParser;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import tools.jackson.core.JsonGenerator;
 
 public class MessageJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> implements FieldNamesAware<LogstashFieldNames> {
-    
+
     public static final String FIELD_MESSAGE = "message";
 
     private Pattern messageSplitPattern = null;
@@ -38,63 +36,19 @@ public class MessageJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        if (messageSplitPattern != null) {
-            String[] multiLineMessage = messageSplitPattern.split(event.getFormattedMessage());
-            JsonWritingUtils.writeStringArrayField(generator, getFieldName(), multiLineMessage);
-        } else {
-            JsonWritingUtils.writeStringField(generator, getFieldName(), event.getFormattedMessage());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write the message as a JSON array by splitting the message text using the specified regex.
-     *
-     * @return The regex used to split the message text
-     */
     public String getMessageSplitRegex() {
-        return messageSplitPattern != null ? messageSplitPattern.pattern() : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write the message as a JSON array by splitting the message text using the specified regex.
-     *
-     * <p>The allowed values are:
-     * <ul>
-     *     <li>Null/Empty : Disable message splitting. This is also the default behavior.</li>
-     *     <li>Any valid regex : Use the specified regex.</li>
-     *     <li>{@code SYSTEM} : Use the system-default line separator.</li>
-     *     <li>{@code UNIX} : Use {@code \n}.</li>
-     *     <li>{@code WINDOWS} : Use {@code \r\n}.</li>
-     * </ul>
-     * 
-     * For example, if this parameter is set to the regex {@code #+}, then the logging statement:
-     * 
-     * <pre>
-     * log.info("First line##Second line###Third line")
-     * </pre>
-     * 
-     * will produce:
-     * <pre>
-     * {
-     *     ...
-     *     "message": [
-     *         "First line",
-     *         "Second line",
-     *         "Third line"
-     *     ],
-     *     ...
-     * }
-     * </pre>
-     *
-     * @param messageSplitRegex The regex used to split the message text
-     */
     public void setMessageSplitRegex(String messageSplitRegex) {
-        String parsedMessageSplitRegex = SeparatorParser.parseSeparator(messageSplitRegex);
-        this.messageSplitPattern = parsedMessageSplitRegex != null ? Pattern.compile(parsedMessageSplitRegex) : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

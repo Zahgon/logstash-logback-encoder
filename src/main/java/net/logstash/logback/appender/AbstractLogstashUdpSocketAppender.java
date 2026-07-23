@@ -21,9 +21,7 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-
 import net.logstash.logback.appender.listener.AppenderListener;
-
 import ch.qos.logback.core.Layout;
 import ch.qos.logback.core.net.SyslogAppenderBase;
 import ch.qos.logback.core.net.SyslogOutputStream;
@@ -44,128 +42,79 @@ public class AbstractLogstashUdpSocketAppender<Event extends DeferredProcessingA
     private SyslogOutputStream syslogOutputStream;
 
     public AbstractLogstashUdpSocketAppender() {
-        setFacility("NEWS"); // NOTE: this value is never used
+        // NOTE: this value is never used
+        setFacility("NEWS");
     }
-    
+
     @Override
     public void start() {
-        if (layout == null) {
-            addError("No layout was configured. Use <layout> to specify the fully qualified class name of the layout to use");
-            return;
-        }
-
-        super.start();
-        if (isStarted()) {
-            getLayout().start();
-            fireAppenderStarted();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void stop() {
-        super.stop();
-        getLayout().stop();
-        fireAppenderStopped();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Layout<Event> buildLayout() {
-        layout.setContext(getContext());
-        return layout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected void append(Event eventObject) {
-        if (!isStarted()) {
-            return;
-        }
-        long startTime = System.nanoTime();
-        try {
-            /*
-             * This is a cut-and-paste of SyslogAppenderBase.append(E)
-             * so that we can fire the appropriate event.
-             */
-            String msg = getLayout().doLayout(eventObject);
-            if (msg == null) {
-                return;
-            }
-            if (msg.length() > getMaxMessageSize()) {
-                msg = msg.substring(0, getMaxMessageSize());
-            }
-            syslogOutputStream.write(msg.getBytes(getCharset()));
-            syslogOutputStream.flush();
-            postProcess(eventObject, syslogOutputStream);
-            
-            fireEventAppended(eventObject, System.nanoTime() - startTime);
-        } catch (IOException ioe) {
-            addError("Failed to send diagram to " + getSyslogHost(), ioe);
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-            fireEventAppendFailed(eventObject, ioe);
-        }
-    }
-    
     protected void fireAppenderStarted() {
-        for (AppenderListener<Event> listener : listeners) {
-            listener.appenderStarted(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected void fireAppenderStopped() {
-        for (AppenderListener<Event> listener : listeners) {
-            listener.appenderStopped(this);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected void fireEventAppended(Event event, long durationInNanos) {
-        for (AppenderListener<Event> listener : listeners) {
-            listener.eventAppended(this, event, durationInNanos);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected void fireEventAppendFailed(Event event, Throwable reason) {
-        for (AppenderListener<Event> listener : listeners) {
-            listener.eventAppendFailed(this, event, reason);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public int getSeverityForEvent(Object eventObject) {
-        return 0; // NOTE: this value is never used
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getHost() {
-        return getSyslogHost();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Just an alias for syslogHost (since that name doesn't make much sense here)
-     * 
-     * @param host the name of the the host where log output should go
-     */
+
     public void setHost(String host) {
-        setSyslogHost(host);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Layout<Event> getLayout() {
-        return layout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setLayout(Layout<Event> layout) {
-        this.layout = Objects.requireNonNull(layout, "layout must not be null");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addListener(AppenderListener<Event> listener) {
-        this.listeners.add(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void removeListener(AppenderListener<Event> listener) {
-        this.listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public SyslogOutputStream createOutputStream() throws UnknownHostException, SocketException {
-        this.syslogOutputStream = new SyslogOutputStream(this.getHost(), this.getPort());
-        return this.syslogOutputStream;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

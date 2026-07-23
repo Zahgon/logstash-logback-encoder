@@ -39,8 +39,6 @@ import ch.qos.logback.core.spi.LifeCycle;
  *             </roundRobin>
  *         </connectionStrategy>
  * }
- *
- *
  */
 public class DelegateDestinationConnectionStrategy extends ContextAwareBase implements DestinationConnectionStrategy, LifeCycle {
 
@@ -50,52 +48,49 @@ public class DelegateDestinationConnectionStrategy extends ContextAwareBase impl
 
     @Override
     public int selectNextDestinationIndex(int previousDestinationIndex, int numDestinations) {
-        return delegate.selectNextDestinationIndex(previousDestinationIndex, numDestinations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectSuccess(long connectionStartTimeInMillis, int connectedDestinationIndex, int numDestinations) {
-        delegate.connectSuccess(connectionStartTimeInMillis, connectedDestinationIndex, numDestinations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectFailed(long connectionStartTimeInMillis, int failedDestinationIndex, int numDestinations) {
-        delegate.connectFailed(connectionStartTimeInMillis, failedDestinationIndex, numDestinations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean shouldReconnect(long currentTimeInMillis, int currentDestinationIndex, int numDestinations) {
-        return delegate.shouldReconnect(currentTimeInMillis, currentDestinationIndex, numDestinations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        this.started = true;
-        if (this.delegate == null) {
-            throw new IllegalStateException("No destinationConnectionStrategy configured.");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        this.started = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStarted() {
-        return started;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPreferPrimary(PreferPrimaryDestinationConnectionStrategy strategy) {
-        setDelegate(strategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRandom(RandomDestinationConnectionStrategy strategy) {
-        setDelegate(strategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRoundRobin(RoundRobinDestinationConnectionStrategy strategy) {
-        setDelegate(strategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void setDelegate(DestinationConnectionStrategy delegate) {
@@ -104,5 +99,4 @@ public class DelegateDestinationConnectionStrategy extends ContextAwareBase impl
         }
         this.delegate = delegate;
     }
-
 }

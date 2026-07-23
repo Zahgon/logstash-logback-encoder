@@ -18,9 +18,7 @@ package net.logstash.logback.marker;
 import java.util.Iterator;
 import java.util.Objects;
 import java.util.function.Supplier;
-
 import net.logstash.logback.appender.AsyncDisruptorAppender;
-
 import ch.qos.logback.classic.AsyncAppender;
 import org.slf4j.Marker;
 import tools.jackson.core.JsonGenerator;
@@ -60,13 +58,13 @@ public class DeferredLogstashMarker extends LogstashMarker {
 
     @Override
     public void writeTo(JsonGenerator generator) {
-        writeMarker(generator, getSuppliedValue());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Get the deferred marker from the supplier or return it from the cache
      * if already initialized.
-     * 
+     *
      * @return the deferred marker
      */
     private LogstashMarker getSuppliedValue() {
@@ -91,9 +89,8 @@ public class DeferredLogstashMarker extends LogstashMarker {
         if (marker instanceof LogstashMarker) {
             ((LogstashMarker) marker).writeTo(generator);
         }
-
         if (marker.hasReferences()) {
-            for (Iterator<Marker> i = marker.iterator(); i.hasNext();) {
+            for (Iterator<Marker> i = marker.iterator(); i.hasNext(); ) {
                 writeMarker(generator, i.next());
             }
         }
@@ -101,10 +98,11 @@ public class DeferredLogstashMarker extends LogstashMarker {
 
     @Override
     public boolean equals(Object obj) {
-        return this == obj;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     @Override
     public int hashCode() {
-        return System.identityHashCode(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

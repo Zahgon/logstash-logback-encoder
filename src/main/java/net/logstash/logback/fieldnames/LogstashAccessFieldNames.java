@@ -27,113 +27,123 @@ import net.logstash.logback.composite.accessevent.RequestedUrlJsonProvider;
 import net.logstash.logback.composite.accessevent.StatusCodeJsonProvider;
 
 public class LogstashAccessFieldNames extends LogstashCommonFieldNames {
-    
+
     private String method = MethodJsonProvider.FIELD_METHOD;
+
     private String protocol = ProtocolJsonProvider.FIELD_PROTOCOL;
+
     private String statusCode = StatusCodeJsonProvider.FIELD_STATUS_CODE;
+
     private String requestedUrl = RequestedUrlJsonProvider.FIELD_REQUESTED_URL;
+
     private String requestedUri = RequestedUriJsonProvider.FIELD_REQUESTED_URI;
+
     private String remoteHost = RemoteHostJsonProvider.FIELD_REMOTE_HOST;
+
     private String remoteUser = RemoteUserJsonProvider.FIELD_REMOTE_USER;
+
     private String contentLength = ContentLengthJsonProvider.FIELD_CONTENT_LENGTH;
+
     private String elapsedTime = ElapsedTimeJsonProvider.FIELD_ELAPSED_TIME;
+
     /*
      * By default:
      * requestHeaders and responseHeaders are ignored
      * because those fields can be quite big.
      */
     private String requestHeaders;
+
     private String responseHeaders;
-    
+
     public LogstashAccessFieldNames() {
         setMessage(AccessMessageJsonProvider.FIELD_MESSAGE);
     }
 
     public String getMethod() {
-        return method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethod(String method) {
-        this.method = method;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getProtocol() {
-        return protocol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProtocol(String protocol) {
-        this.protocol = protocol;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStatusCode() {
-        return statusCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStatusCode(String statusCode) {
-        this.statusCode = statusCode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRequestedUrl() {
-        return requestedUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestedUrl(String requestedUrl) {
-        this.requestedUrl = requestedUrl;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRequestedUri() {
-        return requestedUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestedUri(String requestedUri) {
-        this.requestedUri = requestedUri;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRemoteHost() {
-        return remoteHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemoteHost(String remoteHost) {
-        this.remoteHost = remoteHost;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRemoteUser() {
-        return remoteUser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRemoteUser(String remoteUser) {
-        this.remoteUser = remoteUser;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getContentLength() {
-        return contentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContentLength(String contentLength) {
-        this.contentLength = contentLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getElapsedTime() {
-        return elapsedTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setElapsedTime(String elapsedTime) {
-        this.elapsedTime = elapsedTime;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRequestHeaders() {
-      return requestHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRequestHeaders(String requestHeaders) {
-      this.requestHeaders = requestHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getResponseHeaders() {
-      return responseHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setResponseHeaders(String responseHeaders) {
-      this.responseHeaders = responseHeaders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

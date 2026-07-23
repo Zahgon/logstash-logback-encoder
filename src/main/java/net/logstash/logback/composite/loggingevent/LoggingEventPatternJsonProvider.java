@@ -18,17 +18,15 @@ package net.logstash.logback.composite.loggingevent;
 import net.logstash.logback.composite.AbstractPatternJsonProvider;
 import net.logstash.logback.pattern.AbstractJsonPatternParser;
 import net.logstash.logback.pattern.LoggingEventJsonPatternParser;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 
 /**
  * @author <a href="mailto:dimas@dataart.com">Dmitry Andrianov</a>
  */
 public class LoggingEventPatternJsonProvider extends AbstractPatternJsonProvider<ILoggingEvent> {
-    
+
     @Override
     protected AbstractJsonPatternParser<ILoggingEvent> createParser() {
-        return new LoggingEventJsonPatternParser(getContext(), objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

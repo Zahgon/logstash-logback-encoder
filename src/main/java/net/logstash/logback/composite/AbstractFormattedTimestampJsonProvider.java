@@ -23,10 +23,8 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.TimeZone;
 import java.util.function.Function;
-
 import net.logstash.logback.fieldnames.LogstashCommonFieldNames;
 import net.logstash.logback.util.TimeZoneUtils;
-
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 import tools.jackson.core.JsonGenerator;
 
@@ -63,7 +61,7 @@ public abstract class AbstractFormattedTimestampJsonProvider<Event extends Defer
      * Keyword used by {@link #setTimeZone(String)} to denote the system default time zone.
      */
     public static final String DEFAULT_TIMEZONE_KEYWORD = "[DEFAULT]";
-    
+
     /**
      * The pattern in which to format the timestamp.
      *
@@ -88,16 +86,16 @@ public abstract class AbstractFormattedTimestampJsonProvider<Event extends Defer
      * Writes the timestamp to the JsonGenerator.
      */
     private TimestampWriter timestampWriter;
-    
+
     /**
      * Writes the timestamp to the JsonGenerator
      */
     protected interface TimestampWriter {
+
         void writeTo(JsonGenerator generator, String fieldName, Instant timestamp);
 
         String getTimestampAsString(Instant timestamp);
     }
-
 
     /**
      * Writes the timestamp to the JsonGenerator as a number of milliseconds since unix epoch.
@@ -106,12 +104,12 @@ public abstract class AbstractFormattedTimestampJsonProvider<Event extends Defer
 
         @Override
         public void writeTo(JsonGenerator generator, String fieldName, Instant timestamp) {
-            JsonWritingUtils.writeNumberField(generator, fieldName, timestamp.toEpochMilli());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getTimestampAsString(Instant timestamp) {
-            return Long.toString(timestamp.toEpochMilli());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -120,34 +118,36 @@ public abstract class AbstractFormattedTimestampJsonProvider<Event extends Defer
      * String using the supplied Function.
      */
     protected static class StringFormatterWriter implements TimestampWriter {
+
         private final Function<Instant, String> provider;
-        
+
         StringFormatterWriter(Function<Instant, String> provider) {
             this.provider = Objects.requireNonNull(provider);
         }
-        
+
         @Override
         public void writeTo(JsonGenerator generator, String fieldName, Instant timestamp) {
-            JsonWritingUtils.writeStringField(generator, fieldName, getTimestampAsString(timestamp));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public String getTimestampAsString(Instant timestamp) {
-            return provider.apply(timestamp);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         static StringFormatterWriter with(DateTimeFormatter formatter) {
-            return new StringFormatterWriter(formatter::format);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         static StringFormatterWriter with(FastISOTimestampFormatter formatter) {
-            return new StringFormatterWriter(formatter::format);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         static StringFormatterWriter with(Function<Instant, String> formatter) {
-            return new StringFormatterWriter(formatter);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
-    
+
     public AbstractFormattedTimestampJsonProvider() {
         setFieldName(FIELD_TIMESTAMP);
         updateTimestampWriter();
@@ -155,131 +155,103 @@ public abstract class AbstractFormattedTimestampJsonProvider<Event extends Defer
 
     @Override
     public void setFieldNames(FieldNames fieldNames) {
-        setFieldName(fieldNames.getTimestamp());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        timestampWriter.writeTo(generator, getFieldName(), getTimestampAsInstant(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected String getFormattedTimestamp(Event event) {
-        return timestampWriter.getTimestampAsString(getTimestampAsInstant(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract Instant getTimestampAsInstant(Event event);
-    
+
     /**
      * Updates the {@link #timestampWriter} value based on the current pattern and timeZone.
      */
     private void updateTimestampWriter() {
         timestampWriter = createTimestampWriter();
     }
-    
+
     private TimestampWriter createTimestampWriter() {
         if (UNIX_TIMESTAMP_AS_NUMBER.equals(pattern)) {
             return new NumberTimestampWriter();
         }
-        
         if (UNIX_TIMESTAMP_AS_STRING.equals(pattern)) {
             return StringFormatterWriter.with(tstamp -> Long.toString(tstamp.toEpochMilli()));
         }
-        
         if (pattern.startsWith("[") && pattern.endsWith("]")) {
             // Get the standard formatter by name...
             //
             String constant = pattern.substring(1, pattern.length() - 1);
-
             // Use our fast FastISOTimestampFormatter if suitable...
             //
             ZoneId zone = timeZone.toZoneId();
-            switch (constant) {
-                case "ISO_OFFSET_DATE_TIME" -> {
-                    return StringFormatterWriter.with(FastISOTimestampFormatter.isoOffsetDateTime(zone));
-                }
-                case "ISO_ZONED_DATE_TIME" -> {
-                    return StringFormatterWriter.with(FastISOTimestampFormatter.isoZonedDateTime(zone));
-                }
-                case "ISO_LOCAL_DATE_TIME" -> {
-                    return StringFormatterWriter.with(FastISOTimestampFormatter.isoLocalDateTime(zone));
-                }
-                case "ISO_DATE_TIME" -> {
-                    return StringFormatterWriter.with(FastISOTimestampFormatter.isoDateTime(zone));
-                }
-                case "ISO_INSTANT" -> {
-                    return StringFormatterWriter.with(FastISOTimestampFormatter.isoInstant(zone));
-                }
-                default -> {
-                    DateTimeFormatter formatter = getStandardDateTimeFormatter(constant).withZone(zone);
-                    return StringFormatterWriter.with(formatter);
-                }
+            switch(constant) {
+                case "ISO_OFFSET_DATE_TIME" ->
+                    {
+                        return StringFormatterWriter.with(FastISOTimestampFormatter.isoOffsetDateTime(zone));
+                    }
+                case "ISO_ZONED_DATE_TIME" ->
+                    {
+                        return StringFormatterWriter.with(FastISOTimestampFormatter.isoZonedDateTime(zone));
+                    }
+                case "ISO_LOCAL_DATE_TIME" ->
+                    {
+                        return StringFormatterWriter.with(FastISOTimestampFormatter.isoLocalDateTime(zone));
+                    }
+                case "ISO_DATE_TIME" ->
+                    {
+                        return StringFormatterWriter.with(FastISOTimestampFormatter.isoDateTime(zone));
+                    }
+                case "ISO_INSTANT" ->
+                    {
+                        return StringFormatterWriter.with(FastISOTimestampFormatter.isoInstant(zone));
+                    }
+                default ->
+                    {
+                        DateTimeFormatter formatter = getStandardDateTimeFormatter(constant).withZone(zone);
+                        return StringFormatterWriter.with(formatter);
+                    }
             }
         }
-        
-        
         // Construct using a pattern
         //
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern(pattern).withZone(timeZone.toZoneId());
         return StringFormatterWriter.with(formatter);
     }
-    
-    
+
     private DateTimeFormatter getStandardDateTimeFormatter(String name) {
         try {
             Field field = DateTimeFormatter.class.getField(name);
-            if (Modifier.isStatic(field.getModifiers())
-                    && Modifier.isFinal(field.getModifiers())
-                    && field.getType().equals(DateTimeFormatter.class)) {
-                    return (DateTimeFormatter) field.get(null);
-            }
-            else {
+            if (Modifier.isStatic(field.getModifiers()) && Modifier.isFinal(field.getModifiers()) && field.getType().equals(DateTimeFormatter.class)) {
+                return (DateTimeFormatter) field.get(null);
+            } else {
                 throw new IllegalArgumentException(String.format("Field named %s in %s is not a constant %s", name, DateTimeFormatter.class, DateTimeFormatter.class));
             }
-        }
-        catch (IllegalAccessException e) {
+        } catch (IllegalAccessException e) {
             throw new IllegalArgumentException(String.format("Unable to get value of constant named %s in %s", name, DateTimeFormatter.class), e);
-        }
-        catch (NoSuchFieldException e) {
+        } catch (NoSuchFieldException e) {
             throw new IllegalArgumentException(String.format("No constant named %s found in %s", name, DateTimeFormatter.class), e);
         }
     }
-    
-    
+
     public String getPattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setPattern(String pattern) {
-        this.pattern = pattern;
-        updateTimestampWriter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Get the time zone used to write the timestamp.
-     * 
-     * @return the time zone used to write the timestamp
-     */
+
     public String getTimeZone() {
-        return timeZone.getID();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Set the timezone for which to write the timestamp.
-     * Only applicable if the pattern is not {@value #UNIX_TIMESTAMP_AS_NUMBER} or {@value #UNIX_TIMESTAMP_AS_STRING}.
-     * 
-     * <p>The value of the {@code timeZone} can be any string accepted by java's {@link TimeZone#getTimeZone(String)} method.
-     * For example "America/Los_Angeles" or "GMT+10".
-     * 
-     * <p>Use a blank string, {@code null} or the value {@value #DEFAULT_TIMEZONE_KEYWORD} to use the default TimeZone of the system.
-     * 
-     * @param timeZone the textual representation of the desired time zone
-     * @throws IllegalArgumentException if the input string is not a valid TimeZone representation
-     */
+
     public void setTimeZone(String timeZone) {
-        if (timeZone == null || timeZone.trim().isEmpty() || DEFAULT_TIMEZONE_KEYWORD.equalsIgnoreCase(timeZone)) {
-            this.timeZone = TimeZone.getDefault();
-        } else {
-            this.timeZone = TimeZoneUtils.parseTimeZone(timeZone);
-        }
-        updateTimestampWriter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

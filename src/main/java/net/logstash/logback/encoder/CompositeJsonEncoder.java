@@ -19,7 +19,6 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.Charset;
 import java.util.Objects;
-
 import net.logstash.logback.composite.AbstractCompositeJsonFormatter;
 import net.logstash.logback.composite.JsonProviders;
 import net.logstash.logback.dataformat.DataFormatFactory;
@@ -29,15 +28,14 @@ import net.logstash.logback.decorate.CompositeTokenStreamFactoryBuilderDecorator
 import net.logstash.logback.decorate.Decorator;
 import net.logstash.logback.util.ReusableByteBuffer;
 import net.logstash.logback.util.ThreadLocalReusableByteBuffer;
-
 import ch.qos.logback.core.encoder.Encoder;
 import ch.qos.logback.core.encoder.EncoderBase;
 import ch.qos.logback.core.encoder.LayoutWrappingEncoder;
 import ch.qos.logback.core.pattern.PatternLayoutBase;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 
-public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware>
-        extends EncoderBase<Event> implements StreamingEncoder<Event> {
+public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware> extends EncoderBase<Event> implements StreamingEncoder<Event> {
+
     private static final byte[] EMPTY_BYTES = new byte[0];
 
     /**
@@ -55,12 +53,13 @@ public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware
      * Per-thread {@link ReusableByteBuffer} instance used when calling {@link #encode(DeferredProcessingAware)}
      */
     private ThreadLocalReusableByteBuffer threadLocalBuffer;
-    
+
     private Encoder<Event> prefix;
+
     private Encoder<Event> suffix;
 
     private final AbstractCompositeJsonFormatter<Event> formatter;
-    
+
     private String lineSeparator = System.lineSeparator();
 
     private byte[] lineSeparatorBytes;
@@ -76,41 +75,21 @@ public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware
 
     @Override
     public void encode(Event event, OutputStream outputStream) throws IOException {
-        if (!isStarted()) {
-            throw new IllegalStateException("Encoder is not started");
-        }
-        
-        encode(outputStream, event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public byte[] encode(Event event) {
-        if (!isStarted()) {
-            throw new IllegalStateException("Encoder is not started");
-        }
-        
-        ReusableByteBuffer buffer = threadLocalBuffer.acquire();
-        
-        try {
-            encode(buffer, event);
-            return buffer.toByteArray();
-            
-        } catch (IOException e) {
-            addWarn("Error encountered while encoding log event. Event: " + event, e);
-            return EMPTY_BYTES;
-            
-        } finally {
-            threadLocalBuffer.release();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private void encode(OutputStream outputStream, Event event) throws IOException {
         encode(prefix, event, outputStream);
         formatter.writeEvent(event, outputStream);
         encode(suffix, event, outputStream);
         outputStream.write(lineSeparatorBytes);
     }
-    
+
     private void encode(Encoder<Event> encoder, Event event, OutputStream outputStream) throws IOException {
         if (encoder != null) {
             byte[] data = encoder.encode(event);
@@ -122,22 +101,7 @@ public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware
 
     @Override
     public void start() {
-        if (isStarted()) {
-            return;
-        }
-        
-        super.start();
-
-        formatter.setContext(getContext());
-        formatter.start();
-        charset = Charset.forName(formatter.getEncoding());
-        lineSeparatorBytes = this.lineSeparator == null
-                ? EMPTY_BYTES
-                : this.lineSeparator.getBytes(charset);
-        startWrapped(prefix);
-        startWrapped(suffix);
-        
-        this.threadLocalBuffer = new ThreadLocalReusableByteBuffer(minBufferSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
@@ -150,7 +114,6 @@ public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware
              * on the wrapped encoder configuration.
              */
             layoutWrappedEncoder.setCharset(charset);
-
             if (layoutWrappedEncoder.getLayout() instanceof PatternLayoutBase layout) {
                 /*
                  * Don't ensure exception output (for ILoggingEvents)
@@ -165,7 +128,6 @@ public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware
                 layout.start();
             }
         }
-
         if (wrapped != null && !wrapped.isStarted()) {
             wrapped.start();
         }
@@ -173,14 +135,7 @@ public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware
 
     @Override
     public void stop() {
-        if (isStarted()) {
-            super.stop();
-            formatter.stop();
-            stopWrapped(prefix);
-            stopWrapped(suffix);
-            
-            threadLocalBuffer = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void stopWrapped(Encoder<Event> wrapped) {
@@ -191,133 +146,99 @@ public abstract class CompositeJsonEncoder<Event extends DeferredProcessingAware
 
     @Override
     public byte[] headerBytes() {
-        return EMPTY_BYTES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public byte[] footerBytes() {
-        return EMPTY_BYTES;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JsonProviders<Event> getProviders() {
-        return formatter.getProviders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProviders(JsonProviders<Event> jsonProviders) {
-        formatter.setProviders(jsonProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDataFormat() {
-        return formatter.getDataFormat();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataFormat(String dataFormat) {
-        formatter.setDataFormat(dataFormat);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataFormatFactory getDataFormatFactory() {
-        return formatter.getDataFormatFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataFormatFactory(DataFormatFactory dataFormatFactory) {
-        formatter.setDataFormatFactory(dataFormatFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDecorator(Decorator<?> decorator) {
-        formatter.addDecorator(decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompositeTokenStreamFactoryBuilderDecorator getTokenStreamFactoryBuilderDecorator() {
-        return formatter.getTokenStreamFactoryBuilderDecorator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompositeMapperBuilderDecorator getMapperBuilderDecorator() {
-        return formatter.getMapperBuilderDecorator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompositeJsonGeneratorDecorator getJsonGeneratorDecorator() {
-        return formatter.getJsonGeneratorDecorator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEncoding() {
-        return formatter.getEncoding();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The character encoding to use (default = "{@code UTF-8}").
-     * Must an encoding supported by {@link tools.jackson.core.JsonEncoding}
-     * 
-     * @param encodingName encoding name
-     */
     public void setEncoding(String encodingName) {
-        formatter.setEncoding(encodingName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFindAndRegisterJacksonModules(boolean findAndRegisterJacksonModules) {
-        formatter.setFindAndRegisterJacksonModules(findAndRegisterJacksonModules);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLineSeparator() {
-        return lineSeparator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets which lineSeparator to use between events.
-     * <p>
-     *
-     * The following values have special meaning:
-     * <ul>
-     * <li>{@code null} or empty string = no new line.</li>
-     * <li>"{@code SYSTEM}" = operating system new line (default).</li>
-     * <li>"{@code UNIX}" = unix line ending ({@code \n}).</li>
-     * <li>"{@code WINDOWS}" = windows line ending {@code \r\n}).</li>
-     * </ul>
-     * <p>
-     * Any other value will be used as given as the lineSeparator.
-     * 
-     * @param lineSeparator the line separator
-     */
     public void setLineSeparator(String lineSeparator) {
-        this.lineSeparator = SeparatorParser.parseSeparator(lineSeparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMinBufferSize() {
-        return minBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * The minimum size of the byte buffer used when encoding events.
-     *
-     * <p>The buffer automatically grows above the {@code #minBufferSize} when needed to
-     * accommodate with larger events. However, only the first {@code minBufferSize} bytes
-     * will be reused by subsequent invocations. It is therefore strongly advised to set
-     * the minimum size at least equal to the average size of the encoded events to reduce
-     * unnecessary memory allocations and reduce pressure on the garbage collector.
-     *
-     * <p>Note: changes to the buffer size will not be taken into account after the encoder
-     *          is started.
-     *
-     * @param minBufferSize minimum size of the byte buffer (in bytes)
-     */
+
     public void setMinBufferSize(int minBufferSize) {
-        this.minBufferSize = minBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AbstractCompositeJsonFormatter<Event> getFormatter() {
-        return formatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Encoder<Event> getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setPrefix(Encoder<Event> prefix) {
-        this.prefix = prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Encoder<Event> getSuffix() {
-        return suffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setSuffix(Encoder<Event> suffix) {
-        this.suffix = suffix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

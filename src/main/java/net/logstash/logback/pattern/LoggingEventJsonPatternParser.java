@@ -30,17 +30,8 @@ public class LoggingEventJsonPatternParser extends AbstractJsonPatternParser<ILo
         super(context, objectMapper);
     }
 
-    /**
-     * Create a new {@link PatternLayout} and replace the default {@code %property} converter
-     * with a {@link EnhancedPropertyConverter} to add support for default value in case the
-     * property is not defined.
-     */
     @Override
     protected PatternLayoutBase<ILoggingEvent> createLayout() {
-        PatternLayoutBase<ILoggingEvent> layout = new PatternLayout();
-        PatternLayoutCompatibilityUtil.registerConverter(
-                layout, "property", EnhancedPropertyConverter.class, EnhancedPropertyConverter::new);
-        return layout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

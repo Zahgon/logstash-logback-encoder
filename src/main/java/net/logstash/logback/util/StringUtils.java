@@ -17,7 +17,6 @@ package net.logstash.logback.util;
 
 import static ch.qos.logback.core.CoreConstants.EMPTY_STRING;
 import static ch.qos.logback.core.CoreConstants.EMPTY_STRING_ARRAY;
-
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
@@ -25,9 +24,9 @@ import java.util.List;
 /**
  * Operations on {@link java.lang.String} that are
  * {@code null} safe.
- * 
+ *
  * <p>Largely inspired by Apache Commons Lang3.
- * 
+ *
  * <p>Note: This class is for internal use only and subject to backward incompatible change
  * at any time.
  *
@@ -38,215 +37,37 @@ public class StringUtils {
     private StringUtils() {
         // utility class - no instantiation
     }
-    
-    /**
-     * <p>Removes control characters (char &lt;= 32) from both
-     * ends of this String, handling {@code null} by returning
-     * {@code null}.</p>
-     *
-     * <p>The String is trimmed using {@link String#trim()}.
-     * Trim removes start and end characters &lt;= 32.</p>
-     *
-     * <pre>
-     * StringUtils.trim(null)          = null
-     * StringUtils.trim("")            = ""
-     * StringUtils.trim("     ")       = ""
-     * StringUtils.trim("abc")         = "abc"
-     * StringUtils.trim("    abc    ") = "abc"
-     * </pre>
-     *
-     * @param str the String to be trimmed, may be null
-     * @return the trimmed string, {@code null} if null String input
-     */
+
     public static String trim(final String str) {
-        return str == null ? null : str.trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>Removes control characters (char &lt;= 32) from both
-     * ends of this String returning an empty String ("") if the String
-     * is empty ("") after the trim or if it is {@code null}.
-     *
-     * <p>The String is trimmed using {@link String#trim()}.
-     * Trim removes start and end characters &lt;= 32.</p>
-     *
-     * <pre>
-     * StringUtils.trimToEmpty(null)          = ""
-     * StringUtils.trimToEmpty("")            = ""
-     * StringUtils.trimToEmpty("     ")       = ""
-     * StringUtils.trimToEmpty("abc")         = "abc"
-     * StringUtils.trimToEmpty("    abc    ") = "abc"
-     * </pre>
-     *
-     * @param str the String to be trimmed, may be null
-     * @return the trimmed String, or an empty String if {@code null} input
-     */
     public static String trimToEmpty(final String str) {
-        return str == null ? EMPTY_STRING : str.trim();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * <p>Removes control characters (char &lt;= 32) from both
-     * ends of this String returning {@code null} if the String is
-     * empty ("") after the trim or if it is {@code null}.
-     *
-     * <p>The String is trimmed using {@link String#trim()}.
-     * Trim removes start and end characters &lt;= 32.</p>
-     *
-     * <pre>
-     * StringUtils.trimToNull(null)          = null
-     * StringUtils.trimToNull("")            = null
-     * StringUtils.trimToNull("     ")       = null
-     * StringUtils.trimToNull("abc")         = "abc"
-     * StringUtils.trimToNull("    abc    ") = "abc"
-     * </pre>
-     *
-     * @param str the String to be trimmed, may be null
-     * @return the trimmed String, {@code null} if only chars &lt;= 32, empty
-     *         or null String input
-     */
     public static String trimToNull(final String str) {
-        final String ts = trim(str);
-        return isEmpty(ts) ? null : ts;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * <p>Checks if a CharSequence is empty ("") or null.</p>
-     *
-     * <pre>
-     * StringUtils.isEmpty(null)      = true
-     * StringUtils.isEmpty("")        = true
-     * StringUtils.isEmpty(" ")       = false
-     * StringUtils.isEmpty("bob")     = false
-     * StringUtils.isEmpty("  bob  ") = false
-     * </pre>
-     *
-     * @param cs the CharSequence to check, may be null
-     * @return {@code true} if the CharSequence is empty or null
-     */
+
     public static boolean isEmpty(final CharSequence cs) {
-        return cs == null || cs.length() == 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * <p>Checks if a CharSequence is empty (""), null or whitespace only.</p>
-     *
-     * <p>Whitespace is defined by {@link Character#isWhitespace(char)}.</p>
-     *
-     * <pre>
-     * StringUtils.isBlank(null)      = true
-     * StringUtils.isBlank("")        = true
-     * StringUtils.isBlank(" ")       = true
-     * StringUtils.isBlank("bob")     = false
-     * StringUtils.isBlank("  bob  ") = false
-     * </pre>
-     *
-     * @param cs the CharSequence to check, may be null
-     * @return {@code true} if the CharSequence is null, empty or whitespace only
-     */
+
     public static boolean isBlank(final CharSequence cs) {
-        final int strLen = length(cs);
-        if (strLen == 0) {
-            return true;
-        }
-        for (int i = 0; i < strLen; i++) {
-            if (!Character.isWhitespace(cs.charAt(i))) {
-                return false;
-            }
-        }
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Gets a CharSequence length or {@code 0} if the CharSequence is
-     * {@code null}.
-     *
-     * @param cs a CharSequence or {@code null}
-     * @return CharSequence length or {@code 0} if the CharSequence is
-     *         {@code null}.
-     */
+
     public static int length(final CharSequence cs) {
-        return cs == null ? 0 : cs.length();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Convert a comma delimited list into an array of strings.
-     * 
-     * @param str the input {@code String} (potentially {@code null} or empty)
-     * @return an array of strings, or the empty array in case of empty input
-     * @see #delimitedListToStringArray
-     */
+
     public static String[] commaDelimitedListToStringArray(String str) {
-        return delimitedListToStringArray(str, ",");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Take a {@code String} that is a delimited list and convert it into
-     * a {@code String} array.
-     * 
-     * <p>A single {@code delimiter} may consist of more than one character,
-     * but it will still be considered as a single delimiter string, rather
-     * than as a bunch of potential delimiter characters.
-     * Delimiter can be escaped by prefixing it with a backslash ({@code \}).
-     * 
-     * <p>Values are trimmed, and are added to the resulting array only if not blank.
-     * Therefore two consecutive delimiters are treated as a single delimiter.
-     * 
-     * 
-     * <p>A {@code null} delimiter is treated as no delimiter and returns an array with
-     * the original {@code str} string as single element.
-     * An empty delimiter splits the input string at each character.
-     * 
-     * <p>A {@code null} input returns an empty array.
-     * 
-     * @param str the input {@code String} (potentially {@code null} or empty)
-     * @param delimiter the delimiter between elements
-     * @return an array of the tokens in the list
-     */
+
     public static String[] delimitedListToStringArray(String str, String delimiter) {
-
-        if (str == null || str.isEmpty()) {
-            return EMPTY_STRING_ARRAY;
-        }
-        if (delimiter == null) {
-            return new String[] {str};
-        }
-
-        List<String> result = new ArrayList<>();
-        if (delimiter.isEmpty()) {
-            for (int i = 0; i < str.length(); i++) {
-                result.add(str.substring(i, i + 1));
-            }
-        }
-        else {
-            int pos = 0;
-            int searchPos = 0;
-            int nextPos;
-            boolean escaping = false;
-
-            while ((nextPos = str.indexOf(delimiter, searchPos)) != -1) {
-                if (nextPos > 0 && str.charAt(nextPos - 1) == '\\') {
-                    /*
-                     *  The delimiter is escaped -> continue search after the escaped
-                     *  delimiter we just found
-                     */
-                    searchPos = nextPos + delimiter.length();
-                    escaping = true;
-                }
-                else {
-                    addToResult(result, str.substring(pos, nextPos), escaping, delimiter);
-                    escaping = false;
-                    pos = nextPos + delimiter.length();
-                    searchPos = pos;
-                }
-            }
-            
-            
-            if (pos <= str.length()) {
-                addToResult(result, str.substring(pos), escaping, delimiter);
-            }
-        }
-        return result.toArray(EMPTY_STRING_ARRAY);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

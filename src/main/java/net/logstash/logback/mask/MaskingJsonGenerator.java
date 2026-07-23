@@ -23,14 +23,12 @@ import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.util.Collection;
 import java.util.Collections;
-
 import tools.jackson.core.Base64Variant;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.core.SerializableString;
 import tools.jackson.core.TokenStreamContext;
 import tools.jackson.core.exc.JacksonIOException;
 import tools.jackson.core.util.JsonGeneratorDelegate;
-
 
 /**
  * A {@link JsonGenerator} that can mask sensitive field values before delegating to a delegate {@link JsonGenerator}.
@@ -94,10 +92,7 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
      * @param fieldMaskers {@link FieldMasker}s to mask fields
      * @param valueMaskers {@link ValueMasker}s to mask values
      */
-    public MaskingJsonGenerator(
-            JsonGenerator delegate,
-            Collection<FieldMasker> fieldMaskers,
-            Collection<ValueMasker> valueMaskers) {
+    public MaskingJsonGenerator(JsonGenerator delegate, Collection<FieldMasker> fieldMaskers, Collection<ValueMasker> valueMaskers) {
         super(delegate, false);
         this.fieldMaskers = fieldMaskers == null ? Collections.emptyList() : fieldMaskers;
         this.valueMaskers = valueMaskers == null ? Collections.emptyList() : valueMaskers;
@@ -105,78 +100,35 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
 
     @Override
     public JsonGenerator writeArray(int[] array, int offset, int length) {
-        /*
-         * Delegate to writeArrayStart, writeNumber, and writeArrayEnd
-         * so that masking can be performed.
-         */
-
-        if (array == null) {
-            throw new IllegalArgumentException("null array");
-        }
-        _verifyOffsets(array.length, offset, length);
-        writeStartArray(array, length);
-        for (int i = offset, end = offset + length; i < end; ++i) {
-            writeNumber(array[i]);
-        }
-        writeEndArray();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeArray(long[] array, int offset, int length) {
-        /*
-         * Delegate to writeArrayStart, writeNumber, and writeArrayEnd
-         * so that masking can be performed.
-         */
-
-        if (array == null) {
-            throw new IllegalArgumentException("null array");
-        }
-        _verifyOffsets(array.length, offset, length);
-        writeStartArray(array, length);
-        for (int i = offset, end = offset + length; i < end; ++i) {
-            writeNumber(array[i]);
-        }
-        writeEndArray();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeArray(double[] array, int offset, int length) {
-        /*
-         * Delegate to writeArrayStart, writeNumber, and writeArrayEnd
-         * so that masking can be performed.
-         */
-
-        if (array == null) {
-            throw new IllegalArgumentException("null array");
-        }
-        _verifyOffsets(array.length, offset, length);
-        writeStartArray(array, length);
-        for (int i = offset, end = offset + length; i < end; ++i) {
-            writeNumber(array[i]);
-        }
-        writeEndArray();
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeName(SerializableString name) {
-        return writeName(() -> super.writeName(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeName(String name) {
-        return writeName(() -> super.writeName(name));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writePropertyId(long id) {
-        return writeName(() -> super.writePropertyId(id));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private JsonGenerator writeName(Runnable doWriteFieldName) {
-
         if (maskingInProgress()) {
             /*
              * This allows writing unmasked fields after masked fields in the same object.
@@ -197,7 +149,6 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
              * so that the current path is updated.
              */
             doWriteFieldName.run();
-
             Object maskedValue = getMaskedValueForCurrentPath();
             if (maskedValue != null) {
                 /*
@@ -205,9 +156,7 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
                  * No other values will be written when masking is in progress.
                  */
                 delegate.writePOJO(maskedValue);
-
                 incrementMaskDepth();
-
             }
         }
         return this;
@@ -215,44 +164,27 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
 
     @Override
     public JsonGenerator writeBinary(Base64Variant b64variant, byte[] data, int offset, int len) {
-        if (!maskingInProgress()) {
-            super.writeBinary(b64variant, data, offset, len);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeBinary(byte[] data) {
-        if (!maskingInProgress()) {
-            super.writeBinary(data);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeBinary(byte[] data, int offset, int len) {
-        if (!maskingInProgress()) {
-            super.writeBinary(data, offset, len);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int writeBinary(Base64Variant b64variant, InputStream data, int dataLength) {
-        if (!maskingInProgress()) {
-            return super.writeBinary(b64variant, data, dataLength);
-        } else {
-            return readAndDiscard(data);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int writeBinary(InputStream data, int dataLength) {
-        if (!maskingInProgress()) {
-            return super.writeBinary(data, dataLength);
-        } else {
-            return readAndDiscard(data);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private int readAndDiscard(InputStream data) {
@@ -269,271 +201,187 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
 
     @Override
     public JsonGenerator writeBoolean(boolean state) {
-        if (!maskingInProgress()) {
-            super.writeBoolean(state);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeEmbeddedObject(Object object) {
-        if (!maskingInProgress()) {
-            super.writeEmbeddedObject(object);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNull() {
-        if (!maskingInProgress()) {
-            super.writeNull();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(BigDecimal v) {
-        return writePotentiallyMaskedValue(v, () -> super.writeNumber(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(BigInteger v) {
-        return writePotentiallyMaskedValue(v, () -> super.writeNumber(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(double v) {
-        return writePotentiallyMaskedValue(v, () -> super.writeNumber(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(float v) {
-        return writePotentiallyMaskedValue(v, () -> super.writeNumber(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(int v) {
-        return writePotentiallyMaskedValue(v, () -> super.writeNumber(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(short v) {
-        return writePotentiallyMaskedValue(v, () -> super.writeNumber(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(long v) {
-        return writePotentiallyMaskedValue(v, () -> super.writeNumber(v));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeNumber(String encodedValue) {
-        return writePotentiallyMaskedValue(encodedValue, () -> super.writeNumber(encodedValue));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeObjectId(Object id) {
-        if (!maskingInProgress()) {
-            super.writeObjectId(id);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeObjectRef(Object id) {
-        if (!maskingInProgress()) {
-            super.writeObjectRef(id);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeOmittedProperty(String fieldName) {
-        if (!maskingInProgress()) {
-            super.writeOmittedProperty(fieldName);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRaw(char c) {
-        if (!maskingInProgress()) {
-            super.writeRaw(c);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRaw(char[] text, int offset, int len) {
-        if (!maskingInProgress()) {
-            super.writeRaw(text, offset, len);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRaw(String text) {
-        if (!maskingInProgress()) {
-            super.writeRaw(text);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRaw(String text, int offset, int len) {
-        if (!maskingInProgress()) {
-            super.writeRaw(text, offset, len);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRaw(SerializableString raw) {
-        if (!maskingInProgress()) {
-            super.writeRaw(raw);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRawValue(String text) {
-        if (!maskingInProgress()) {
-            super.writeRawValue(text);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRawValue(String text, int offset, int len) {
-        if (!maskingInProgress()) {
-            super.writeRawValue(text, offset, len);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRawValue(char[] text, int offset, int len) {
-        if (!maskingInProgress()) {
-            super.writeRawValue(text, offset, len);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeRawUTF8String(byte[] text, int offset, int length) {
-        if (!maskingInProgress()) {
-            super.writeRawUTF8String(text, offset, length);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeStartArray() {
-        if (!maskingInProgress()) {
-            super.writeStartArray();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeStartArray(Object forValue) {
-        if (!maskingInProgress()) {
-            super.writeStartArray(forValue);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeStartArray(Object forValue, int size) {
-        if (!maskingInProgress()) {
-            super.writeStartArray(forValue, size);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeStartObject() {
-        if (!maskingInProgress()) {
-            super.writeStartObject();
-        } else {
-            incrementMaskDepth();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeStartObject(Object forValue) {
-        if (!maskingInProgress()) {
-            super.writeStartObject(forValue);
-        } else {
-            incrementMaskDepth();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeStartObject(Object forValue, int size) {
-        if (!maskingInProgress()) {
-            super.writeStartObject(forValue, size);
-        } else {
-            incrementMaskDepth();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeString(char[] text, int offset, int len) {
-        return writePotentiallyMaskedValue(new String(text, offset, len), () -> super.writeString(text, offset, len));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeString(String text) {
-        return writePotentiallyMaskedValue(text, () -> super.writeString(text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeString(SerializableString text) {
-        return writePotentiallyMaskedValue(text.getValue(), () -> super.writeString(text));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeString(Reader reader, int len) {
-        if (!maskingInProgress()) {
-            super.writeString(reader, len);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeUTF8String(byte[] text, int offset, int length) {
-        return writePotentiallyMaskedValue(new String(text, offset, length, StandardCharsets.UTF_8), () -> super.writeUTF8String(text, offset, length));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeTypeId(Object id) {
-        if (!maskingInProgress()) {
-            super.writeTypeId(id);
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeEndArray() {
-        if (!maskingInProgress()) {
-            super.writeEndArray();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonGenerator writeEndObject() {
-        if (maskingInProgress()) {
-            decrementMaskDepth();
-        }
-        if (!maskingInProgress()) {
-            super.writeEndObject();
-        }
-        return this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -550,6 +398,7 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
         }
         return null;
     }
+
     /**
      * @param originalValue the value to potentially mask
      * @return the masked value for the current path and value if the value should be masked.
@@ -590,11 +439,7 @@ public class MaskingJsonGenerator extends JsonGeneratorDelegate {
         maskDepth--;
     }
 
-    /**
-     * Returns true if the event iterator is within an field that should be masked.
-     */
     boolean maskingInProgress() {
-        return maskDepth != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

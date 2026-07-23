@@ -19,21 +19,19 @@ import net.logstash.logback.composite.AbstractCompositeJsonFormatter;
 import net.logstash.logback.composite.JsonProviders;
 import net.logstash.logback.composite.loggingevent.LoggingEventCompositeJsonFormatter;
 import net.logstash.logback.composite.loggingevent.LoggingEventJsonProviders;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.joran.spi.DefaultClass;
 
 public class LoggingEventCompositeJsonLayout extends CompositeJsonLayout<ILoggingEvent> {
-    
+
     @Override
     protected AbstractCompositeJsonFormatter<ILoggingEvent> createFormatter() {
-        return new LoggingEventCompositeJsonFormatter(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     @DefaultClass(LoggingEventJsonProviders.class)
     public void setProviders(JsonProviders<ILoggingEvent> jsonProviders) {
-        super.setProviders(jsonProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

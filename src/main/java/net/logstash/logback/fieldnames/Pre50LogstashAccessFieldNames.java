@@ -17,7 +17,6 @@ package net.logstash.logback.fieldnames;
 
 import ch.qos.logback.access.common.spi.AccessEvent;
 
-
 /**
  * These are the default JSON field names that were used to output {@link AccessEvent} details
  * in logstash-logback-encoder versions prior to 5.0.
@@ -26,6 +25,7 @@ import ch.qos.logback.access.common.spi.AccessEvent;
  * After logstash-logback-encoder 5.0, the defaults are specified in {@link LogstashAccessFieldNames}.
  */
 public class Pre50LogstashAccessFieldNames extends LogstashAccessFieldNames {
+
     public Pre50LogstashAccessFieldNames() {
         setMessage("@message");
         setFieldsMethod("@fields.method");
@@ -37,94 +37,93 @@ public class Pre50LogstashAccessFieldNames extends LogstashAccessFieldNames {
         setFieldsRemoteUser("@fields.remote_user");
         setFieldsContentLength("@fields.content_length");
         setFieldsElapsedTime("@fields.elapsed_time");
-
     }
 
     public String getFieldsMethod() {
-        return getMethod();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsMethod(String fieldsMethod) {
-        setMethod(fieldsMethod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsProtocol() {
-        return getProtocol();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsProtocol(String fieldsProtocol) {
-        setProtocol(fieldsProtocol);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsStatusCode() {
-        return getStatusCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsStatusCode(String fieldsStatusCode) {
-        setStatusCode(fieldsStatusCode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsRequestedUrl() {
-        return getRequestedUrl();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsRequestedUrl(String fieldsRequestedUrl) {
-        setRequestedUrl(fieldsRequestedUrl);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsRequestedUri() {
-        return getRequestedUri();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsRequestedUri(String fieldsRequestedUri) {
-        setRequestedUri(fieldsRequestedUri);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsRemoteHost() {
-        return getRemoteHost();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsRemoteHost(String fieldsRemoteHost) {
-        setRemoteHost(fieldsRemoteHost);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsRemoteUser() {
-        return getRemoteUser();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsRemoteUser(String fieldsRemoteUser) {
-        setRemoteUser(fieldsRemoteUser);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsContentLength() {
-        return getContentLength();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsContentLength(String fieldsContentLength) {
-        setContentLength(fieldsContentLength);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsElapsedTime() {
-        return getElapsedTime();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsElapsedTime(String fieldsElapsedTime) {
-        setElapsedTime(fieldsElapsedTime);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsRequestHeaders() {
-        return getRequestHeaders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsRequestHeaders(String fieldsRequestHeaders) {
-        setRequestHeaders(fieldsRequestHeaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getFieldsResponseHeaders() {
-        return getResponseHeaders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldsResponseHeaders(String fieldsResponseHeaders) {
-        setResponseHeaders(fieldsResponseHeaders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -19,26 +19,24 @@ import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import tools.jackson.core.JsonGenerator;
 
 public class ProtocolJsonProvider extends AbstractFieldJsonProvider<IAccessEvent> implements FieldNamesAware<LogstashAccessFieldNames> {
 
     public static final String FIELD_PROTOCOL = "protocol";
-    
+
     public ProtocolJsonProvider() {
         setFieldName(FIELD_PROTOCOL);
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, IAccessEvent event) {
-        JsonWritingUtils.writeStringField(generator, getFieldName(), event.getProtocol());
-    }
-    
-    @Override
-    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        setFieldName(fieldNames.getProtocol());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -16,11 +16,9 @@
 package net.logstash.logback.composite;
 
 import java.util.Objects;
-
 import net.logstash.logback.pattern.AbstractJsonPatternParser;
 import net.logstash.logback.pattern.AbstractJsonPatternParser.JsonPatternException;
 import net.logstash.logback.pattern.NodeWriter;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
@@ -37,11 +35,10 @@ import tools.jackson.databind.ObjectMapper;
  *
  * @author <a href="mailto:dimas@dataart.com">Dmitry Andrianov</a>
  */
-public abstract class AbstractPatternJsonProvider<Event extends DeferredProcessingAware>
-        extends AbstractJsonProvider<Event> implements ObjectMapperAware {
+public abstract class AbstractPatternJsonProvider<Event extends DeferredProcessingAware> extends AbstractJsonProvider<Event> implements ObjectMapperAware {
 
     private NodeWriter<Event> nodeWriter;
-    
+
     private String pattern;
 
     protected ObjectMapper objectMapper;
@@ -54,46 +51,32 @@ public abstract class AbstractPatternJsonProvider<Event extends DeferredProcessi
 
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        if (nodeWriter != null) {
-            nodeWriter.write(generator, event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected abstract AbstractJsonPatternParser<Event> createParser();
-    
+
     public String getPattern() {
-        return pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setPattern(final String pattern) {
-        this.pattern = pattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObjectMapper(ObjectMapper objectMapper) {
-        this.objectMapper = Objects.requireNonNull(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void start() {
-        if (objectMapper == null) {
-            throw new IllegalStateException("objectMapper has not been set");
-        }
-        
-        try {
-            this.nodeWriter = initializeNodeWriter();
-        } catch (JsonPatternException e) {
-            this.nodeWriter = null;
-            addError("Invalid [pattern]: " + e.getMessage(), e);
-        }
-        
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
+
     /**
      * Parses the pattern into a {@link NodeWriter}.
-     * 
+     *
      * @return a {@link NodeWriter}
      * @throws JsonPatternException thrown in case of invalid pattern
      */
@@ -102,23 +85,12 @@ public abstract class AbstractPatternJsonProvider<Event extends DeferredProcessi
         parser.setOmitEmptyFields(omitEmptyFields);
         return parser.parse(pattern);
     }
-    
 
-    /**
-     * When {@code true}, fields whose values are considered empty will be omitted from JSON output.
-     * 
-     * @return {@code true} if empty fields are omitted from JSON output, {@code false} otherwise.
-     */
     public boolean isOmitEmptyFields() {
-        return omitEmptyFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When {@code true}, fields whose values are considered empty will be omitted from JSON output.
-     * 
-     * @param omitEmptyFields whether empty fields are omitted or not
-     */
     public void setOmitEmptyFields(boolean omitEmptyFields) {
-        this.omitEmptyFields = omitEmptyFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

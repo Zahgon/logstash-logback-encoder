@@ -16,12 +16,10 @@
 package net.logstash.logback.marker;
 
 import java.util.Objects;
-
 import net.logstash.logback.argument.StructuredArgument;
 import net.logstash.logback.argument.StructuredArguments;
 import net.logstash.logback.composite.loggingevent.ArgumentsJsonProvider;
 import net.logstash.logback.composite.loggingevent.LogstashMarkersJsonProvider;
-
 import org.slf4j.Marker;
 import tools.jackson.core.JsonGenerator;
 
@@ -75,79 +73,43 @@ public abstract class SingleFieldAppendingMarker extends LogstashMarker implemen
     }
 
     public String getFieldName() {
-        return fieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeTo(JsonGenerator generator) {
-        writeFieldName(generator);
-        writeFieldValue(generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes the field name to the generator.
-     * 
-     * @param generator the generator to write JSON
-     */
     protected void writeFieldName(JsonGenerator generator) {
-        generator.writeName(getFieldName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Writes the field value to the generator.
-     * 
+     *
      * @param generator the generator to write JSON
      */
     protected abstract void writeFieldValue(JsonGenerator generator);
 
     @Override
     public String toStringSelf() {
-        final String fieldValueString = StructuredArguments.toString(getFieldValue());
-        /*
-         * Optimize for commonly used messageFormatPattern
-         */
-        if (StructuredArguments.VALUE_ONLY_MESSAGE_FORMAT_PATTERN.equals(messageFormatPattern)) {
-            return fieldValueString;
-        }
-        if (StructuredArguments.DEFAULT_KEY_VALUE_MESSAGE_FORMAT_PATTERN.equals(messageFormatPattern)) {
-            return getFieldName()
-                    + "="
-                    + fieldValueString;
-        }
-        /*
-         * Custom messageFormatPattern
-         */
-        return MessageFormatCache.INSTANCE.getMessageFormat(this.messageFormatPattern)
-                .format(new Object[] {getFieldName(), fieldValueString});
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Return the value that should be included in the output of {@link #toString()}.
-     * 
+     *
      * @return the field value
      */
     protected abstract Object getFieldValue();
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof SingleFieldAppendingMarker other)) {
-            return false;
-        }
-
-        return this.fieldName.equals(other.fieldName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + super.hashCode();
-        result = prime * result + this.fieldName.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

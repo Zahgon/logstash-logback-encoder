@@ -27,175 +27,164 @@ import net.logstash.logback.composite.loggingevent.TagsJsonProvider;
  * Names of standard fields that appear in the JSON output.
  */
 public class LogstashFieldNames extends LogstashCommonFieldNames {
-    
+
     private String logger = LoggerNameJsonProvider.FIELD_LOGGER_NAME;
+
     private String level = LogLevelJsonProvider.FIELD_LEVEL;
+
     private String levelValue = LogLevelValueJsonProvider.FIELD_LEVEL_VALUE;
+
     private String caller;
+
     private String callerClass = CallerDataJsonProvider.FIELD_CALLER_CLASS_NAME;
+
     private String callerMethod = CallerDataJsonProvider.FIELD_CALLER_METHOD_NAME;
+
     private String callerFile = CallerDataJsonProvider.FIELD_CALLER_FILE_NAME;
+
     private String callerLine = CallerDataJsonProvider.FIELD_CALLER_LINE_NUMBER;
+
     private String stackTrace = StackTraceJsonProvider.FIELD_STACK_TRACE;
+
     private String rootStackTraceElement = RootStackTraceElementJsonProvider.FIELD_STACKTRACE_ELEMENT;
+
     private String rootStackTraceElementClass = RootStackTraceElementJsonProvider.FIELD_CLASS_NAME;
+
     private String rootStackTraceElementMethod = RootStackTraceElementJsonProvider.FIELD_METHOD_NAME;
+
     private String tags = TagsJsonProvider.FIELD_TAGS;
+
     private String mdc;
+
     private String keyValuePair;
+
     private String arguments;
 
     public String getLogger() {
-        return logger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setLogger(String logger) {
-        this.logger = logger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getLevel() {
-        return level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setLevel(String level) {
-        this.level = level;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getLevelValue() {
-        return levelValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setLevelValue(String levelValue) {
-        this.levelValue = levelValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * The name of the caller object field.
-     * <p>
-     * If this returns null, then the caller data fields will be written inline at the root level of the JSON event output (e.g. as a sibling to all the other fields in this class).
-     * <p>
-     * If this returns non-null, then the caller data fields will be written inside an object with field name returned by this method
-     *
-     * @return The name of the caller object field.
-     */
+
     public String getCaller() {
-        return caller;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setCaller(String caller) {
-        this.caller = caller;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getCallerClass() {
-        return callerClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setCallerClass(String callerClass) {
-        this.callerClass = callerClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getCallerMethod() {
-        return callerMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setCallerMethod(String callerMethod) {
-        this.callerMethod = callerMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getCallerFile() {
-        return callerFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setCallerFile(String callerFile) {
-        this.callerFile = callerFile;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getCallerLine() {
-        return callerLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setCallerLine(String callerLine) {
-        this.callerLine = callerLine;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getStackTrace() {
-        return stackTrace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setStackTrace(String stackTrace) {
-        this.stackTrace = stackTrace;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getTags() {
-        return tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setTags(String tags) {
-        this.tags = tags;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * The name of the mdc object field.
-     * <p>
-     * If this returns null, then the mdc fields will be written inline at the root level of the JSON event output (e.g. as a sibling to all the other fields in this class).
-     * <p>
-     * If this returns non-null, then the mdc fields will be written inside an object with field name returned by this method
-     *
-     * @return The name of the mdc object field.
-     */
+
     public String getMdc() {
-        return mdc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setMdc(String mdc) {
-        this.mdc = mdc;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 
     public String getKeyValuePair() {
-        return keyValuePair;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setKeyValuePair(String keyValuePair) {
-        this.keyValuePair = keyValuePair;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The name of the arguments object field.
-     * <p>
-     * If this returns null, then the arguments will be written inline at the root level of the JSON event output (e.g. as a sibling to all the other fields in this class).
-     * <p>
-     * If this returns non-null, then the arguments will be written inside an object with field name returned by this method
-     * @return The name of the arguments object field.
-     */
     public String getArguments() {
-        return arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setArguments(String arguments) {
-        this.arguments = arguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRootStackTraceElement() {
-        return rootStackTraceElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRootStackTraceElement(String rootStackTraceElement) {
-        this.rootStackTraceElement = rootStackTraceElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRootStackTraceElementMethod() {
-        return rootStackTraceElementMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRootStackTraceElementMethod(String rootStackTraceElementMethod) {
-        this.rootStackTraceElementMethod = rootStackTraceElementMethod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getRootStackTraceElementClass() {
-        return rootStackTraceElementClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setRootStackTraceElementClass(String rootStackTraceElementClass) {
-        this.rootStackTraceElementClass = rootStackTraceElementClass;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

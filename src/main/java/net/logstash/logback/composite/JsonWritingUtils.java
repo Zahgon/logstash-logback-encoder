@@ -16,9 +16,7 @@
 package net.logstash.logback.composite;
 
 import java.util.Map;
-
 import net.logstash.logback.fieldnames.LogstashCommonFieldNames;
-
 import tools.jackson.core.JsonGenerator;
 
 /**
@@ -29,124 +27,35 @@ import tools.jackson.core.JsonGenerator;
  */
 public class JsonWritingUtils {
 
-    /**
-     * Writes entries of the map as fields.
-     * 
-     * @param generator the {@link JsonGenerator} to produce JSON content
-     * @param map map whose entries are written as JSON field/values
-     */
     public static void writeMapEntries(JsonGenerator generator, Map<?, ?> map) {
-        if (map != null) {
-            for (Map.Entry<?, ?> entry : map.entrySet()) {
-                if (entry.getKey() != null && entry.getValue() != null) {
-                    generator.writePOJOProperty(entry.getKey().toString(), entry.getValue());
-                }
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes a map as String fields to the generator if and only if the {@code fieldName}
-     * and values are not {@code null}.
-     * 
-     * @param generator the {@link JsonGenerator} to produce JSON content
-     * @param fieldName name of the JSON property to write the map content under
-     * @param map map whose entries are written as JSON field/values
-     */
     public static void writeMapStringFields(JsonGenerator generator, String fieldName, Map<String, String> map) {
-        writeMapStringFields(generator, fieldName, map, false);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes a map as String fields to the generator if and only if the {@code fieldName}
-     * and values are not {@code null}.
-     * 
-     * @param generator the {@link JsonGenerator} to produce JSON content
-     * @param fieldName name of the JSON property to write the map content under
-     * @param map map whose entries are written as JSON field/values
-     * @param lowerCaseKeys when true, the map keys will be written in lower case.
-     */
     public static void writeMapStringFields(JsonGenerator generator, String fieldName, Map<String, String> map, boolean lowerCaseKeys) {
-        if (shouldWriteField(fieldName) && map != null && !map.isEmpty()) {
-            generator.writeObjectPropertyStart(fieldName);
-            for (Map.Entry<String, String> entry : map.entrySet()) {
-                String key = entry.getKey() != null && lowerCaseKeys
-                        ? entry.getKey().toLowerCase()
-                        : entry.getKey();
-                writeStringField(generator, key, entry.getValue());
-            }
-            generator.writeEndObject();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes an array of strings to the generator if and only if the {@code fieldName}
-     * and values are not {@code null}.
-     * 
-     * @param generator the {@link JsonGenerator} to produce JSON content
-     * @param fieldName the field name
-     * @param fieldValues the field values
-     */
     public static void writeStringArrayField(JsonGenerator generator, String fieldName, String[] fieldValues) {
-        if (shouldWriteField(fieldName) && fieldValues != null && fieldValues.length > 0) {
-            generator.writeArrayPropertyStart(fieldName);
-            for (String fieldValue : fieldValues) {
-                generator.writeString(fieldValue);
-            }
-            generator.writeEndArray();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes the field to the generator if and only if the {@code fieldName} and
-     * {@code fieldValue} are not {@code null}.
-     * 
-     * @param generator the {@link JsonGenerator} to produce JSON content
-     * @param fieldName the field name
-     * @param fieldValue the field value
-     */
     public static void writeStringField(JsonGenerator generator, String fieldName, String fieldValue) {
-        if (shouldWriteField(fieldName) && fieldValue != null) {
-            generator.writeStringProperty(fieldName, fieldValue);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes the field to the generator if and only if the {@code fieldName} is not {@code null}.
-     * 
-     * @param generator the {@link JsonGenerator} to produce JSON content
-     * @param fieldName the field name
-     * @param fieldValue the field value
-     */
     public static void writeNumberField(JsonGenerator generator, String fieldName, int fieldValue) {
-        if (shouldWriteField(fieldName)) {
-            generator.writeNumberProperty(fieldName, fieldValue);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Writes the field to the generator if and only if the {@code fieldName} is not {@code null}.
-     * 
-     * @param generator the {@link JsonGenerator} to produce JSON content
-     * @param fieldName the field name
-     * @param fieldValue the field value
-     */
     public static void writeNumberField(JsonGenerator generator, String fieldName, long fieldValue) {
-        if (shouldWriteField(fieldName)) {
-            generator.writeNumberProperty(fieldName, fieldValue);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Indicates whether the given field name must be written or not.
-     * A field should be written if its name is not null and not ignored.
-     * 
-     * @param fieldName the field name
-     * @return {@code true} if the field should be written, {@code false} otherwise
-     * 
-     * @see LogstashCommonFieldNames#IGNORE_FIELD_INDICATOR
-     */
     public static boolean shouldWriteField(String fieldName) {
-        return fieldName != null && !fieldName.equals(LogstashCommonFieldNames.IGNORE_FIELD_INDICATOR);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

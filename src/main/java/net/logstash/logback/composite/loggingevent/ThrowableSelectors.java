@@ -22,38 +22,7 @@ import ch.qos.logback.classic.spi.IThrowableProxy;
  */
 public class ThrowableSelectors {
 
-    /**
-     * Returns the innermost cause of {@code throwable}.
-     *
-     * @param throwable the throwable for which to find the root cause
-     * @return the innermost cause, which may be {@code throwable} itself if there
-     *         is no cause, or {@code null} if there is a loop in the causal chain.
-     *
-     * @throws NullPointerException if {@code throwable} is {@code null}
-     */
     public static IThrowableProxy rootCause(IThrowableProxy throwable) {
-        // Keep a second pointer that slowly walks the causal chain.
-        // If the fast pointer ever catches the slower pointer, then there's a loop.
-        IThrowableProxy slowPointer = throwable;
-        boolean advanceSlowPointer = false;
-
-        IThrowableProxy cause;
-        while ((cause = throwable.getCause()) != null) {
-            throwable = cause;
-
-            if (throwable == slowPointer) {
-                // There's a cyclic reference, so no real root cause.
-                return null;
-            }
-
-            if (advanceSlowPointer) {
-                slowPointer = slowPointer.getCause();
-            }
-
-            advanceSlowPointer = !advanceSlowPointer; // only advance every other iteration
-        }
-
-        return throwable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -22,9 +22,7 @@ import tools.jackson.databind.cfg.MapperBuilder;
 /**
  * A {@link MapperBuilderDecorator} that allows enabling/disabling of {@link EnumFeature} features.
  */
-public class EnumFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>>
-        extends FeatureDecorator<B, EnumFeature>
-        implements MapperBuilderDecorator<M, B> {
+public class EnumFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>> extends FeatureDecorator<B, EnumFeature> implements MapperBuilderDecorator<M, B> {
 
     public EnumFeatureDecorator() {
         super(EnumFeature.class);
@@ -32,6 +30,6 @@ public class EnumFeatureDecorator<M extends ObjectMapper, B extends MapperBuilde
 
     @Override
     protected B configure(B builder, EnumFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

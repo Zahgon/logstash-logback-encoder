@@ -36,32 +36,24 @@ public abstract class DestinationConnectionStrategyWithTtl implements Destinatio
 
     @Override
     public void connectSuccess(long connectionStartTimeInMillis, int connectedDestinationIndex, int numDestinations) {
-        if (connectionTTL != null) {
-            connectionExpirationTime = connectionStartTimeInMillis + connectionTTL.getMilliseconds();
-        } else {
-            connectionExpirationTime = Long.MAX_VALUE;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectFailed(long connectionStartTimeInMillis, int failedDestinationIndex, int numDestinations) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean shouldReconnect(long currentTimeInMillis, int currentDestinationIndex, int numDestinations) {
-        return connectionExpirationTime <= currentTimeInMillis;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getConnectionTTL() {
-        return connectionTTL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setConnectionTTL(Duration connectionTTL) {
-        if (connectionTTL != null && connectionTTL.getMilliseconds() <= 0) {
-            throw new IllegalArgumentException("connectionTTL must be > 0");
-        }
-        this.connectionTTL = connectionTTL;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
-
 }

@@ -16,7 +16,6 @@
 package net.logstash.logback.marker;
 
 import net.logstash.logback.argument.StructuredArgument;
-
 import org.slf4j.Marker;
 import tools.jackson.core.JsonGenerator;
 
@@ -44,21 +43,21 @@ public class EmptyLogstashMarker extends LogstashMarker implements StructuredArg
 
     @Override
     public void writeTo(JsonGenerator generator) {
-        // no-op
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String toStringSelf() {
-        return "";
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean equals(Object obj) {
-        return obj instanceof EmptyLogstashMarker && super.equals(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public int hashCode() {
-        return super.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

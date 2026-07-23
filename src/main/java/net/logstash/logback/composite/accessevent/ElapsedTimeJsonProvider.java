@@ -19,26 +19,24 @@ import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import tools.jackson.core.JsonGenerator;
 
 public class ElapsedTimeJsonProvider extends AbstractFieldJsonProvider<IAccessEvent> implements FieldNamesAware<LogstashAccessFieldNames> {
 
     public static final String FIELD_ELAPSED_TIME = "elapsed_time";
-    
+
     public ElapsedTimeJsonProvider() {
         setFieldName(FIELD_ELAPSED_TIME);
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, IAccessEvent event) {
-        JsonWritingUtils.writeNumberField(generator, getFieldName(), event.getElapsedTime());
-    }
-    
-    @Override
-    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        setFieldName(fieldNames.getElapsedTime());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -20,11 +20,9 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import org.slf4j.event.KeyValuePair;
 import tools.jackson.core.JsonGenerator;
@@ -74,87 +72,48 @@ public class KeyValuePairsJsonProvider extends AbstractFieldJsonProvider<ILoggin
 
     @Override
     public void start() {
-        if (!this.includeKeyNames.isEmpty() && !this.excludeKeyNames.isEmpty()) {
-            addError("Both includeKeyNames and excludeKeyNames are not empty.  Only one is allowed to be not empty.");
-        }
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        List<KeyValuePair> keyValuePairs = event.getKeyValuePairs();
-        if (keyValuePairs == null || keyValuePairs.isEmpty()) {
-            return;
-        }
-
-        String fieldName = getFieldName();
-        if (fieldName != null) {
-            generator.writeObjectPropertyStart(getFieldName());
-        }
-
-        for (KeyValuePair keyValuePair : keyValuePairs) {
-            if (keyValuePair.key != null && keyValuePair.value != null
-                    && (includeKeyNames.isEmpty() || includeKeyNames.contains(keyValuePair.key))
-                    && (excludeKeyNames.isEmpty() || !excludeKeyNames.contains(keyValuePair.key))) {
-
-                String key = keyFieldNames.get(keyValuePair.key);
-                if (key == null) {
-                    key = keyValuePair.key;
-                }
-                generator.writePOJOProperty(key, keyValuePair.value);
-            }
-        }
-
-        if (fieldName != null) {
-            generator.writeEndObject();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getKeyValuePair());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getIncludeKeyNames() {
-        return Collections.unmodifiableList(includeKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIncludeKeyName(String includedKeyName) {
-        this.includeKeyNames.add(includedKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeKeyNames(List<String> includeKeyNames) {
-        this.includeKeyNames = new ArrayList<>(includeKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludeKeyNames() {
-        return Collections.unmodifiableList(excludeKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addExcludeKeyName(String excludedKeyName) {
-        this.excludeKeyNames.add(excludedKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExcludeKeyNames(List<String> excludeKeyNames) {
-        this.excludeKeyNames = new ArrayList<>(excludeKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getKeyFieldNames() {
-        return keyFieldNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given keyFieldName entry in the form keyName=fieldName
-     * to use an alternative field name for an KeyValuePair key.
-     *
-     * @param keyFieldName a string in the form kvpKeyName=fieldName that identifies what field name to use for a specific KeyValuePair key.
-     */
     public void addKeyFieldName(String keyFieldName) {
-        String[] split = keyFieldName.split("=");
-        if (split.length != 2) {
-            throw new IllegalArgumentException("keyFieldName (" + keyFieldName + ") must be in the form keyName=fieldName");
-        }
-        keyFieldNames.put(split[0], split[1]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

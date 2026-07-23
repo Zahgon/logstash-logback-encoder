@@ -20,7 +20,6 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.spi.ContextAwareBase;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 
-
 /**
  * Base {@link JsonProvider} that provides default implementations for standard methods.
  *
@@ -32,32 +31,25 @@ public abstract class AbstractJsonProvider<Event extends DeferredProcessingAware
 
     @Override
     public void start() {
-        started = true;
-    }
-    
-    @Override
-    public void stop() {
-        started = false;
-    }
-    
-    @Override
-    public boolean isStarted() {
-        return started;
-    }
-    
-    @Override
-    public void prepareForDeferredProcessing(Event event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
-    /**
-     * Assert the component is started and throw {@link IllegalStateException} if not
-     * 
-     * @throws IllegalStateException if component is not started
-     */
+    @Override
+    public void stop() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public boolean isStarted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void prepareForDeferredProcessing(Event event) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     protected void assertIsStarted() {
-        if (!isStarted()) {
-            throw new IllegalStateException(this.getClass().getSimpleName() + " is not started");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

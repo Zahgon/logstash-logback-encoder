@@ -16,14 +16,13 @@
 package net.logstash.logback.composite;
 
 import java.util.concurrent.atomic.AtomicLong;
-
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 import tools.jackson.core.JsonGenerator;
 
 /**
  * Outputs an incrementing sequence number.
  * Useful for determining if log events get lost along the transport chain.
- * 
+ *
  * @deprecated use {@link net.logstash.logback.composite.loggingevent.SequenceJsonProvider} or {@link net.logstash.logback.composite.accessevent.SequenceJsonProvider} instead.
  */
 @Deprecated
@@ -39,7 +38,6 @@ public class SequenceJsonProvider<Event extends DeferredProcessingAware> extends
 
     @Override
     public void writeTo(JsonGenerator generator, Event iLoggingEvent) {
-        JsonWritingUtils.writeNumberField(generator, getFieldName(), sequenceNumber.incrementAndGet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

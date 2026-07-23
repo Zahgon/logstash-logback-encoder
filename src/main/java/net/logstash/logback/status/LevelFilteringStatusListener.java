@@ -35,43 +35,23 @@ public class LevelFilteringStatusListener extends DelegatingStatusListener {
 
     @Override
     public void addStatusEvent(Status status) {
-        if (status.getEffectiveLevel() >= statusLevel) {
-            super.addStatusEvent(status);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLevel(String level) {
-        if (level.trim().equalsIgnoreCase("INFO")) {
-            this.statusLevel = Status.INFO;
-        } else if (level.trim().equalsIgnoreCase("WARN")) {
-            this.statusLevel = Status.WARN;
-        } else if (level.trim().equalsIgnoreCase("ERROR")) {
-            this.statusLevel = Status.ERROR;
-        } else {
-            throw new IllegalArgumentException(String.format("Unknown level: %s. Must be one of INFO, WARN, or ERROR.", level));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getLevelValue() {
-        return statusLevel;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLevelValue(int levelValue) {
-        if (levelValue < Status.INFO || levelValue > Status.ERROR) {
-            throw new IllegalArgumentException(String.format("Unknown level: %d. Must be between %d and %d, inclusive", levelValue, Status.INFO, Status.ERROR));
-        }
-        statusLevel = levelValue;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setDelegate(StatusListener delegate) {
-        super.setDelegate(delegate);
-        if (delegate instanceof OnPrintStreamStatusListenerBase) {
-            /*
-             * Set retrospective to 0, since we don't have a hook into
-             * filtering the retrospective status messages from the status manager.
-             */
-            ((OnPrintStreamStatusListenerBase) delegate).setRetrospective(0L);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

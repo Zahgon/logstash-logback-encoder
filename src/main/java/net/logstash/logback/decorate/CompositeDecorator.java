@@ -22,23 +22,18 @@ import java.util.concurrent.CopyOnWriteArrayList;
  * Combines a list of decorators into a single decorator, so multiple decorators can be used together.
  */
 public class CompositeDecorator<T, D extends Decorator<T>> implements Decorator<T> {
-    
+
     private final List<D> decorators = new CopyOnWriteArrayList<>();
 
     public T decorate(T decoratable) {
-        T decorated = decoratable;
-        for (Decorator<T> decorator : decorators) {
-            decorated = decorator.decorate(decorated);
-        }
-        return decorated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDecorator(D decorator) {
-        decorators.add(decorator);
-    }
-    
-    public boolean removeDecorator(D decorator) {
-        return decorators.remove(decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    public boolean removeDecorator(D decorator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

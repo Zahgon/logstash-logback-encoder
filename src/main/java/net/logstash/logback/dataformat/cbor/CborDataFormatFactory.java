@@ -18,7 +18,6 @@ package net.logstash.logback.dataformat.cbor;
 import net.logstash.logback.dataformat.DataFormatFactory;
 import net.logstash.logback.decorate.TokenStreamFactoryFeatureDecorator;
 import net.logstash.logback.decorate.cbor.CborWriteFeatureDecorator;
-
 import tools.jackson.core.StreamWriteFeature;
 import tools.jackson.core.TokenStreamFactory;
 import tools.jackson.dataformat.cbor.CBORFactory;
@@ -36,30 +35,16 @@ public class CborDataFormatFactory implements DataFormatFactory<CBORFactory, CBO
 
     @Override
     public String getName() {
-        return CBOR;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CBORFactoryBuilder createTokenStreamFactoryBuilder() {
-        return CBORFactory.builder()
-                /*
-                 * When CBORGenerator is flushed, flush the internal buffer to the underlying outputStream,
-                 * but don't flush the underlying outputStream.
-                 *
-                 * This allows some streaming optimizations when using an encoder.
-                 *
-                 * The encoder generally determines when the stream should be flushed
-                 * by an 'immediateFlush' property.
-                 *
-                 * The 'immediateFlush' property of the encoder can be set to false
-                 * when the appender performs the flushes at appropriate times
-                 * (such as the end of a batch in the AbstractLogstashTcpSocketAppender).
-                 */
-                .disable(StreamWriteFeature.FLUSH_PASSED_TO_STREAM);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public CBORMapper.Builder createMapperBuilder(CBORFactory factory) {
-        return CBORMapper.builder(factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

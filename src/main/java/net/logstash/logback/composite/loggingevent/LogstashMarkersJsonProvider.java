@@ -17,12 +17,10 @@ package net.logstash.logback.composite.loggingevent;
 
 import java.util.Iterator;
 import java.util.List;
-
 import net.logstash.logback.composite.AbstractJsonProvider;
 import net.logstash.logback.composite.JsonProvider;
 import net.logstash.logback.marker.LogstashMarker;
 import net.logstash.logback.marker.Markers;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import org.slf4j.Marker;
 import tools.jackson.core.JsonGenerator;
@@ -35,25 +33,24 @@ public class LogstashMarkersJsonProvider extends AbstractJsonProvider<ILoggingEv
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        writeLogstashMarkerIfNecessary(generator, event.getMarkerList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private void writeLogstashMarkerIfNecessary(JsonGenerator generator, List<Marker> markers) {
         if (markers != null) {
-            for (Marker marker: markers) {
+            for (Marker marker : markers) {
                 writeLogstashMarkerIfNecessary(generator, marker);
             }
         }
     }
-    
+
     private void writeLogstashMarkerIfNecessary(JsonGenerator generator, Marker marker) {
         if (marker != null) {
             if (isLogstashMarker(marker)) {
                 ((LogstashMarker) marker).writeTo(generator);
             }
-            
             if (marker.hasReferences()) {
-                for (Iterator<?> i = marker.iterator(); i.hasNext();) {
+                for (Iterator<?> i = marker.iterator(); i.hasNext(); ) {
                     Marker next = (Marker) i.next();
                     writeLogstashMarkerIfNecessary(generator, next);
                 }
@@ -62,7 +59,6 @@ public class LogstashMarkersJsonProvider extends AbstractJsonProvider<ILoggingEv
     }
 
     public static boolean isLogstashMarker(Marker marker) {
-        return marker instanceof LogstashMarker;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

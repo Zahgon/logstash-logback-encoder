@@ -17,7 +17,6 @@ package net.logstash.logback.composite.loggingevent;
 
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.JsonWritingUtils;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.IThrowableProxy;
 import tools.jackson.core.JsonGenerator;
@@ -35,11 +34,7 @@ public abstract class AbstractThrowableMessageJsonProvider extends AbstractField
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        IThrowableProxy throwable = getThrowable(event);
-        if (throwable != null) {
-            String throwableMessage = throwable.getMessage();
-            JsonWritingUtils.writeStringField(generator, getFieldName(), throwableMessage);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**

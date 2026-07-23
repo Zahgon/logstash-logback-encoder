@@ -43,12 +43,10 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
-
 import javax.net.SocketFactory;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
 import javax.net.ssl.SSLSocketFactory;
-
 import net.logstash.logback.appender.destination.DelegateDestinationConnectionStrategy;
 import net.logstash.logback.appender.destination.DestinationConnectionStrategy;
 import net.logstash.logback.appender.destination.DestinationParser;
@@ -58,7 +56,6 @@ import net.logstash.logback.encoder.CompositeJsonEncoder;
 import net.logstash.logback.encoder.SeparatorParser;
 import net.logstash.logback.encoder.StreamingEncoder;
 import net.logstash.logback.util.ReusableByteBuffer;
-
 import ch.qos.logback.core.encoder.Encoder;
 import ch.qos.logback.core.joran.spi.DefaultClass;
 import ch.qos.logback.core.net.ssl.ConfigurableSSLSocketFactory;
@@ -90,11 +87,12 @@ import com.lmax.disruptor.RingBuffer;
  * @author <a href="mailto:mirko.bernardoni@gmail.com">Mirko Bernardoni</a> (original, which did not use disruptor)
  * @since 11 Jun 2014 (creation date)
  */
-public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredProcessingAware, Listener extends TcpAppenderListener<Event>>
-        extends AsyncDisruptorAppender<Event, Listener> {
+public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredProcessingAware, Listener extends TcpAppenderListener<Event>> extends AsyncDisruptorAppender<Event, Listener> {
 
     protected static final String HOST_NAME_FORMAT = "%3$s";
+
     protected static final String PORT_FORMAT = "%4$d";
+
     public static final String DEFAULT_THREAD_NAME_FORMAT = "logback-appender-" + APPENDER_NAME_FORMAT + "-" + HOST_NAME_FORMAT + ":" + PORT_FORMAT + "-" + THREAD_INDEX_FORMAT;
 
     /**
@@ -116,7 +114,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
      * The default delay before sending data into a newly established connection
      */
     public static final int DEFAULT_INITIALSEND_DELAY = 0;
-    
+
     /**
      * Default size of the queue used to hold logging events that are destined
      * for the remote peer.
@@ -137,10 +135,12 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
     public static final int DEFAULT_WRITE_BUFFER_SIZE = 8192;
 
     private static final NotConnectedException NOT_CONNECTED_EXCEPTION = new NotConnectedException();
+
     private static final ShutdownInProgressException SHUTDOWN_IN_PROGRESS_EXCEPTION = new ShutdownInProgressException();
+
     static {
-        NOT_CONNECTED_EXCEPTION.setStackTrace(new StackTraceElement[] {new StackTraceElement(AbstractLogstashTcpSocketAppender.TcpSendingEventHandler.class.getName(), "onEvent(..)", null, -1)});
-        SHUTDOWN_IN_PROGRESS_EXCEPTION.setStackTrace(new StackTraceElement[] {new StackTraceElement(AbstractLogstashTcpSocketAppender.TcpSendingEventHandler.class.getName(), "onEvent(..)", null, -1)});
+        NOT_CONNECTED_EXCEPTION.setStackTrace(new StackTraceElement[] { new StackTraceElement(AbstractLogstashTcpSocketAppender.TcpSendingEventHandler.class.getName(), "onEvent(..)", null, -1) });
+        SHUTDOWN_IN_PROGRESS_EXCEPTION.setStackTrace(new StackTraceElement[] { new StackTraceElement(AbstractLogstashTcpSocketAppender.TcpSendingEventHandler.class.getName(), "onEvent(..)", null, -1) });
     }
 
     /**
@@ -196,7 +196,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
      * The amount of time to wait before sending data into a newly established connection.
      */
     private Duration initialSendDelay = new Duration(DEFAULT_INITIALSEND_DELAY);
-    
+
     /**
      * Human readable identifier of the client (used for logback status messages)
      */
@@ -285,7 +285,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
      * The {@link ScheduledExecutorService} used to execute house keeping tasks.
      */
     private ScheduledThreadPoolExecutor executorService;
-    
+
     /**
      * Event handler responsible for performing the TCP transmission.
      */
@@ -318,6 +318,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
          * Used to detect write timeouts.
          */
         private volatile long lastSendStartNanoTime;
+
         /**
          * Time at which the last event send was completed (e.g. after write/flush).
          * Used to calculate if a keep alive message
@@ -363,7 +364,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
          * Set when {@link #onStart()} but stays uninitialized if encoder is a "raw" {@link Encoder}.
          */
         private ReusableByteBuffer buffer;
-        
+
         /**
          * When run, if the {@link AbstractLogstashTcpSocketAppender#keepAliveDuration}
          * has elapsed since the last event was sent,
@@ -378,7 +379,6 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
          * has elapsed since the last event was sent,
          * then the event handler will send the {@link AbstractLogstashTcpSocketAppender#keepAliveMessage}
          * to the socket OutputStream.</p>
-         *
          */
         private class KeepAliveRunnable implements Runnable {
 
@@ -386,32 +386,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
 
             @Override
             public void run() {
-                long lastSendEnd = lastSendEndNanoTime;
-                long currentNanoTime = System.nanoTime();
-                if (hasKeepAliveDurationElapsed(lastSendEnd, currentNanoTime)) {
-                    /*
-                     * Publish a keep alive message to the RingBuffer.
-                     *
-                     * A null event indicates that this is a keep alive message.
-                     *
-                     * Use tryPublishEvent instead of publishEvent, because if the ring buffer is full,
-                     * there's really no need to send a keep alive, since
-                     * there are other messages waiting to be sent.
-                     */
-                    getDisruptor().getRingBuffer().tryPublishEvent(getEventTranslator(), null);
-                    scheduleKeepAlive(currentNanoTime);
-                } else {
-                    scheduleKeepAlive(lastSendEnd);
-                }
-
-                if (previousDestinationIndex != connectedDestinationIndex) {
-                    /*
-                     * Destination has changed since last keep alive event,
-                     * so update the thread name
-                     */
-                    updateCurrentThreadName();
-                }
-                previousDestinationIndex = connectedDestinationIndex;
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
 
@@ -433,57 +408,8 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
 
             @Override
             public Void call() throws Exception {
-                updateCurrentThreadName();
-                try {
-                    while (true) {
-                        try {
-                            if (inputStream.read() == -1) {
-                                /*
-                                 * End of stream reached, so we're done.
-                                 */
-                                return null;
-                            }
-                        } catch (SocketTimeoutException e) {
-                            /*
-                             * ignore, and try again
-                             */
-                        } catch (Exception e) {
-                            /*
-                             * Something else bad happened, so we're done.
-                             */
-                            throw e;
-                        }
-                    }
-                } finally {
-                    if (!Thread.currentThread().isInterrupted()) {
-                        executorService.submit(() ->
-                            /*
-                             * https://github.com/logfellow/logstash-logback-encoder/issues/341
-                             *
-                             * Pro-actively trigger the event handler's onEvent method in the handler thread
-                             * by publishing a null event (which usually means a keepAlive event).
-                             *
-                             * When onEvent handles the event in the handler thread,
-                             * it will detect that readerFuture.isDone() and reopen the socket.
-                             *
-                             * Without this, onEvent would not be called until the next event,
-                             * which might not occur for a while.
-                             * So, this is really just an optimization to reopen the socket as soon as possible.
-                             *
-                             * We can't reopen the socket from this thread,
-                             * since all socket open/close must be done from the event handler thread.
-                             *
-                             * There is a potential race condition here as well, since
-                             * onEvent could be triggered before the readerFuture completes.
-                             * We reduce (but not eliminate) the chance of that happening by
-                             * scheduling this task on the executorService.
-                             */
-                            getDisruptor().getRingBuffer().tryPublishEvent(getEventTranslator(), null)
-                        );
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
-
         }
 
         /**
@@ -500,108 +426,16 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
 
             @Override
             public void run() {
-                long lastSendStart = lastSendStartNanoTime; // volatile read
-                long lastSendEnd = lastSendEndNanoTime;     // volatile read
-
-                /*
-                 * A write is in progress if the start is greater than the end
-                 */
-                if (lastSendStart > lastSendEnd && lastSendStart != lastDetectedStartNanoTime) {
-
-                    long elapsedSendTimeInMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - lastSendStart);
-                    if (elapsedSendTimeInMillis > writeTimeout.getMilliseconds()) {
-                        lastDetectedStartNanoTime = lastSendStart;
-                        addWarn(peerId + "Detected write timeout after " + elapsedSendTimeInMillis + "ms (writeTimeout=" + getWriteTimeout() + "). Closing socket to force reconnect.");
-                        closeSocket();
-                    }
-                }
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
-        
-        
+
         @Override
         public void onEvent(LogEvent<Event> logEvent, long sequence, boolean endOfBatch) throws Exception {
-
-            while (true) {
-                /*
-                 * Save local references to the outputStream and socket
-                 * in case the WriteTimeoutRunnable closes the socket.
-                 */
-                Socket socket = this.socket; // volatile read
-                OutputStream outputStream = this.outputStream; // volatile read
-
-                if (socket == null && (!isStarted() || Thread.currentThread().isInterrupted())) {
-                    /*
-                     * Handle shutdown in progress
-                     *
-                     * This will occur if shutdown occurred during reopen()
-                     */
-                    fireEventSendFailure(logEvent.event, SHUTDOWN_IN_PROGRESS_EXCEPTION);
-                    break;
-                }
-
-                /*
-                 * If socket == null here, it means that a write timed out,
-                 * and the socket was closed by the WriteTimeoutRunnable.
-                 * 
-                 * Note: a warning status has already been emitted by WriteTimeoutRunnable,
-                 *       no need to repeat here.
-                 */
-                if (socket == null) {
-                    reopenSocket();
-                    continue;
-                }
-                
-                /*
-                 * If readerFuture.isDone(), then the destination has shut down its output (our input),
-                 * and the destination is probably no longer listening to its input (our output).
-                 * This will be the case for Amazon's Elastic Load Balancers (ELB)
-                 * when an instance behind the ELB becomes unhealthy while we're connected to it.
-                 */
-                Future<?> readerFuture = this.readerFuture;  // volatile read
-                if (readerFuture.isDone()) {
-                    String msg = "destination terminated the connection";
-                    try {
-                        readerFuture.get();
-                    } catch (ExecutionException e) {
-                        msg += " (cause: " + e.getCause().getMessage() + ")";
-                    }
-
-                    addInfo(peerId + msg + ". Reconnecting.");
-                    reopenSocket();
-                    continue;
-                }
-                
-                /*
-                 * Write the event in the output stream.
-                 * Drop event if encoder throws an exception.
-                 * Reconnect if an exception is thrown by the connection stream itself.
-                 */
-                try {
-                    writeEvent(socket, outputStream, logEvent, endOfBatch);
-                    return;
-                    
-                } catch (EncoderException e) {
-                    /*
-                     * Encoding threw an exception. Warn and drop event before it becomes a "poison".
-                     */
-                    addWarn(peerId + "Encoder failed to encode event. Dropping event.", e.getCause());
-                    fireEventSendFailure(logEvent.event, e.getCause());
-                    break;
-                    
-                } catch (Exception e) {
-                    /*
-                     * Any other exception is thrown by the socket stream (or bug in the code).
-                     * Re-open the socket and get a fresh new stream.
-                     */
-                    addWarn(peerId + "Unable to send event. Reconnecting.", e);
-                    reopenSocket();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void writeEvent(Socket socket, OutputStream outputStream, LogEvent<Event> logEvent, boolean endOfBatch) throws IOException, EncoderException {
-
             long startWallTime = System.currentTimeMillis();
             long startNanoTime = System.nanoTime();
             lastSendStartNanoTime = startNanoTime;
@@ -627,11 +461,9 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
             }
             long endNanoTime = System.nanoTime();
             lastSendEndNanoTime = endNanoTime;
-
             if (logEvent.event != null) {
                 fireEventSent(socket, logEvent.event, endNanoTime - startNanoTime);
             }
-
             /*
              * Should we close the current connection, and attempt to reconnect to another destination?
              */
@@ -642,7 +474,6 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
             }
         }
 
-        
         @SuppressWarnings("unchecked")
         private void encode(Event event, OutputStream outputStream) throws IOException, EncoderException {
             if (encoder instanceof StreamingEncoder) {
@@ -672,34 +503,19 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 }
             }
         }
-        
-        
+
         private boolean hasKeepAliveDurationElapsed(long lastSentNanoTime, long currentNanoTime) {
-            return isKeepAliveEnabled()
-                    && lastSentNanoTime + TimeUnit.MILLISECONDS.toNanos(keepAliveDuration.getMilliseconds()) < currentNanoTime;
+            return isKeepAliveEnabled() && lastSentNanoTime + TimeUnit.MILLISECONDS.toNanos(keepAliveDuration.getMilliseconds()) < currentNanoTime;
         }
 
         @Override
         public void onStart() {
-            this.destinationAttemptStartTimes = new long[destinations.size()];
-            
-            if (encoder instanceof CompositeJsonEncoder) {
-                this.buffer = new ReusableByteBuffer(((CompositeJsonEncoder<Event>) encoder).getMinBufferSize());
-            } else if (encoder instanceof StreamingEncoder) {
-                this.buffer = new ReusableByteBuffer();
-            }
-            
-            openSocket();
-            scheduleKeepAlive(System.nanoTime());
-            scheduleWriteTimeout();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onShutdown() {
-            unscheduleWriteTimeout();
-            unscheduleKeepAlive();
-            closeEncoder();
-            closeSocket();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private synchronized void reopenSocket() {
@@ -722,7 +538,6 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 long startWallTime = System.currentTimeMillis();
                 Socket tempSocket = null;
                 OutputStream tempOutputStream = null;
-
                 /*
                  * Choose next server
                  */
@@ -732,7 +547,6 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                      * Update peerId (for status message)
                      */
                     peerId = "Log destination " + currentDestination + ": ";
-
                     /*
                      * Delay the connection attempt if the last attempt to the selected destination
                      * was less than the reconnectionDelay.
@@ -743,14 +557,11 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                         if (errorCount < MAX_REPEAT_CONNECTION_ERROR_LOG * destinations.size()) {
                             addWarn(peerId + "Waiting " + sleepTime + "ms before attempting reconnection.");
                         }
-                        
                         sleepUnlessStopped(sleepTime);
-
                         // reset the start time to be after the wait period.
                         startWallTime = System.currentTimeMillis();
                     }
                     destinationAttemptStartTimes[destinationIndex] = startWallTime;
-
                     /*
                      * Set the SO_TIMEOUT so that SSL handshakes will timeout if they take too long.
                      *
@@ -758,75 +569,55 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                      */
                     tempSocket = socketFactory.createSocket();
                     tempSocket.setSoTimeout((int) connectionTimeout.getMilliseconds());
-                    
                     /*
                      * currentDestination is unresolved, so a new InetSocketAddress
                      * must be created to resolve the hostname.
                      */
                     tempSocket.connect(new InetSocketAddress(getHostString(currentDestination), currentDestination.getPort()), (int) connectionTimeout.getMilliseconds());
-                    
                     /*
                      * Trigger SSL handshake immediately and declare the socket unconnected if it fails
                      */
                     if (tempSocket instanceof SSLSocket) {
                         ((SSLSocket) tempSocket).startHandshake();
                     }
-
                     /*
                      * Issue #218, make buffering the output stream optional.
                      */
-                    tempOutputStream = writeBufferSize > 0
-                            ? new BufferedOutputStream(tempSocket.getOutputStream(), writeBufferSize)
-                            : tempSocket.getOutputStream();
-
+                    tempOutputStream = writeBufferSize > 0 ? new BufferedOutputStream(tempSocket.getOutputStream(), writeBufferSize) : tempSocket.getOutputStream();
                     addInfo(peerId + "connection established.");
-
                     this.socket = tempSocket;
                     this.outputStream = tempOutputStream;
-
                     boolean shouldUpdateThreadName = (destinationIndex != connectedDestinationIndex);
                     connectedDestinationIndex = destinationIndex;
                     connectedDestination = currentDestination;
-
                     connectionStrategy.connectSuccess(startWallTime, destinationIndex, destinations.size());
-
                     if (shouldUpdateThreadName) {
                         /*
                          * destination has changed, so update the thread name
                          */
                         updateCurrentThreadName();
                     }
-
-                    this.readerFuture = scheduleReaderCallable(
-                            new ReaderCallable(tempSocket.getInputStream()));
-
+                    this.readerFuture = scheduleReaderCallable(new ReaderCallable(tempSocket.getInputStream()));
                     fireConnectionOpened(this.socket);
-
                     /*
                      * wait for initialSendDelay before returning and start sending data in the newly
                      * established connection
                      */
                     sleepUnlessStopped(initialSendDelay.getMilliseconds());
-                    
                     return;
-                }
-                /*
+                }/*
                  * We have been interrupted (appender stopped) while waiting between connection attempts
                  * or during initialSendDelay
                  */
-                catch (InterruptedException ie) {
+                 catch (InterruptedException ie) {
                     CloseUtil.closeQuietly(tempOutputStream);
                     CloseUtil.closeQuietly(tempSocket);
-                    
                     Thread.currentThread().interrupt();
-                }
-                catch (Exception e) {
+                } catch (Exception e) {
                     CloseUtil.closeQuietly(tempOutputStream);
                     CloseUtil.closeQuietly(tempSocket);
-
                     connectionStrategy.connectFailed(startWallTime, destinationIndex, destinations.size());
                     fireConnectionFailed(currentDestination, e);
-
                     /*
                      * Avoid spamming status messages by checking the MAX_REPEAT_CONNECTION_ERROR_LOG.
                      */
@@ -836,12 +627,11 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 }
             }
         }
-        
-        
+
         /**
          * Sleep for the given amount of time and throws an {@link InterruptedException} if appender
          * is stopped while waiting.
-         * 
+         *
          * @param millis the amount of time to wait
          * @throws InterruptedException thrown if the appender is stopped while waiting
          */
@@ -850,16 +640,14 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 throw new InterruptedException();
             }
         }
-        
+
         private synchronized void closeSocket() {
             connectedDestination = null;
             CloseUtil.closeQuietly(outputStream);
             outputStream = null;
-
             CloseUtil.closeQuietly(socket);
             fireConnectionClosed(socket);
             socket = null;
-
             if (this.readerFuture != null) {
                 /*
                  * This shouldn't be necessary, since closing the socket
@@ -883,10 +671,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 }
                 long delay = TimeUnit.MILLISECONDS.toNanos(keepAliveDuration.getMilliseconds()) - (System.nanoTime() - basedOnNanoTime);
                 try {
-                    keepAliveFuture = executorService.schedule(
-                        keepAliveRunnable,
-                        delay,
-                        TimeUnit.NANOSECONDS);
+                    keepAliveFuture = executorService.schedule(keepAliveRunnable, delay, TimeUnit.NANOSECONDS);
                 } catch (RejectedExecutionException e) {
                     /*
                      * if scheduling failed, it means that the appender is shutting down.
@@ -895,6 +680,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 }
             }
         }
+
         private synchronized void unscheduleKeepAlive() {
             if (keepAliveFuture != null) {
                 keepAliveFuture.cancel(true);
@@ -908,6 +694,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 }
             }
         }
+
         private synchronized void scheduleWriteTimeout() {
             if (isWriteTimeoutEnabled() && !Thread.currentThread().isInterrupted()) {
                 if (writeTimeoutRunnable == null) {
@@ -915,11 +702,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 }
                 long delay = writeTimeout.getMilliseconds();
                 try {
-                    writeTimeoutFuture = executorService.scheduleWithFixedDelay(
-                            writeTimeoutRunnable,
-                            delay,
-                            delay,
-                            TimeUnit.MILLISECONDS);
+                    writeTimeoutFuture = executorService.scheduleWithFixedDelay(writeTimeoutRunnable, delay, delay, TimeUnit.MILLISECONDS);
                 } catch (RejectedExecutionException e) {
                     /*
                      * if scheduling failed, it means that the appender is shutting down.
@@ -928,6 +711,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
                 }
             }
         }
+
         private synchronized void unscheduleWriteTimeout() {
             if (writeTimeoutFuture != null) {
                 writeTimeoutFuture.cancel(true);
@@ -942,12 +726,12 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
             }
         }
     }
-    
-    
+
     /**
      * Wrap exceptions thrown by {@link Encoder}
      */
     private static class EncoderException extends Exception {
+
         EncoderException(Throwable cause) {
             super(cause);
         }
@@ -962,6 +746,7 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
     private static class UnconnectedConfigurableSSLSocketFactory extends ConfigurableSSLSocketFactory {
 
         private final SSLParametersConfiguration parameters;
+
         private final SSLSocketFactory delegate;
 
         UnconnectedConfigurableSSLSocketFactory(SSLParametersConfiguration parameters, SSLSocketFactory delegate) {
@@ -972,11 +757,8 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
 
         @Override
         public Socket createSocket() throws IOException {
-            SSLSocket socket = (SSLSocket) delegate.createSocket();
-            parameters.configure(new SSLConfigurableSocket(socket));
-            return socket;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     public AbstractLogstashTcpSocketAppender() {
@@ -986,293 +768,103 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
 
     @Override
     protected EventHandler<LogEvent<Event>> createEventHandler() {
-        return new TcpSendingEventHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public boolean isStarted() {
-        CountDownLatch latch = this.shutdownLatch;
-        return latch != null && latch.getCount() != 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void start() {
-        if (isStarted()) {
-            return;
-        }
-        int errorCount = 0;
-        if (encoder == null) {
-            errorCount++;
-            addError("No encoder was configured. Use <encoder> to specify the fully qualified class name of the encoder to use");
-        }
-
-        /*
-         * Make sure at least one destination has been specified
-         */
-        if (destinations.isEmpty()) {
-            errorCount++;
-            addError("No destination was configured. Use <destination> to add one or more destinations to the appender");
-        }
-
-        /*
-         * Create socket factory
-         */
-        if (errorCount == 0 && socketFactory == null) {
-            if (sslConfiguration == null) {
-                socketFactory = SocketFactory.getDefault();
-            } else {
-
-                try {
-                    SSLContext sslContext = getSsl().createContext(this);
-                    SSLParametersConfiguration parameters = getSsl().getParameters();
-                    parameters.setContext(getContext());
-
-                    socketFactory = new UnconnectedConfigurableSSLSocketFactory(
-                            parameters,
-                            sslContext.getSocketFactory());
-                } catch (Exception e) {
-                    addError("Unable to create ssl context", e);
-                    errorCount++;
-                }
-            }
-        }
-
-        if (keepAliveMessage != null) {
-            keepAliveBytes = keepAliveMessage.getBytes(keepAliveCharset);
-        }
-
-        if (errorCount == 0) {
-          
-            encoder.setContext(getContext());
-            if (!encoder.isStarted()) {
-                encoder.start();
-            }
-
-            /*
-             * Start with an initial core size of 1 to handle the Reader thread
-             */
-            int threadPoolCoreSize = 1;
-            /*
-             * Increase the core size to handle the keep alive thread
-             */
-            if (isKeepAliveEnabled()) {
-                threadPoolCoreSize++;
-            }
-            /*
-             * Increase the core size to handle the write timeout detection thread
-             */
-            if (isWriteTimeoutEnabled()) {
-                threadPoolCoreSize++;
-            }
-            this.executorService = new ScheduledThreadPoolExecutor(
-                    threadPoolCoreSize,
-                    getThreadFactory());
-
-            /*
-             * This ensures that cancelled tasks do not hold up shutdown.
-             */
-            this.executorService.setRemoveOnCancelPolicy(true);
-            
-            this.shutdownLatch = new CountDownLatch(1);
-            super.start();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void stop() {
-        if (!isStarted()) {
-            return;
-        }
-        
-        super.stop();
-
-        /*
-         * Stop waiting to reconnect (if reconnect logic is currently waiting)
-         */
-        this.shutdownLatch.countDown();
-             
-        /*
-         * Stop executor service
-         */
-        this.executorService.shutdown();
-        try {
-            if (!this.executorService.awaitTermination(1, TimeUnit.MINUTES)) {
-                addWarn("Some queued events have not been logged due to requested shutdown");
-            }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            addWarn("Some queued events have not been logged due to requested shutdown", e);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Future<?> scheduleReaderCallable(Callable<Void> readerCallable) {
-        return executorService.submit(readerCallable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireEventSent(Socket socket, Event event, long durationInNanos) {
-        if (event != null) {
-            safelyFireEvent(l -> l.eventSent(this, socket, event, durationInNanos));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireEventSendFailure(Event event, Throwable reason) {
-        if (event != null) {
-            safelyFireEvent(l -> l.eventSendFailure(this, event, reason));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireConnectionOpened(Socket socket) {
-        safelyFireEvent(l -> l.connectionOpened(this, socket));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireConnectionClosed(Socket socket) {
-        safelyFireEvent(l -> l.connectionClosed(this, socket));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireConnectionFailed(InetSocketAddress address, Throwable throwable) {
-        safelyFireEvent(l -> l.connectionFailed(this, address, throwable));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
     public Encoder<Event> getEncoder() {
-        return encoder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEncoder(Encoder<Event> encoder) {
-        this.encoder = encoder;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public SocketFactory getSocketFactory() {
-        return socketFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the {@link SocketFactory} used to create client {@link Socket}s to which to communicate.
-     * Use {@code null} to use the system default SocketFactory.
-     * 
-     * @param socketFactory the socket factory to use to create connections with remote destinations.
-     */
     public void setSocketFactory(SocketFactory socketFactory) {
-        this.socketFactory = socketFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given destination (or destinations) to the list of potential destinations
-     * to which to send logs.
-     * <p>
-     *
-     * The string is a comma separated list of destinations in the form of hostName[:portNumber].
-     * <p>
-     * If portNumber is not provided, then the default ({@value #DEFAULT_PORT}) will be used
-     * <p>
-     *
-     * For example, "host1.domain.com,host2.domain.com:5560"
-     * 
-     * @param destination comma-separated list of destinations in the form of {@code hostName[:portNumber]}
-     */
     public void addDestination(final String destination) throws IllegalArgumentException {
-
-        List<InetSocketAddress> parsedDestinations = DestinationParser.parse(destination, DEFAULT_PORT);
-
-        addDestinations(parsedDestinations.toArray(new InetSocketAddress[0]));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given destinations to the list of potential destinations.
-     * 
-     * @param destinations the {@link InetSocketAddress} to add to the list of valid destinations
-     */
-    public void addDestinations(InetSocketAddress... destinations) throws IllegalArgumentException  {
-        if (destinations == null) {
-            return;
-        }
-
-        for (InetSocketAddress destination : destinations) {
-            try {
-                InetAddress.getByName(getHostString(destination));
-            } catch (UnknownHostException ex) {
-                /*
-                 * Warn, but don't fail startup, so that transient
-                 * DNS problems are allowed to resolve themselves eventually.
-                 */
-                addWarn("Invalid destination '" + getHostString(destination) + "': host unknown (was '" + getHostString(destination) + "').");
-            }
-            this.destinations.add(destination);
-        }
+    public void addDestinations(InetSocketAddress... destinations) throws IllegalArgumentException {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the host string from the given destination,
-     * avoiding a DNS hit if possible.
-     * 
-     * @param destination the {@link InetSocketAddress} to get the host string from
-     * @return the host string of the given destination
-     */
     protected String getHostString(InetSocketAddress destination) {
-
-        /*
-         * Avoid the potential DNS hit by using getHostString() instead of getHostName()
-         */
-        return destination.getHostString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void updateCurrentThreadName() {
-        Thread.currentThread().setName(calculateThreadName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected List<Object> getThreadNameFormatParams() {
-        List<Object> superThreadNameFormatParams = super.getThreadNameFormatParams();
-        List<Object> threadNameFormatParams = new ArrayList<>(superThreadNameFormatParams.size() + 2);
-
-        threadNameFormatParams.addAll(superThreadNameFormatParams);
-        InetSocketAddress currentDestination = this.destinations.get(connectedDestinationIndex);
-        threadNameFormatParams.add(getHostString(currentDestination));
-        threadNameFormatParams.add(currentDestination.getPort());
-        return threadNameFormatParams;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Return the destinations in which to attempt to send logs.
-     * 
-     * @return an ordered list of {@link InetSocketAddress} representing the configured destinations
-     */
     public List<InetSocketAddress> getDestinations() {
-        return Collections.unmodifiableList(destinations);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Time period for which to wait after failing to connect to all servers,
-     * before attempting to reconnect.
-     * Default is {@value #DEFAULT_RECONNECTION_DELAY} milliseconds.
-     * 
-     * @param delay the reconnection delay
-     */
     public void setReconnectionDelay(Duration delay) {
-        if (delay == null || delay.getMilliseconds() <= 0) {
-            throw new IllegalArgumentException("reconnectionDelay must be > 0");
-        }
-        this.reconnectionDelay = delay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getReconnectionDelay() {
-        return reconnectionDelay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Time period to wait before sending data into a newly established connection.
-     * 
-     * @param delay the time to wait before sending the first data
-     */
     public void setInitialSendDelay(Duration delay) {
-        if (delay == null || delay.getMilliseconds() < 0) {
-            throw new IllegalArgumentException("initialSendDelay must be >= 0");
-        }
-        this.initialSendDelay = delay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Duration getInitialSendDelay() {
-        return initialSendDelay;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -1284,15 +876,12 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
      * @see PreferPrimaryDestinationConnectionStrategy#setSecondaryConnectionTTL(Duration)
      * @param secondaryConnectionTTL the TTL of a connection when connected to a secondary destination
      * @throws IllegalStateException if the {@link #connectionStrategy} is not a {@link PreferPrimaryDestinationConnectionStrategy}
-     * 
+     *
      * @deprecated use {@link PreferPrimaryDestinationConnectionStrategy#setSecondaryConnectionTTL(Duration)} instead.
      */
     @Deprecated
     public void setSecondaryConnectionTTL(Duration secondaryConnectionTTL) {
-        addWarn(
-              "Setting <secondaryConnectionTTL> directly on the appender is deprecated. "
-            + "Instead you should explicitly set the connection strategy to <preferPrimary> and set its <secondaryConnectionTTL> property to the desired value.");
-
+        addWarn("Setting <secondaryConnectionTTL> directly on the appender is deprecated. " + "Instead you should explicitly set the connection strategy to <preferPrimary> and set its <secondaryConnectionTTL> property to the desired value.");
         if (connectionStrategy instanceof PreferPrimaryDestinationConnectionStrategy) {
             ((PreferPrimaryDestinationConnectionStrategy) connectionStrategy).setSecondaryConnectionTTL(secondaryConnectionTTL);
         } else {
@@ -1302,10 +891,10 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
 
     /**
      * Convenience method for accessing {@link PreferPrimaryDestinationConnectionStrategy#getSecondaryConnectionTTL()}.
-     * 
+     *
      * @return the secondary connection TTL or {@code null} if the connection strategy is not a {@link PreferPrimaryDestinationConnectionStrategy}.
      * @deprecated use {@link PreferPrimaryDestinationConnectionStrategy#getSecondaryConnectionTTL()} instead.
-     * 
+     *
      * @see #getConnectionStrategy()
      * @see PreferPrimaryDestinationConnectionStrategy#getSecondaryConnectionTTL()
      */
@@ -1317,53 +906,26 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
         return null;
     }
 
-    /**
-     * Set the connection timeout when establishing a connection to a remote destination.
-     * 
-     * <p>Use {@code 0} for an "infinite timeout" which often really means "use the OS defaults".</p>
-     * 
-     * @param connectionTimeout connection timeout
-     */
     public void setConnectionTimeout(Duration connectionTimeout) {
-        if (Objects.requireNonNull(connectionTimeout).getMilliseconds() < 0) {
-            throw new IllegalArgumentException("connectionTimeout must be a positive value");
-        }
-        this.connectionTimeout = connectionTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the connection timeout used when establishing a TCP connection to a remote destination.
-     * 
-     * @return the connection timeout (never null).
-     */
     public Duration getConnectionTimeout() {
-        return connectionTimeout;
-    }
-    
-    
-    public int getWriteBufferSize() {
-        return writeBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The number of bytes available in the write buffer.
-     * Defaults to {@value #DEFAULT_WRITE_BUFFER_SIZE}.
-     *
-     * <p>
-     * If less than or equal to zero, buffering the output stream will be disabled.
-     * If buffering is disabled, the writer thread can slow down, but
-     * it will also can prevent dropping events in the buffer on flaky connections.
-     * 
-     * @param writeBufferSize the write buffer size in bytes
-     */
+    public int getWriteBufferSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public void setWriteBufferSize(int writeBufferSize) {
-        this.writeBufferSize = writeBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Returns the maximum number of events in the queue.
      * Alias for {@link #getRingBufferSize()}.
-     * 
+     *
      * @return the size of the ring buffer
      * @deprecated use {@link #getRingBufferSize()} instead.
      */
@@ -1385,159 +947,68 @@ public abstract class AbstractLogstashTcpSocketAppender<Event extends DeferredPr
     }
 
     public SSLConfiguration getSsl() {
-        return sslConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Set this to non-null to use SSL.
-     * See <a href="http://logback.qos.ch/manual/usingSSL.html"> the logback manual</a>
-     * for details on how to configure SSL for a client.
-     * 
-     * @param sslConfiguration the SSL configuration
-     */
+
     public void setSsl(SSLConfiguration sslConfiguration) {
-        this.sslConfiguration = sslConfiguration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getKeepAliveDuration() {
-        return keepAliveDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * If this duration elapses without an event being sent,
-     * then the {@link #keepAliveMessage} will be sent to the socket in
-     * order to keep the connection alive.
-     *
-     * <p>When {@code null}, zero or negative, no keepAlive messages will be sent.</p>
-     * 
-     * @param keepAliveDuration duration between consecutive keep alive messages
-     */
+
     public void setKeepAliveDuration(Duration keepAliveDuration) {
-        this.keepAliveDuration = keepAliveDuration;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getKeepAliveMessage() {
-        return keepAliveMessage;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Message to send for keeping the connection alive
-     * if {@link #keepAliveDuration} is non-null and strictly positive.
-     *
-     * <p>The following values have special meaning:</p>
-     * <ul>
-     * <li>{@code null} or empty string = no keep alive.</li>
-     * <li>"{@code SYSTEM}" = operating system new line (default).</li>
-     * <li>"{@code UNIX}" = unix line ending (\n).</li>
-     * <li>"{@code WINDOWS}" = windows line ending (\r\n).</li>
-     * </ul>
-     *
-     * <p>Any other value will be used as-is.</p>
-     * 
-     * @param keepAliveMessage the keep alive message
-     */
+
     public void setKeepAliveMessage(String keepAliveMessage) {
-        this.keepAliveMessage = SeparatorParser.parseSeparator(keepAliveMessage);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isKeepAliveEnabled() {
-        return this.keepAliveDuration != null && this.keepAliveDuration.getMilliseconds() > 0
-            && this.keepAliveMessage != null && !this.keepAliveMessage.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Whether the write timeout feature is enabled or not.
-     * 
-     * @return {@code true} when the appender should try to detect write timeouts, {@code false} otherwise.
-     */
     public boolean isWriteTimeoutEnabled() {
-        return this.writeTimeout.getMilliseconds() > 0;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Charset getKeepAliveCharset() {
-        return keepAliveCharset;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The charset to use when writing the {@link #keepAliveMessage}.
-     * Defaults to UTF-8.
-     * 
-     * @param keepAliveCharset charset encoding for the keep alive message
-     */
     public void setKeepAliveCharset(Charset keepAliveCharset) {
-        this.keepAliveCharset = Objects.requireNonNull(keepAliveCharset);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Pattern used by the to set the handler thread name.
-     * Defaults to {@value #DEFAULT_THREAD_NAME_FORMAT}.
-     * <p>
-     *
-     * If you change the {@link #setThreadFactory(ThreadFactory) threadFactory},
-     * then this value may not be honored.
-     * <p>
-     *
-     * The string is a format pattern understood by {@link Formatter#format(String, Object...)}.
-     * {@link Formatter#format(String, Object...)} is used to
-     * construct the actual thread name prefix.
-     * The first argument (%1$s) is the string appender name.
-     * The second argument (%2$d) is the numerical thread index.
-     * The third argument (%3$s) is the string hostname of the currently connected destination.
-     * The fourth argument (%4$d) is the numerical port of the currently connected destination.
-     * Other arguments can be made available by subclasses.
-     * 
-     * @param threadNameFormat thread name format pattern
-     */
     @Override
     public void setThreadNameFormat(String threadNameFormat) {
-        super.setThreadNameFormat(threadNameFormat);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DestinationConnectionStrategy getConnectionStrategy() {
-        return connectionStrategy;
-    }
-    @DefaultClass(DelegateDestinationConnectionStrategy.class)
-    public void setConnectionStrategy(DestinationConnectionStrategy destinationConnectionStrategy) {
-        this.connectionStrategy = Objects.requireNonNull(destinationConnectionStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the currently connected destination as an {@link Optional}.
-     * The {@link Optional} will be absent if the appender is not currently connected.
-     *
-     * @return the currently connected destination as an {@link Optional}.
-     *         The {@link Optional} will be absent if the appender is not currently connected.
-     */
+    @DefaultClass(DelegateDestinationConnectionStrategy.class)
+    public void setConnectionStrategy(DestinationConnectionStrategy destinationConnectionStrategy) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public Optional<InetSocketAddress> getConnectedDestination() {
-        return Optional.ofNullable(this.connectedDestination);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Duration getWriteTimeout() {
-        return writeTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the time period for which to wait for a write to complete before timing out
-     * and attempting to reconnect to that destination.
-     * This timeout is used to detect connections where the receiver stops reading.
-     * 
-     * <p>The timeout must be &gt; 0. A timeout of zero is interpreted as an infinite timeout
-     * which effectively means "no write timeout".
-     *
-     * <p>Note that since a blocking java socket output stream does not have a concept
-     * of a write timeout, a task will be scheduled with the same frequency as the write
-     * timeout in order to detect stuck writes.
-     * It is recommended to use longer write timeouts (e.g. &gt; 30s, or minutes),
-     * rather than short write timeouts, so that this task does not execute too frequently.
-     * Also, this approach means that it could take up to two times the write timeout
-     * before a write timeout is detected.
-     * 
-     * @param writeTimeout the write timeout
-     */
     public void setWriteTimeout(Duration writeTimeout) {
-        if (writeTimeout == null || writeTimeout.getMilliseconds() < 0) {
-            throw new IllegalArgumentException("writeTimeout must be >= 0");
-        }
-        this.writeTimeout = writeTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

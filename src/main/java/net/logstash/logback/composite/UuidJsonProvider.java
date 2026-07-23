@@ -63,31 +63,26 @@ public class UuidJsonProvider<Event extends DeferredProcessingAware> extends Abs
 
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        JsonWritingUtils.writeStringField(generator, getFieldName(), uuids.generate().toString());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getStrategy() {
-        return strategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setStrategy(String strategy) {
-        this.strategy = strategy;
-
-        uuids = newUuidStrategy(strategy, ethernet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEthernet() {
-        return ethernet;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEthernet(String ethernet) {
-        this.ethernet = ethernet;
-
-        uuids = newUuidStrategy(this.strategy, this.ethernet);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private NoArgGenerator newUuidStrategy(String strategy, String ethernet) {
-
         if (STRATEGY_TIME.equalsIgnoreCase(strategy)) {
             return newTimeBasedGenerator(ethernet);
         }
@@ -101,11 +96,9 @@ public class UuidJsonProvider<Event extends DeferredProcessingAware> extends Abs
         if (ethernet == null) {
             return Generators.timeBasedGenerator();
         }
-
         if ("interface".equalsIgnoreCase(ethernet)) {
             return Generators.timeBasedGenerator(EthernetAddress.fromInterface());
         }
-
         return Generators.timeBasedGenerator(EthernetAddress.valueOf(ethernet));
     }
 }

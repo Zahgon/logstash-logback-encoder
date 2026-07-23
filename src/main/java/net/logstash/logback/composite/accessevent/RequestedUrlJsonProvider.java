@@ -19,26 +19,24 @@ import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import tools.jackson.core.JsonGenerator;
 
 public class RequestedUrlJsonProvider extends AbstractFieldJsonProvider<IAccessEvent> implements FieldNamesAware<LogstashAccessFieldNames> {
 
     public static final String FIELD_REQUESTED_URL = "requested_url";
-    
+
     public RequestedUrlJsonProvider() {
         setFieldName(FIELD_REQUESTED_URL);
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, IAccessEvent event) {
-        JsonWritingUtils.writeStringField(generator, getFieldName(), event.getRequestURL());
-    }
-    
-    @Override
-    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        setFieldName(fieldNames.getRequestedUrl());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

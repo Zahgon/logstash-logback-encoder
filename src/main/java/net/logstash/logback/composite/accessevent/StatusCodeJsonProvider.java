@@ -19,26 +19,24 @@ import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import tools.jackson.core.JsonGenerator;
 
 public class StatusCodeJsonProvider extends AbstractFieldJsonProvider<IAccessEvent> implements FieldNamesAware<LogstashAccessFieldNames> {
 
     public static final String FIELD_STATUS_CODE = "status_code";
-    
+
     public StatusCodeJsonProvider() {
         setFieldName(FIELD_STATUS_CODE);
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, IAccessEvent event) {
-        JsonWritingUtils.writeNumberField(generator, getFieldName(), event.getStatusCode());
-    }
-    
-    @Override
-    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        setFieldName(fieldNames.getStatusCode());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    @Override
+    public void setFieldNames(LogstashAccessFieldNames fieldNames) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -16,7 +16,6 @@
 package net.logstash.logback.mask;
 
 import java.util.Objects;
-
 import tools.jackson.core.TokenStreamContext;
 
 /**
@@ -153,15 +152,17 @@ import tools.jackson.core.TokenStreamContext;
  *     <li>'~1' to represent '/' within a token</li>
  *     <li>'~0' to represent '~' within a token</li>
  * </ul>
- *
  */
 public class PathBasedFieldMasker implements FieldMasker {
 
     public static final String TOKEN_SEPARATOR = "/";
+
     public static final String WILDCARD_TOKEN = "*";
 
     private final boolean isAbsolutePath;
+
     private final String[] tokens;
+
     private final Object mask;
 
     /**
@@ -170,15 +171,11 @@ public class PathBasedFieldMasker implements FieldMasker {
      */
     public PathBasedFieldMasker(String pathToMask, Object mask) {
         validatePathToMask(pathToMask);
-
         isAbsolutePath = pathToMask.startsWith(TOKEN_SEPARATOR);
-
         if (isAbsolutePath) {
             pathToMask = pathToMask.substring(TOKEN_SEPARATOR.length());
         }
-
         tokens = pathToMask.split(TOKEN_SEPARATOR);
-
         for (int i = 0; i < tokens.length; i++) {
             tokens[i] = unescapeJsonPointerToken(tokens[i]);
         }
@@ -186,26 +183,12 @@ public class PathBasedFieldMasker implements FieldMasker {
     }
 
     static void validatePathToMask(String pathToMask) {
-        Objects.requireNonNull(pathToMask, "pathToMask must not be null");
-        if (pathToMask.isEmpty()) {
-            throw new IllegalArgumentException("pathToMask must not be empty");
-        }
-        if (pathToMask.equals(TOKEN_SEPARATOR)) {
-            throw new IllegalArgumentException("pathToMask must contain at least one token");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object mask(TokenStreamContext context) {
-        TokenStreamContext currentContext = context;
-        for (int i = tokens.length; --i >= 0; currentContext = currentContext.getParent()) {
-            if (!currentLeafMatches(currentContext, tokens[i])) {
-                return null;
-            }
-        }
-        return (currentContext != null && (!isAbsolutePath || currentContext.inRoot()))
-                ? mask
-                : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private boolean currentLeafMatches(TokenStreamContext context, String leafName) {
@@ -223,28 +206,11 @@ public class PathBasedFieldMasker implements FieldMasker {
         return false;
     }
 
-    /**
-     * Returns true if the given path represents a single field name (e.g. not a multi token or wildcard path).
-     *
-     * @param path the path to check
-     * @return true if the given path represents a single field name (e.g. not a multi token or wildcard path).
-     */
     static boolean isSingleFieldName(String path) {
-        return !path.contains(PathBasedFieldMasker.TOKEN_SEPARATOR) && !path.contains(PathBasedFieldMasker.WILDCARD_TOKEN);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Unescapes "~1" as "/", and "~0" as "~" from a JSON pointer token.
-     *
-     * @param token the JSON pointer token to unescape
-     * @return the unescaped token value.
-     */
     static String unescapeJsonPointerToken(String token) {
-        return token
-                // As per JSON Pointer string spec, ~1 is used to escape "/"
-                .replace("~1", "/")
-                // As per JSON Pointer string spec, ~0 is used to escape "~"
-                .replace("~0", "~");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

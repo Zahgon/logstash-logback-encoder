@@ -18,7 +18,6 @@ package net.logstash.logback.mask;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-
 import tools.jackson.core.TokenStreamContext;
 
 /**
@@ -27,6 +26,7 @@ import tools.jackson.core.TokenStreamContext;
 public class FieldNameBasedFieldMasker implements FieldMasker {
 
     private final Set<String> fieldNamesToMask;
+
     private final Object mask;
 
     /**
@@ -40,9 +40,6 @@ public class FieldNameBasedFieldMasker implements FieldMasker {
 
     @Override
     public Object mask(TokenStreamContext context) {
-        return context.hasCurrentName() && fieldNamesToMask.contains(context.currentName())
-                ? mask
-                : null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

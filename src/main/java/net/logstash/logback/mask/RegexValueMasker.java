@@ -18,7 +18,6 @@ package net.logstash.logback.mask;
 import java.util.Objects;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import tools.jackson.core.TokenStreamContext;
 
 /**
@@ -27,6 +26,7 @@ import tools.jackson.core.TokenStreamContext;
 public class RegexValueMasker implements ValueMasker {
 
     private final Pattern pattern;
+
     private final Object mask;
 
     /**
@@ -48,17 +48,6 @@ public class RegexValueMasker implements ValueMasker {
 
     @Override
     public Object mask(TokenStreamContext context, Object o) {
-        if (o instanceof CharSequence) {
-            Matcher matcher = pattern.matcher((CharSequence) o);
-            if (mask instanceof String) {
-                String replaced = matcher.replaceAll((String) mask);
-                if (replaced != o) {
-                    return replaced;
-                }
-            } else if (matcher.matches()) {
-                return mask;
-            }
-        }
-        return null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

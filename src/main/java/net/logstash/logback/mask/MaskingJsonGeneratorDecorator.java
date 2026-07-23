@@ -16,7 +16,6 @@
 package net.logstash.logback.mask;
 
 import static net.logstash.logback.util.StringUtils.commaDelimitedListToStringArray;
-
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -28,9 +27,7 @@ import java.util.Set;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import net.logstash.logback.decorate.JsonGeneratorDecorator;
-
 import ch.qos.logback.core.spi.LifeCycle;
 import tools.jackson.core.JsonGenerator;
 
@@ -95,6 +92,7 @@ public class MaskingJsonGeneratorDecorator implements JsonGeneratorDecorator, Li
      * Paths to mask, and the value to write as the mask.
      */
     public static class PathMask {
+
         /**
          * The absolute or partial field paths to mask (see {@link PathBasedFieldMasker} for format)
          */
@@ -125,28 +123,16 @@ public class MaskingJsonGeneratorDecorator implements JsonGeneratorDecorator, Li
             setMask(mask);
         }
 
-        /**
-         * @param path the absolute or partial field path to mask (see {@link PathBasedFieldMasker} for format)
-         */
         public void addPath(String path) {
-            PathBasedFieldMasker.validatePathToMask(path);
-            this.paths.add(path);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param paths a comma-separated string of absolute or partial field paths to mask (see {@link PathBasedFieldMasker} for format)
-         */
         public void addPaths(String paths) {
-            for (String path: commaDelimitedListToStringArray(paths)) {
-                addPath(path);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param mask the value to write as a mask for any paths that match the {@link #paths}.
-         */
         public void setMask(String mask) {
-            this.mask = Objects.requireNonNull(mask);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -164,6 +150,7 @@ public class MaskingJsonGeneratorDecorator implements JsonGeneratorDecorator, Li
      * Values to mask, and the value to write as the mask.
      */
     public static class ValueMask {
+
         /**
          * The regexes used to identify values to mask.
          */
@@ -194,224 +181,104 @@ public class MaskingJsonGeneratorDecorator implements JsonGeneratorDecorator, Li
             setMask(mask);
         }
 
-        /**
-         * @param value the regex used to identify values to mask
-         */
         public void addValue(String value) {
-            this.values.add(Objects.requireNonNull(value));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param values a comma-separated string of regexes to mask
-         */
         public void addValues(String values) {
-            for (String value: commaDelimitedListToStringArray(values)) {
-                addValue(value);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * @param mask the value to write as a mask for values that match the {@link #values} regexes
-         *             (can contain back references to capture groups in the regex)
-         */
         public void setMask(String mask) {
-            this.mask = Objects.requireNonNull(mask);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public synchronized boolean isStarted() {
-        return started;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void start() {
-        if (!started) {
-            final List<FieldMasker> effectiveFieldMaskers = getEffectiveFieldMaskers();
-
-            final List<ValueMasker> effectiveValueMaskers = getEffectiveValueMaskers();
-
-            if (effectiveFieldMaskers.isEmpty() && effectiveValueMaskers.isEmpty()) {
-                delegate = generator -> generator;
-            } else {
-                delegate = generator -> new MaskingJsonGenerator(generator, effectiveFieldMaskers, effectiveValueMaskers);
-            }
-
-            started = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public synchronized void stop() {
-        started = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private List<FieldMasker> getEffectiveFieldMaskers() {
         Map<String, Set<String>> fieldNamesByMask = new HashMap<>();
-
         List<FieldMasker> pathFieldMaskers = new ArrayList<>();
-
-        Stream.concat(Stream.of(pathsWithDefaultMask), pathMaskSuppliers.stream().map(Supplier::get))
-                .forEach(pathMask ->
-                    pathMask.paths.forEach(path -> {
-                        String mask = pathMask.mask;
-                        if (PathBasedFieldMasker.isSingleFieldName(path)) {
-                            /*
+        Stream.concat(Stream.of(pathsWithDefaultMask), pathMaskSuppliers.stream().map(Supplier::get)).forEach(pathMask -> pathMask.paths.forEach(path -> {
+            String mask = pathMask.mask;
+            if (PathBasedFieldMasker.isSingleFieldName(path)) {
+                /*
                              * Optimize single field name matching by grouping all single field names
                              * in a Set, to be checked by a FieldNameMatcher
                              *
                              * The FieldNameMatcher is much more efficient than a JsonPathMatcher.
                              */
-                            fieldNamesByMask
-                                    .computeIfAbsent(mask, r -> new HashSet<>())
-                                    .add(PathBasedFieldMasker.unescapeJsonPointerToken(path));
-                        } else {
-                            pathFieldMaskers.add(new PathBasedFieldMasker(path, mask));
-                        }
-                    })
-                );
-
-        return Stream.concat(
-                fieldNamesByMask.entrySet().stream()
-                        .map(entry -> new FieldNameBasedFieldMasker(entry.getValue(), entry.getKey())),
-                Stream.concat(
-                        pathFieldMaskers.stream(),
-                        fieldMaskers.stream()))
-                .collect(Collectors.toUnmodifiableList());
+                fieldNamesByMask.computeIfAbsent(mask, r -> new HashSet<>()).add(PathBasedFieldMasker.unescapeJsonPointerToken(path));
+            } else {
+                pathFieldMaskers.add(new PathBasedFieldMasker(path, mask));
+            }
+        }));
+        return Stream.concat(fieldNamesByMask.entrySet().stream().map(entry -> new FieldNameBasedFieldMasker(entry.getValue(), entry.getKey())), Stream.concat(pathFieldMaskers.stream(), fieldMaskers.stream())).collect(Collectors.toUnmodifiableList());
     }
 
     private List<ValueMasker> getEffectiveValueMaskers() {
-        return Stream.concat(
-                        Stream.concat(Stream.of(valuesWithDefaultMask), valueMaskSuppliers.stream().map(Supplier::get))
-                                .flatMap(valueMask -> valueMask.values.stream()
-                                        .map(value -> new RegexValueMasker(value, valueMask.mask))),
-                        valueMaskers.stream())
-                .collect(Collectors.toUnmodifiableList());
-
+        return Stream.concat(Stream.concat(Stream.of(valuesWithDefaultMask), valueMaskSuppliers.stream().map(Supplier::get)).flatMap(valueMask -> valueMask.values.stream().map(value -> new RegexValueMasker(value, valueMask.mask))), valueMaskers.stream()).collect(Collectors.toUnmodifiableList());
     }
 
     @Override
     public JsonGenerator decorate(JsonGenerator generator) {
-        return delegate.decorate(generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the default mask value to use for any paths added via {@link #addPath(String)}
-     * and values added via {@link #addValue(String)}.
-     *
-     * <p>By default, this is {@value MaskingJsonGenerator#MASK}.</p>
-     *
-     * @param defaultMask the default mask value to be used to mask real values.
-     */
     public void setDefaultMask(String defaultMask) {
-        Objects.requireNonNull(defaultMask, "defaultMask must not be null");
-        this.valuesWithDefaultMask.setMask(defaultMask);
-        this.pathsWithDefaultMask.setMask(defaultMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given path to the paths that will be masked.
-     *
-     * <p>The {@link #setDefaultMask(String) default mask} value will be substituted for values at the given path.</p>
-     *
-     * @param pathToMask the path to mask. See {@link PathBasedFieldMasker} for the format.
-     */
     public void addPath(String pathToMask) {
-        pathsWithDefaultMask.addPath(pathToMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given comma separated paths to the paths that will be masked.
-     *
-     * <p>The {@link #setDefaultMask(String) default mask} value will be substituted for values at the given paths.</p>
-     *
-     * @param pathsToMask comma separate string of paths to mask. See {@link PathBasedFieldMasker} for the format.
-     */
     public void addPaths(String pathsToMask) {
-        pathsWithDefaultMask.addPaths(pathsToMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given paths and mask that will be used to determine if a field should be masked.
-     *
-     * <p>The {@link PathMask#setMask(String) mask} value will be written for any of the {@link PathMask#addPath(String) paths}.</p>
-     *
-     * @param pathMask a paths used to determine if a value should be masked, and their corresponding mask value.
-     */
     public void addPathMask(PathMask pathMask) {
-        addPathMaskSupplier(() -> pathMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given supplier of paths and mask that will be used to determine if a field should be masked.
-     *
-     * <p>The {@link PathMask#setMask(String) mask} value will be written for any of the {@link PathMask#addPath(String) paths}.</p>
-     *
-     * @param pathMaskSupplier a supplier of paths used to determine if a value should be masked, and their corresponding mask value.
-     */
     public void addPathMaskSupplier(PathMaskSupplier pathMaskSupplier) {
-        this.pathMaskSuppliers.add(pathMaskSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add the given {@link FieldMasker} to the maskers used to mask a field.
-     *
-     * @param fieldMasker the masker to add
-     */
     public void addFieldMasker(FieldMasker fieldMasker) {
-        fieldMaskers.add(fieldMasker);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given value regex to the regexes that will be used to determine if a field value should be masked.
-     *
-     * <p>The {@link #setDefaultMask(String) default mask} value will be substituted for values that match the given regex.</p>
-     *
-     * @param valueToMask a regular expression used to determine if a value should be masked.
-     */
     public void addValue(String valueToMask) {
-        valuesWithDefaultMask.addValue(valueToMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the comma separated string of value regexes to the regexes that will be used to determine if a field value should be masked.
-     *
-     * <p>The {@link #setDefaultMask(String) default mask} value will be substituted for values that match the given regexes.</p>
-     *
-     * @param valuesToMask comma-separated string of regular expressions used to determine if a value should be masked.
-     */
     public void addValues(String valuesToMask) {
-        valuesWithDefaultMask.addValues(valuesToMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given value regexes and mask to the regexes that will be used to determine if a field value should be masked.
-     *
-     * <p>The {@link ValueMask#setMask(String) mask} value will be written for values that match any of the {@link ValueMask#addValue(String) value regexes}.</p>
-     *
-     * @param valueMask regular expressions used to determine if a value should be masked, and their corresponding mask value
-     */
     public void addValueMask(ValueMask valueMask) {
-        addValueMaskSupplier(() -> valueMask);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given supplier of value regexes and mask to the regexes that will be used to determine if a field value should be masked.
-     *
-     * <p>The {@link ValueMask#setMask(String) mask} value will be written for values that match any of the {@link ValueMask#addValue(String) value regexes}.</p>
-     *
-     * @param valueMaskSupplier a supplier of regular expressions used to determine if a value should be masked, and their corresponding mask value
-     */
     public void addValueMaskSupplier(ValueMaskSupplier valueMaskSupplier) {
-        valueMaskSuppliers.add(valueMaskSupplier);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add the given {@link ValueMasker} to the maskers used to mask a value.
-     *
-     * @param valueMasker the masker to add
-     */
     public void addValueMasker(ValueMasker valueMasker) {
-        valueMaskers.add(valueMasker);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

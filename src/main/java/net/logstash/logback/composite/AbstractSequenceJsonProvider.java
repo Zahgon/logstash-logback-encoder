@@ -18,7 +18,6 @@ package net.logstash.logback.composite;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Function;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 import ch.qos.logback.core.spi.SequenceNumberGenerator;
@@ -27,7 +26,7 @@ import tools.jackson.core.JsonGenerator;
 /**
  * Outputs an incrementing sequence number.
  * Useful for determining if log events get lost along the transport chain.
- * 
+ *
  * <p>With Logback 1.3+ the sequence number is obtained from {@link ILoggingEvent#getSequenceNumber()} provided the
  * LoggerContext is configured with a {@link SequenceNumberGenerator} (which is not by default).
  * If no SequenceNumberGenerator is configured, the provider issues a warning and reverts to a locally generated
@@ -49,84 +48,36 @@ public abstract class AbstractSequenceJsonProvider<Event extends DeferredProcess
      * found on the classpath.
      */
     private Function<Event, Long> sequenceProvider;
-    
-    
+
     public AbstractSequenceJsonProvider() {
         setFieldName(FIELD_SEQUENCE);
     }
-    
-    
+
     @Override
     public void start() {
-        if (getContext() == null) {
-            throw new IllegalStateException("No context given to " + this.getClass().getName());
-        }
-        if (this.sequenceProvider == null) {
-            this.sequenceProvider = createSequenceProvider();
-        }
-        
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        if (!isStarted()) {
-            throw new IllegalStateException("Provider " + this.getClass().getName() + " is  not started");
-        }
-        JsonWritingUtils.writeNumberField(generator, getFieldName(), sequenceProvider.apply(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Assign a custom sequence provider instead of relying on the default.
-     * 
-     * @param sequenceProvider the sequence provider to use to retrieve the sequence number for the event
-     */
     public void setSequenceProvider(Function<Event, Long> sequenceProvider) {
-        this.sequenceProvider = Objects.requireNonNull(sequenceProvider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * Get the sequence provider used to get the sequence number associated with the supplied event.
-     * 
-     * @return a sequence provider
-     */
+
     public Function<Event, Long> getSequenceProvider() {
-        return sequenceProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Create a default sequence provider depending on the current Logback version.
-     * 
-     * <p>With Logback 1.3+ the sequence number is obtained for {@link ILoggingEvent#getSequenceNumber()} provided the
-     * LoggerContext is configured with a {@link SequenceNumberGenerator} (which is not by default).
-     * If no SequenceNumberGenerator is configured, the provider issues a warning and reverts to a locally generated
-     * incrementing number.
-     *
-     * @return a sequence provider
-     */
     protected Function<Event, Long> createSequenceProvider() {
-        if (getContext() == null || getContext().getSequenceNumberGenerator() == null) {
-            this.addWarn("No <sequenceNumberGenerator> defined in Logback configuration - revert to using a local incrementing sequence number.");
-
-            return new Function<>() {
-                private final AtomicLong sequence = new AtomicLong(0L);
-
-                @Override
-                public Long apply(Event t) {
-                    return sequence.incrementAndGet();
-                }
-            };
-        }
-        else {
-            return createNativeSequenceNumberFieldAccessor();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 
     /**
      * Get a function used to access the sequenceNumber field of the supplied event.
-     * 
+     *
      * @return a function used to access the sequenceNumber field of the supplied event.
      */
     protected abstract Function<Event, Long> createNativeSequenceNumberFieldAccessor();

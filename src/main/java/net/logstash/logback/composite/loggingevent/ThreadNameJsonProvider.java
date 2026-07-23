@@ -20,10 +20,9 @@ package net.logstash.logback.composite.loggingevent;
  */
 @Deprecated
 public class ThreadNameJsonProvider extends LoggingEventThreadNameJsonProvider {
-   
+
     @Override
     public void start() {
-        addWarn(this.getClass().getName() + " is deprecated, use " + LoggingEventThreadNameJsonProvider.class.getName() + " instead.");
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

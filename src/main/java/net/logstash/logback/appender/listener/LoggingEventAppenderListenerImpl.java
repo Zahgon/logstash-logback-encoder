@@ -20,7 +20,7 @@ import ch.qos.logback.core.Appender;
 
 /**
  * Implementation of {@link AppenderListener} for {@link ILoggingEvent}s that does nothing.
- * 
+ *
  * @deprecated Replaced by default methods in interface.
  */
 @Deprecated
@@ -28,17 +28,21 @@ public class LoggingEventAppenderListenerImpl implements AppenderListener<ILoggi
 
     @Override
     public void appenderStarted(Appender<ILoggingEvent> appender) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void appenderStopped(Appender<ILoggingEvent> appender) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventAppended(Appender<ILoggingEvent> appender, ILoggingEvent event, long durationInNanos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventAppendFailed(Appender<ILoggingEvent> appender, ILoggingEvent event, Throwable reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

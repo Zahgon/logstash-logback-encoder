@@ -19,45 +19,37 @@ import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import tools.jackson.core.JsonGenerator;
 
 public class CallerDataJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> implements FieldNamesAware<LogstashFieldNames> {
 
     public static final String FIELD_CALLER_CLASS_NAME = "caller_class_name";
+
     public static final String FIELD_CALLER_METHOD_NAME = "caller_method_name";
+
     public static final String FIELD_CALLER_FILE_NAME = "caller_file_name";
+
     public static final String FIELD_CALLER_LINE_NUMBER = "caller_line_number";
 
     private String classFieldName = FIELD_CALLER_CLASS_NAME;
+
     private String methodFieldName = FIELD_CALLER_METHOD_NAME;
+
     private String fileFieldName = FIELD_CALLER_FILE_NAME;
+
     private String lineFieldName = FIELD_CALLER_LINE_NUMBER;
-    
+
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        StackTraceElement callerData = extractCallerData(event);
-        if (callerData == null) {
-            return;
-        }
-        if (getFieldName() != null) {
-            generator.writeObjectPropertyStart(getFieldName());
-        }
-        JsonWritingUtils.writeStringField(generator, classFieldName, callerData.getClassName());
-        JsonWritingUtils.writeStringField(generator, methodFieldName, callerData.getMethodName());
-        JsonWritingUtils.writeStringField(generator, fileFieldName, callerData.getFileName());
-        JsonWritingUtils.writeNumberField(generator, lineFieldName, callerData.getLineNumber());
-        if (getFieldName() != null) {
-            generator.writeEndObject();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void prepareForDeferredProcessing(ILoggingEvent event) {
-        super.prepareForDeferredProcessing(event);
-        event.getCallerData();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     private StackTraceElement extractCallerData(final ILoggingEvent event) {
         final StackTraceElement[] ste = event.getCallerData();
         if (ste == null || ste.length == 0) {
@@ -65,38 +57,41 @@ public class CallerDataJsonProvider extends AbstractFieldJsonProvider<ILoggingEv
         }
         return ste[0];
     }
-    
+
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getCaller());
-        setClassFieldName(fieldNames.getCallerClass());
-        setMethodFieldName(fieldNames.getCallerMethod());
-        setFileFieldName(fieldNames.getCallerFile());
-        setLineFieldName(fieldNames.getCallerLine());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getClassFieldName() {
-        return classFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setClassFieldName(String callerClassFieldName) {
-        this.classFieldName = callerClassFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public String getMethodFieldName() {
-        return methodFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setMethodFieldName(String callerMethodFieldName) {
-        this.methodFieldName = callerMethodFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public String getFileFieldName() {
-        return fileFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setFileFieldName(String callerFileFieldName) {
-        this.fileFieldName = callerFileFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public String getLineFieldName() {
-        return lineFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setLineFieldName(String callerLineFieldName) {
-        this.lineFieldName = callerLineFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

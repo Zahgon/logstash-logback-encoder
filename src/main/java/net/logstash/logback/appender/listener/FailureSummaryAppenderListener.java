@@ -19,7 +19,6 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
-
 import ch.qos.logback.core.Appender;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 
@@ -53,6 +52,7 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
      * The type of listener callback.
      */
     public enum CallbackType {
+
         /**
          * Callback for appending events to the appender.
          */
@@ -71,6 +71,7 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
      * Summary details of consecutive failures
      */
     public interface FailureSummary {
+
         /**
          * Millisecond value of the first failue.
          * @return Millisecond value of the first failue.
@@ -97,6 +98,7 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
     }
 
     private interface State {
+
         boolean isSucceeding();
     }
 
@@ -111,8 +113,11 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
     private static class FailingState implements State, FailureSummary {
 
         private final Throwable firstThrowable;
+
         private final long firstFailureTime;
+
         private final AtomicLong consecutiveFailures = new AtomicLong();
+
         private volatile Throwable mostRecentThrowable;
 
         private FailingState(Throwable firstThrowable) {
@@ -123,27 +128,27 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
 
         @Override
         public boolean isSucceeding() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Throwable getFirstFailure() {
-            return firstThrowable;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public long getFirstFailureTime() {
-            return firstFailureTime;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public Throwable getMostRecentFailure() {
-            return mostRecentThrowable;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public long getConsecutiveFailures() {
-            return consecutiveFailures.get();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void recordThrowable(Throwable throwable) {
@@ -154,32 +159,32 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
 
     @Override
     public void eventAppended(Appender<Event> appender, Event event, long durationInNanos) {
-        recordSuccess(this.appendState, CallbackType.APPEND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventAppendFailed(Appender<Event> appender, Event event, Throwable reason) {
-        recordFailure(this.appendState, reason);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventSent(Appender<Event> appender, Socket socket, Event event, long durationInNanos) {
-        recordSuccess(this.sendState, CallbackType.SEND);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventSendFailure(Appender<Event> appender, Event event, Throwable reason) {
-        recordFailure(this.sendState, reason);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectionOpened(Appender<Event> appender, Socket socket) {
-        recordSuccess(this.connectState, CallbackType.CONNECT);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectionFailed(Appender<Event> appender, InetSocketAddress address, Throwable reason) {
-        recordFailure(this.connectState, reason);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void recordSuccess(AtomicReference<State> stateRef, CallbackType callbackType) {
@@ -189,6 +194,7 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
             handleFailureSummary(oldFailingState, callbackType);
         }
     }
+
     private void recordFailure(AtomicReference<State> stateRef, Throwable reason) {
         State currentState = stateRef.get();
         if (currentState.isSucceeding()) {
@@ -207,5 +213,4 @@ public abstract class FailureSummaryAppenderListener<Event extends DeferredProce
      * @param callbackType the type of callback (append/send/connect)
      */
     protected abstract void handleFailureSummary(FailureSummary failureSummary, CallbackType callbackType);
-
 }

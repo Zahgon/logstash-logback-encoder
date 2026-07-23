@@ -18,12 +18,10 @@ package net.logstash.logback.marker;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
-
 import net.logstash.logback.argument.StructuredArgument;
 import net.logstash.logback.argument.StructuredArguments;
 import net.logstash.logback.composite.loggingevent.ArgumentsJsonProvider;
 import net.logstash.logback.composite.loggingevent.LogstashMarkersJsonProvider;
-
 import org.slf4j.Marker;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.databind.SerializationContext;
@@ -94,54 +92,21 @@ public class ObjectFieldsAppendingMarker extends LogstashMarker implements Struc
 
     @Override
     public void writeTo(JsonGenerator generator) {
-        if (this.object != null && generator.objectWriteContext() instanceof SerializationContext serializationContext) {
-
-            ValueSerializer<Object> valueSerializer = serializationContext.findValueSerializer(this.object.getClass());
-
-            ValueSerializer<Object> unwrappingSerializer = unwrappingSerializerCache.computeIfAbsent(valueSerializer,
-                    vs -> vs.unwrappingSerializer(NameTransformer.NOP));
-
-            /*
-             * Make sure the serializer accepts to serialize in an "unwrapped" fashion.
-             * This may not be the case for serializer for Number types for instance.
-             */
-            if (unwrappingSerializer.isUnwrappingSerializer()) {
-                unwrappingSerializer.serialize(this.object, generator, serializationContext);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
+
     @Override
     public String toStringSelf() {
-        return StructuredArguments.toString(object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof ObjectFieldsAppendingMarker other)) {
-            return false;
-        }
-
-        return Objects.equals(this.object, other.object);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + super.hashCode();
-        result = prime * result + (this.object == null ? 0 : this.object.hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
 }

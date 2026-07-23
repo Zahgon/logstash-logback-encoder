@@ -18,7 +18,6 @@ package net.logstash.logback.dataformat.json;
 import net.logstash.logback.dataformat.DataFormatFactory;
 import net.logstash.logback.decorate.TokenStreamFactoryFeatureDecorator;
 import net.logstash.logback.decorate.json.JsonWriteFeatureDecorator;
-
 import ch.qos.logback.core.CoreConstants;
 import tools.jackson.core.StreamWriteFeature;
 import tools.jackson.core.TokenStreamFactory;
@@ -38,35 +37,16 @@ public class JsonDataFormatFactory implements DataFormatFactory<JsonFactory, Jso
 
     @Override
     public String getName() {
-        return JSON;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonFactoryBuilder createTokenStreamFactoryBuilder() {
-        return JsonFactory.builder()
-                /*
-                 * When JsonGenerator is flushed, flush the internal buffer to the underlying outputStream,
-                 * but don't flush the underlying outputStream.
-                 *
-                 * This allows some streaming optimizations when using an encoder.
-                 *
-                 * The encoder generally determines when the stream should be flushed
-                 * by an 'immediateFlush' property.
-                 *
-                 * The 'immediateFlush' property of the encoder can be set to false
-                 * when the appender performs the flushes at appropriate times
-                 * (such as the end of a batch in the AbstractLogstashTcpSocketAppender).
-                 */
-                .disable(StreamWriteFeature.FLUSH_PASSED_TO_STREAM)
-                /*
-                 * JsonGenerator are reused to serialize multiple log events.
-                 * Change the default root value separator to an empty string instead of a single space.
-                 */
-                .rootValueSeparator(new SerializedString(CoreConstants.EMPTY_STRING));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public JsonMapper.Builder createMapperBuilder(JsonFactory factory) {
-        return JsonMapper.builder(factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

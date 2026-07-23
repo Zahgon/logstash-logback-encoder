@@ -30,6 +30,6 @@ public class ThrowableMessageJsonProvider extends AbstractThrowableMessageJsonPr
 
     @Override
     protected IThrowableProxy getThrowable(ILoggingEvent event) {
-        return event.getThrowableProxy();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -20,7 +20,6 @@ import java.io.OutputStream;
 import java.io.OutputStreamWriter;
 import java.io.Writer;
 import java.util.Objects;
-
 import net.logstash.logback.composite.AbstractCompositeJsonFormatter;
 import net.logstash.logback.composite.JsonProviders;
 import net.logstash.logback.dataformat.DataFormatFactory;
@@ -32,18 +31,17 @@ import net.logstash.logback.encoder.CompositeJsonEncoder;
 import net.logstash.logback.encoder.SeparatorParser;
 import net.logstash.logback.util.ReusableByteBuffer;
 import net.logstash.logback.util.ThreadLocalReusableByteBuffer;
-
 import ch.qos.logback.core.Layout;
 import ch.qos.logback.core.LayoutBase;
 import ch.qos.logback.core.pattern.PatternLayoutBase;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
-
 
 public abstract class CompositeJsonLayout<Event extends DeferredProcessingAware> extends LayoutBase<Event> {
 
     private boolean immediateFlush = true;
 
     private Layout<Event> prefix;
+
     private Layout<Event> suffix;
 
     /**
@@ -70,9 +68,9 @@ public abstract class CompositeJsonLayout<Event extends DeferredProcessingAware>
      * Per-thread {@link ReusableByteBuffer}
      */
     private ThreadLocalReusableByteBuffer threadLocalBuffer;
-    
+
     private final AbstractCompositeJsonFormatter<Event> formatter;
-    
+
     public CompositeJsonLayout() {
         super();
         this.formatter = Objects.requireNonNull(createFormatter());
@@ -82,22 +80,7 @@ public abstract class CompositeJsonLayout<Event extends DeferredProcessingAware>
 
     @Override
     public String doLayout(Event event) {
-        if (!isStarted()) {
-            throw new IllegalStateException("Layout is not started");
-        }
-        
-        ReusableByteBuffer buffer = threadLocalBuffer.acquire();
-        try {
-            writeEvent(buffer, event);
-            return new String(buffer.toByteArray());
-        
-        } catch (IOException e) {
-            addWarn("Error formatting logging event", e);
-            return null;
-            
-        } finally {
-            threadLocalBuffer.release();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void writeEvent(OutputStream outputStream, Event event) throws IOException {
@@ -105,19 +88,17 @@ public abstract class CompositeJsonLayout<Event extends DeferredProcessingAware>
             writeLayout(prefix, writer, event);
             formatter.writeEvent(event, outputStream);
             writeLayout(suffix, writer, event);
-           
             if (lineSeparator != null) {
                 writer.write(lineSeparator);
             }
             writer.flush();
         }
     }
-    
+
     private void writeLayout(Layout<Event> wrapped, Writer writer, Event event) throws IOException {
         if (wrapped == null) {
             return;
         }
-        
         String str = wrapped.doLayout(event);
         if (str != null) {
             writer.write(str);
@@ -125,21 +106,9 @@ public abstract class CompositeJsonLayout<Event extends DeferredProcessingAware>
         }
     }
 
-
     @Override
     public void start() {
-        if (isStarted()) {
-            return;
-        }
-        
-        super.start();
-        formatter.setContext(getContext());
-        formatter.start();
-        
-        startWrapped(prefix);
-        startWrapped(suffix);
-        
-        this.threadLocalBuffer = new ThreadLocalReusableByteBuffer(minBufferSize);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void startWrapped(Layout<Event> wrapped) {
@@ -163,16 +132,7 @@ public abstract class CompositeJsonLayout<Event extends DeferredProcessingAware>
 
     @Override
     public void stop() {
-        if (!isStarted()) {
-            return;
-        }
-        
-        super.stop();
-        formatter.stop();
-        stopWrapped(prefix);
-        stopWrapped(suffix);
-        
-        this.threadLocalBuffer = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void stopWrapped(Layout<Event> wrapped) {
@@ -182,116 +142,90 @@ public abstract class CompositeJsonLayout<Event extends DeferredProcessingAware>
     }
 
     public JsonProviders<Event> getProviders() {
-        return formatter.getProviders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setProviders(JsonProviders<Event> jsonProviders) {
-        formatter.setProviders(jsonProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isImmediateFlush() {
-        return immediateFlush;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setImmediateFlush(boolean immediateFlush) {
-        this.immediateFlush = immediateFlush;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getDataFormat() {
-        return formatter.getDataFormat();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataFormat(String dataFormat) {
-        formatter.setDataFormat(dataFormat);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public DataFormatFactory getDataFormatFactory() {
-        return formatter.getDataFormatFactory();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDataFormatFactory(DataFormatFactory dataFormatFactory) {
-        formatter.setDataFormatFactory(dataFormatFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addDecorator(Decorator<?> decorator) {
-        formatter.addDecorator(decorator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompositeTokenStreamFactoryBuilderDecorator getTokenStreamFactoryBuilderDecorator() {
-        return formatter.getTokenStreamFactoryBuilderDecorator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompositeMapperBuilderDecorator getMapperBuilderDecorator() {
-        return formatter.getMapperBuilderDecorator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public CompositeJsonGeneratorDecorator getJsonGeneratorDecorator() {
-        return formatter.getJsonGeneratorDecorator();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFindAndRegisterJacksonModules(boolean findAndRegisterJacksonModules) {
-        formatter.setFindAndRegisterJacksonModules(findAndRegisterJacksonModules);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected AbstractCompositeJsonFormatter<Event> getFormatter() {
-        return formatter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Layout<Event> getPrefix() {
-        return prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setPrefix(Layout<Event> prefix) {
-        this.prefix = prefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Layout<Event> getSuffix() {
-        return suffix;
-    }
-    public void setSuffix(Layout<Event> suffix) {
-        this.suffix = suffix;
-    }
-    public String getLineSeparator() {
-        return lineSeparator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets which lineSeparator to use between events.
-     *
-     * The following values have special meaning:
-     * <ul>
-     * <li>{@code null} or empty string = no new line. (default)</li>
-     * <li>"{@code SYSTEM}" = operating system new line.</li>
-     * <li>"{@code UNIX}" = unix line ending ({@code \n}).</li>
-     * <li>"{@code WINDOWS}" = windows line ending ({@code \r\n}).</li>
-     * </ul>
-     *
-     * Any other value will be used as given as the lineSeparator.
-     * 
-     * @param lineSeparator the separator format
-     */
+    public void setSuffix(Layout<Event> suffix) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    public String getLineSeparator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public void setLineSeparator(String lineSeparator) {
-        this.lineSeparator = SeparatorParser.parseSeparator(lineSeparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMinBufferSize() {
-        return minBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * The minimum size of the byte buffer used when encoding events.
-     *
-     * <p>The buffer automatically grows above the {@code #minBufferSize} when needed to
-     * accommodate with larger events. However, only the first {@code minBufferSize} bytes
-     * will be reused by subsequent invocations. It is therefore strongly advised to set
-     * the minimum size at least equal to the average size of the encoded events to reduce
-     * unnecessary memory allocations and reduce pressure on the garbage collector.
-     *
-     * <p>Note: changes to the buffer size will not be taken into account after the encoder
-     *          is started.
-     *
-     * @param minBufferSize the minimum buffer size (in bytes)
-     */
     public void setMinBufferSize(int minBufferSize) {
-        this.minBufferSize = minBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

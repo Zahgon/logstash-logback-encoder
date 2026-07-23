@@ -16,17 +16,14 @@
 package net.logstash.logback.composite.accessevent;
 
 import java.time.Instant;
-
 import net.logstash.logback.composite.AbstractFormattedTimestampJsonProvider;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 
 public class AccessEventFormattedTimestampJsonProvider extends AbstractFormattedTimestampJsonProvider<IAccessEvent, LogstashAccessFieldNames> {
 
     @Override
     protected Instant getTimestampAsInstant(IAccessEvent event) {
-        return Instant.ofEpochMilli(event.getTimeStamp());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

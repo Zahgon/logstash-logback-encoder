@@ -16,41 +16,12 @@
 package net.logstash.logback.encoder;
 
 public class SeparatorParser {
-    
+
     private SeparatorParser() {
         // utility class
     }
-    
-    /**
-     * Parses the given separator string.
-     * 
-     * The following values have special meaning:
-     * <ul>
-     * <li>{@code null} or empty string = no separator.</li>
-     * <li>"{@code SYSTEM}}" = operating system new line.</li>
-     * <li>"{@code UNIX}" = unix line ending ({@code \n}).</li>
-     * <li>"{@code WINDOWS}" = windows line ending ({@code \r\n}).</li>
-     * </ul>
-     * <p>
-     * Any other value will be returned as-is.
-     * 
-     * @param separator the separator format
-     * @return the actual separator string after parsing
-     */
-    public static String parseSeparator(String separator) {
-        if (separator == null || separator.isEmpty()) {
-            return null;
-        }
-        if (separator.equalsIgnoreCase("SYSTEM")) {
-            return System.lineSeparator();
-        }
-        if (separator.equalsIgnoreCase("UNIX")) {
-            return "\n";
-        }
-        if (separator.equalsIgnoreCase("WINDOWS")) {
-            return "\r\n";
-        }
-        return separator;
-    }
 
+    public static String parseSeparator(String separator) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

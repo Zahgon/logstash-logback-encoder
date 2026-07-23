@@ -22,9 +22,7 @@ import tools.jackson.core.TokenStreamFactory;
 /**
  * A {@link TokenStreamFactoryBuilderDecorator} that allows enabling/disabling of {@link StreamWriteFeature} features.
  */
-public class StreamWriteFeatureDecorator<F extends TokenStreamFactory, B extends TSFBuilder<F, B>>
-        extends FeatureDecorator<B, StreamWriteFeature>
-        implements TokenStreamFactoryBuilderDecorator<F, B> {
+public class StreamWriteFeatureDecorator<F extends TokenStreamFactory, B extends TSFBuilder<F, B>> extends FeatureDecorator<B, StreamWriteFeature> implements TokenStreamFactoryBuilderDecorator<F, B> {
 
     public StreamWriteFeatureDecorator() {
         super(StreamWriteFeature.class);
@@ -32,6 +30,6 @@ public class StreamWriteFeatureDecorator<F extends TokenStreamFactory, B extends
 
     @Override
     protected B configure(B builder, StreamWriteFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

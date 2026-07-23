@@ -17,9 +17,7 @@ package net.logstash.logback.argument;
 
 import java.util.Objects;
 import java.util.function.Supplier;
-
 import net.logstash.logback.marker.EmptyLogstashMarker;
-
 import ch.qos.logback.classic.spi.LoggingEvent;
 import org.slf4j.Logger;
 import tools.jackson.core.JsonGenerator;
@@ -66,13 +64,13 @@ public class DeferredStructuredArgument implements StructuredArgument {
 
     @Override
     public void writeTo(JsonGenerator generator) {
-        getSuppliedValue().writeTo(generator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Get the deferred structure argument from the supplier or return it from the cache
      * if already initialized.
-     * 
+     *
      * @return the deferred structured argument
      */
     private StructuredArgument getSuppliedValue() {
@@ -89,5 +87,4 @@ public class DeferredStructuredArgument implements StructuredArgument {
         }
         return suppliedValue;
     }
-
 }

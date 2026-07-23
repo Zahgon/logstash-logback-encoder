@@ -16,7 +16,6 @@
 package net.logstash.logback.composite;
 
 import net.logstash.logback.fieldnames.LogstashCommonFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
@@ -25,26 +24,27 @@ import tools.jackson.core.JsonGenerator;
 /**
  * Writes a version field as a string value (by default) or a numeric value (if {@link #isWriteAsInteger()} is true).
  * This is intended to be the logstash JSON format version.
- * 
+ *
  * By default, the version is {@value #DEFAULT_VERSION}.
  *
  * @param <Event> type of event ({@link ILoggingEvent} or {@link IAccessEvent}).
  */
 public class LogstashVersionJsonProvider<Event extends DeferredProcessingAware> extends AbstractFieldJsonProvider<Event> implements FieldNamesAware<LogstashCommonFieldNames> {
-    
+
     public static final String FIELD_VERSION = "@version";
-    
+
     public static final String DEFAULT_VERSION = "1";
-    
+
     private String version;
+
     private long versionAsInteger;
-    
+
     /**
      * When false (the default), the version will be written as a string value.
      * When true, the version will be written as a numeric integer value.
      */
     private boolean writeAsInteger;
-    
+
     public LogstashVersionJsonProvider() {
         setFieldName(FIELD_VERSION);
         setVersion(DEFAULT_VERSION);
@@ -52,38 +52,27 @@ public class LogstashVersionJsonProvider<Event extends DeferredProcessingAware> 
 
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        if (writeAsInteger) {
-            JsonWritingUtils.writeNumberField(generator, getFieldName(), versionAsInteger);
-        } else {
-            JsonWritingUtils.writeStringField(generator, getFieldName(), version);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setFieldNames(LogstashCommonFieldNames fieldNames) {
-        setFieldName(fieldNames.getVersion());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setVersion(String version) {
-        this.version = version;
-        if (writeAsInteger) {
-            this.versionAsInteger = Integer.parseInt(version);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isWriteAsInteger() {
-        return writeAsInteger;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setWriteAsInteger(boolean writeAsInteger) {
-        this.writeAsInteger = writeAsInteger;
-        if (writeAsInteger) {
-            this.versionAsInteger = Integer.parseInt(version);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

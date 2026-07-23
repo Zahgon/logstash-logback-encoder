@@ -16,17 +16,14 @@
 package net.logstash.logback.composite.loggingevent;
 
 import static net.logstash.logback.util.StringUtils.commaDelimitedListToStringArray;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.stacktrace.StackElementFilter;
 import net.logstash.logback.stacktrace.StackHasher;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.IThrowableProxy;
 import ch.qos.logback.classic.spi.ThrowableProxy;
@@ -36,7 +33,7 @@ import tools.jackson.core.JsonGenerator;
  * A JSON provider that adds a {@code stack_hash} Json field on a log with a stack trace
  * <p>
  * This hash is computed using {@link StackHasher}
- * 
+ *
  * @author Pierre Smeyers
  */
 public class StackHashJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> {
@@ -59,56 +56,32 @@ public class StackHashJsonProvider extends AbstractFieldJsonProvider<ILoggingEve
 
     @Override
     public void start() {
-        if (!isStarted()) {
-            this.hasher = new StackHasher(StackElementFilter.byPattern(excludes));
-            super.start();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void stop() {
-        if (isStarted()) {
-            super.stop();
-            this.hasher = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addExclude(String exclusionPattern) {
-        this.excludes.add(Pattern.compile(exclusionPattern));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add multiple exclusion patterns as a list of comma separated patterns
-     * @param commaSeparatedPatterns list of comma separated patterns
-     */
     public void addExclusions(String commaSeparatedPatterns) {
-        for (String regex: commaDelimitedListToStringArray(commaSeparatedPatterns)) {
-            addExclude(regex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setExcludes(List<String> exclusionPatterns) {
-        this.excludes = new ArrayList<>(exclusionPatterns.size());
-        for (String pattern : exclusionPatterns) {
-            addExclude(pattern);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludes() {
-        return this.excludes
-                .stream()
-                .map(Pattern::pattern)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        assertIsStarted();
-        
-        IThrowableProxy throwableProxy = event.getThrowableProxy();
-        if (throwableProxy instanceof ThrowableProxy) {
-            String hash = hasher.hexHash(((ThrowableProxy) event.getThrowableProxy()).getThrowable());
-            JsonWritingUtils.writeStringField(generator, getFieldName(), hash);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

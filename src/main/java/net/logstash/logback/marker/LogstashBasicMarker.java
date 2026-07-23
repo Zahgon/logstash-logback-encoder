@@ -20,7 +20,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.CopyOnWriteArrayList;
-
 import org.slf4j.Marker;
 
 /**
@@ -33,55 +32,29 @@ class LogstashBasicMarker implements Marker {
      * The marker name
      */
     private final String name;
-    
+
     /**
      * Referenced markers - initialized the first time a marker is added
      */
     private volatile List<Marker> referenceList;
-    
+
     LogstashBasicMarker(String name) {
         this.name = Objects.requireNonNull(name);
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public String getName() {
-        return name;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public void add(Marker reference) {
-        Objects.requireNonNull(reference);
-
-        // no point in adding the reference multiple times
-        if (this.contains(reference)) {
-            return;
-        }
-        if (reference.contains(this)) { // avoid recursion, a potential reference should not hold its future "parent" as a reference
-            return;
-        }
-        
-        if (referenceList == null) {
-            synchronized (this) {
-                if (referenceList == null) {
-                    referenceList = new CopyOnWriteArrayList<>();
-                }
-            }
-        }
-        referenceList.add(reference);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public boolean hasReferences() {
-        return referenceList != null && !referenceList.isEmpty();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -93,113 +66,37 @@ class LogstashBasicMarker implements Marker {
         return hasReferences();
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public Iterator<Marker> iterator() {
-        if (referenceList == null) {
-            return Collections.emptyIterator();
-        } else {
-            return referenceList.iterator();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public boolean remove(Marker referenceToRemove) {
-        if (referenceList != null) {
-            return referenceList.remove(referenceToRemove);
-        } else {
-            return false;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public boolean contains(Marker other) {
-        if (this.equals(other)) {
-            return true;
-        }
-
-        if (hasReferences()) {
-            for (Marker ref : referenceList) {
-                if (ref.contains(other)) {
-                    return true;
-                }
-            }
-        }
-        
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public boolean contains(String name) {
-        if (this.name.equals(name)) {
-            return true;
-        }
-
-        if (hasReferences()) {
-            for (Marker ref : referenceList) {
-                if (ref.contains(name)) {
-                    return true;
-                }
-            }
-        }
-        
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (!(obj instanceof Marker)) {
-            return false;
-        }
-
-        final Marker other = (Marker) obj;
-        return name.equals(other.getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * {@inheritDoc}
-     */
     @Override
     public int hashCode() {
-        return name.hashCode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String toString() {
-        if (!this.hasReferences()) {
-            return this.getName();
-        }
-        StringBuilder sb = new StringBuilder(this.getName())
-                .append(" [ ");
-        Iterator<Marker> it = this.iterator();
-        while (it.hasNext()) {
-            sb.append(it.next().getName());
-            if (it.hasNext()) {
-                sb.append(", ");
-            }
-        }
-        sb.append(" ]");
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

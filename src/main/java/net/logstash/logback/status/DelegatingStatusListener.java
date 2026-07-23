@@ -33,47 +33,34 @@ public class DelegatingStatusListener extends ContextAwareBase implements Status
 
     @Override
     public void start() {
-        if (delegate == null) {
-            addError("delegate must be configured");
-            return;
-        }
-        if (delegate instanceof ContextAware) {
-            ((ContextAware) delegate).setContext(context);
-        }
-        if (delegate instanceof LifeCycle) {
-            ((LifeCycle) delegate).start();
-        }
-        started = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        if (delegate instanceof LifeCycle) {
-            ((LifeCycle) delegate).stop();
-        }
-        started = false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isStarted() {
-        return started;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void addStatusEvent(Status status) {
-        delegate.addStatusEvent(status);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setContext(Context context) {
-        super.setContext(context);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public StatusListener getDelegate() {
-        return delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setDelegate(StatusListener delegate) {
-        this.delegate = delegate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

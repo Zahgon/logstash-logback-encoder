@@ -23,12 +23,10 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
-
 import net.logstash.logback.abbreviator.DefaultTargetLengthAbbreviator;
 import net.logstash.logback.encoder.SeparatorParser;
 import net.logstash.logback.util.LogbackUtils;
 import net.logstash.logback.util.StringUtils;
-
 import ch.qos.logback.classic.PatternLayout;
 import ch.qos.logback.classic.pattern.Abbreviator;
 import ch.qos.logback.classic.pattern.ThrowableHandlingConverter;
@@ -107,15 +105,21 @@ import org.slf4j.helpers.BasicMarkerFactory;
 public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
 
     public static final int FULL_MAX_DEPTH_PER_THROWABLE = Integer.MAX_VALUE;
+
     public static final int SHORT_MAX_DEPTH_PER_THROWABLE = 3;
+
     public static final int DEFAULT_MAX_DEPTH_PER_THROWABLE = FULL_MAX_DEPTH_PER_THROWABLE;
 
     public static final int FULL_MAX_LENGTH = Integer.MAX_VALUE;
+
     public static final int SHORT_MAX_LENGTH = 1024;
+
     public static final int DEFAULT_MAX_LENGTH = FULL_MAX_LENGTH;
 
     public static final int FULL_CLASS_NAME_LENGTH = -1;
+
     public static final int SHORT_CLASS_NAME_LENGTH = 10;
+
     public static final int DEFAULT_CLASS_NAME_LENGTH = FULL_CLASS_NAME_LENGTH;
 
     // Using MarkerFactory.getMarker here can create a circular dependency during static initialization.
@@ -123,18 +127,27 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
     public static final Marker OMIT_THROWABLE_MESSAGE = new BasicMarkerFactory().getMarker("OMIT_THROWABLE_MESSAGE");
 
     private static final String ELLIPSIS = "...";
+
     private static final int BUFFER_INITIAL_CAPACITY = 4096;
 
     private static final String OPTION_VALUE_FULL = "full";
+
     private static final String OPTION_VALUE_SHORT = "short";
+
     private static final String OPTION_VALUE_ROOT_FIRST = "rootFirst";
+
     private static final String OPTION_VALUE_INLINE_HASH = "inlineHash";
+
     private static final String OPTION_VALUE_OMITCOMMONFRAMES = "omitCommonFrames";
+
     private static final String OPTION_VALUE_KEEPCOMMONFRAMES = "keepCommonFrames";
+
     private static final String OPTION_VALUE_INLINE_STACK = "inline";
 
     private static final int OPTION_INDEX_MAX_DEPTH = 0;
+
     private static final int OPTION_INDEX_SHORTENED_CLASS_NAME = 1;
+
     private static final int OPTION_INDEX_MAX_LENGTH = 2;
 
     /**
@@ -195,7 +208,9 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
      */
     private boolean omitCommonFrames = true;
 
-    /** line delimiter */
+    /**
+     * line delimiter
+     */
     private String lineSeparator = CoreConstants.LINE_SEPARATOR;
 
     private StackElementFilter stackElementFilter;
@@ -211,46 +226,23 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
 
     @Override
     public void start() {
-        parseOptions();
-        // instantiate stack element filter
-        if (excludes == null || excludes.isEmpty()) {
-            if (inlineHash) {
-                // filter out elements with no source info
-                addInfo("[inlineHash] is active with no exclusion pattern: use non null source info filter to exclude generated classnames (see doc)");
-                stackElementFilter = StackElementFilter.withSourceInfo();
-            } else {
-                // use any filter
-                stackElementFilter = StackElementFilter.any();
-            }
-        } else {
-            // use patterns filter
-            stackElementFilter = StackElementFilter.byPattern(excludes);
-        }
-        // instantiate stack hasher if "inline hash" is active
-        if (inlineHash) {
-            stackHasher = new StackHasher(stackElementFilter);
-        }
-        truncateAfterFilter = StackElementFilter.byPattern(truncateAfterPatterns);
-        LogbackUtils.start(getContext(), abbreviator);
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        super.stop();
-        LogbackUtils.stop(this.abbreviator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void parseOptions() {
         List<String> optionList = getOptionList();
-
         if (optionList == null) {
             return;
         }
         final int optionListSize = optionList.size();
         for (int i = 0; i < optionListSize; i++) {
             String option = optionList.get(i);
-            switch (i) {
+            switch(i) {
                 case OPTION_INDEX_MAX_DEPTH:
                     setMaxDepthPerThrowable(parseIntegerOptionValue(option, FULL_MAX_DEPTH_PER_THROWABLE, SHORT_MAX_DEPTH_PER_THROWABLE, DEFAULT_MAX_DEPTH_PER_THROWABLE));
                     break;
@@ -271,35 +263,27 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
                      *     - evaluator name - name of evaluators that will determine if the stacktrace is ignored
                      *     - exclusion pattern - pattern for stack trace elements to exclude
                      */
-                    switch (option) {
+                    switch(option) {
                         case OPTION_VALUE_ROOT_FIRST:
                             setRootCauseFirst(true);
                             break;
-
                         case OPTION_VALUE_INLINE_HASH:
                             setInlineHash(true);
                             break;
-
                         case OPTION_VALUE_INLINE_STACK:
                             setLineSeparator(DEFAULT_INLINE_SEPARATOR);
                             break;
-
                         case OPTION_VALUE_OMITCOMMONFRAMES:
                             setOmitCommonFrames(true);
                             break;
-
                         case OPTION_VALUE_KEEPCOMMONFRAMES:
                             setOmitCommonFrames(false);
                             break;
-
                         default:
                             @SuppressWarnings("rawtypes")
                             Map evaluatorMap = (Map) getContext().getObject(CoreConstants.EVALUATOR_MAP);
                             @SuppressWarnings("unchecked")
-                            EventEvaluator<ILoggingEvent> evaluator = (evaluatorMap != null)
-                                    ? (EventEvaluator<ILoggingEvent>) evaluatorMap.get(option)
-                                    : null;
-
+                            EventEvaluator<ILoggingEvent> evaluator = (evaluatorMap != null) ? (EventEvaluator<ILoggingEvent>) evaluatorMap.get(option) : null;
                             if (evaluator != null) {
                                 addEvaluator(evaluator);
                             } else {
@@ -325,66 +309,18 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
         }
     }
 
-
     @Override
     public String convert(ILoggingEvent event) {
-        if (!isStarted()) {
-            throw new IllegalStateException("Converter is not started");
-        }
-
-        IThrowableProxy throwableProxy = event.getThrowableProxy();
-        if (throwableProxy == null || isExcludedByEvaluator(event)) {
-            return CoreConstants.EMPTY_STRING;
-        }
-
-        // compute stack trace hashes
-        Deque<String> stackHashes = null;
-        if (inlineHash && (throwableProxy instanceof ThrowableProxy)) {
-            stackHashes = stackHasher.hexHashes(((ThrowableProxy) throwableProxy).getThrowable());
-        }
-
-        /*
-         * The extra 100 gives a little more buffer room since we actually
-         * go over the maxLength before detecting it and truncating.
-         */
-        StringBuilder builder = new StringBuilder(Math.min(BUFFER_INITIAL_CAPACITY, this.maxLength + 100 > 0 ? this.maxLength + 100 : this.maxLength));
-        if (rootCauseFirst) {
-            appendRootCauseFirst(builder, null, ThrowableProxyUtil.REGULAR_EXCEPTION_INDENT, throwableProxy, stackHashes, event);
-        } else {
-            appendRootCauseLast(builder, null, ThrowableProxyUtil.REGULAR_EXCEPTION_INDENT, throwableProxy, stackHashes, event);
-        }
-        if (builder.length() > this.maxLength) {
-            builder.setLength(this.maxLength - ELLIPSIS.length() - getLineSeparator().length());
-            builder.append(ELLIPSIS).append(getLineSeparator());
-        }
-        return builder.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Sets which lineSeparator to use between events.
-     * <p>
-     *
-     * The following values have special meaning:
-     * <ul>
-     * <li>{@code null} or empty string = no new line.</li>
-     * <li>"{@code SYSTEM}" = operating system new line (default).</li>
-     * <li>"{@code UNIX}" = unix line ending ({@code \n}).</li>
-     * <li>"{@code WINDOWS}" = windows line ending {@code \r\n}).</li>
-     * </ul>
-     * <p>
-     * Any other value will be used as given as the lineSeparator.
-     *
-     * @param lineSeparator the line separator
-     */
     public void setLineSeparator(String lineSeparator) {
-        this.lineSeparator = SeparatorParser.parseSeparator(lineSeparator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLineSeparator() {
-        return lineSeparator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 
     /**
      * Return true if any evaluator returns true, indicating that
@@ -402,12 +338,8 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
                 if (errors < CoreConstants.MAX_ERROR_COUNT) {
                     addError(String.format("Exception thrown for evaluator named [%s]", evaluator.getName()), eex);
                 } else if (errors == CoreConstants.MAX_ERROR_COUNT) {
-                    ErrorStatus errorStatus = new ErrorStatus(
-                            String.format("Exception thrown for evaluator named [%s]", evaluator.getName()), this, eex);
-                    errorStatus.add(new ErrorStatus(
-                            "This was the last warning about this evaluator's errors. "
-                                    + "We don't want the StatusManager to get flooded.",
-                            this));
+                    ErrorStatus errorStatus = new ErrorStatus(String.format("Exception thrown for evaluator named [%s]", evaluator.getName()), this, eex);
+                    errorStatus.add(new ErrorStatus("This was the last warning about this evaluator's errors. " + "We don't want the StatusManager to get flooded.", this));
                     addStatus(errorStatus);
                 }
             }
@@ -419,22 +351,13 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
      * Appends a throwable and recursively appends its causedby/suppressed throwables
      * in "normal" order (Root cause last).
      */
-    private void appendRootCauseLast(
-            StringBuilder builder,
-            String prefix,
-            int indent,
-            IThrowableProxy throwableProxy,
-            Deque<String> stackHashes,
-            ILoggingEvent event) {
-
+    private void appendRootCauseLast(StringBuilder builder, String prefix, int indent, IThrowableProxy throwableProxy, Deque<String> stackHashes, ILoggingEvent event) {
         if (throwableProxy == null || builder.length() > this.maxLength) {
             return;
         }
-
         String hash = stackHashes == null || stackHashes.isEmpty() ? null : stackHashes.removeFirst();
         appendFirstLine(builder, prefix, indent, throwableProxy, hash, event);
         appendStackTraceElements(builder, indent, throwableProxy);
-
         IThrowableProxy[] suppressedThrowableProxies = throwableProxy.getSuppressed();
         if (suppressedThrowableProxies != null) {
             for (IThrowableProxy suppressedThrowableProxy : suppressedThrowableProxies) {
@@ -449,27 +372,17 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
      * Appends a throwable and recursively appends its causedby/suppressed throwables
      * in "reverse" order (Root cause first).
      */
-    private void appendRootCauseFirst(
-            StringBuilder builder,
-            String prefix,
-            int indent,
-            IThrowableProxy throwableProxy,
-            Deque<String> stackHashes,
-            ILoggingEvent event) {
-
+    private void appendRootCauseFirst(StringBuilder builder, String prefix, int indent, IThrowableProxy throwableProxy, Deque<String> stackHashes, ILoggingEvent event) {
         if (throwableProxy == null || builder.length() > this.maxLength) {
             return;
         }
-
         if (throwableProxy.getCause() != null) {
             appendRootCauseFirst(builder, prefix, indent, throwableProxy.getCause(), stackHashes, event);
             prefix = CoreConstants.WRAPPED_BY;
         }
-
         String hash = stackHashes == null || stackHashes.isEmpty() ? null : stackHashes.removeLast();
         appendFirstLine(builder, prefix, indent, throwableProxy, hash, event);
         appendStackTraceElements(builder, indent, throwableProxy);
-
         IThrowableProxy[] suppressedThrowableProxies = throwableProxy.getSuppressed();
         if (suppressedThrowableProxies != null) {
             for (IThrowableProxy suppressedThrowableProxy : suppressedThrowableProxies) {
@@ -483,18 +396,15 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
      * Appends the frames of the throwable.
      */
     private void appendStackTraceElements(StringBuilder builder, int indent, IThrowableProxy throwableProxy) {
-
         if (builder.length() > this.maxLength) {
             return;
         }
         StackTraceElementProxy[] stackTraceElements = throwableProxy.getStackTraceElementProxyArray();
         int commonFrames = isOmitCommonFrames() ? throwableProxy.getCommonFrames() : 0;
-
         boolean appendingExcluded = false;
         int consecutiveExcluded = 0;
         int appended = 0;
         StackTraceElementProxy previousWrittenStackTraceElement = null;
-
         int i = 0;
         for (; i < stackTraceElements.length - commonFrames; i++) {
             if (this.maxDepthPerThrowable > 0 && appended >= this.maxDepthPerThrowable) {
@@ -504,7 +414,8 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
                 break;
             }
             StackTraceElementProxy stackTraceElement = stackTraceElements[i];
-            if (i < 1 || isIncluded(stackTraceElement)) { // First 2 frames are always included
+            if (i < 1 || isIncluded(stackTraceElement)) {
+                // First 2 frames are always included
                 /*
                  * We should append this line.
                  *
@@ -530,19 +441,16 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
                 previousWrittenStackTraceElement = stackTraceElement;
                 appendingExcluded = false;
                 appended++;
-            }
-            else if (appendingExcluded) {
+            } else if (appendingExcluded) {
                 /*
                  * We're going back and appending something we previously excluded
                  */
                 appendStackTraceElement(builder, indent, stackTraceElement, previousWrittenStackTraceElement);
                 previousWrittenStackTraceElement = stackTraceElement;
                 appended++;
-            }
-            else {
+            } else {
                 consecutiveExcluded++;
             }
-
             if (shouldTruncateAfter(stackTraceElement)) {
                 /*
                  * Truncate after this line. Bail out.
@@ -550,8 +458,6 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
                 break;
             }
         }
-
-
         /*
          * We did not process the stack up to the last element (max depth, truncate line)
          */
@@ -562,26 +468,21 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
             if (consecutiveExcluded > 0) {
                 consecutiveExcluded--;
                 appendPlaceHolder(builder, indent, consecutiveExcluded, "frames excluded");
-
                 appendStackTraceElement(builder, indent, stackTraceElements[i], previousWrittenStackTraceElement);
                 appended++;
             }
-
             if (commonFrames > 0) {
                 appendPlaceHolder(builder, indent, stackTraceElements.length - appended - consecutiveExcluded, "frames truncated (including " + commonFrames + " common frames)");
-            }
-            else {
+            } else {
                 appendPlaceHolder(builder, indent, stackTraceElements.length - appended - consecutiveExcluded, "frames truncated");
             }
-        }
-        else {
+        } else {
             if (consecutiveExcluded > 0) {
                 /*
                  * We were excluding stuff at the end, so append a placeholder
                  */
                 appendPlaceHolder(builder, indent, consecutiveExcluded, "frames excluded");
             }
-
             if (commonFrames > 0) {
                 /*
                  * Common frames found, append a placeholder
@@ -596,12 +497,7 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
      */
     private void appendPlaceHolder(StringBuilder builder, int indent, int consecutiveExcluded, String message) {
         indent(builder, indent);
-        builder.append(ELLIPSIS)
-                .append(" ")
-                .append(consecutiveExcluded)
-                .append(" ")
-                .append(message)
-                .append(getLineSeparator());
+        builder.append(ELLIPSIS).append(" ").append(consecutiveExcluded).append(" ").append(message).append(getLineSeparator());
     }
 
     /**
@@ -613,7 +509,6 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
         return stackElementFilter.accept(step.getStackTraceElement());
     }
 
-
     /**
      * Return {@code true} if the stacktrace should be truncated after the element passed as argument
      *
@@ -624,7 +519,6 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
         return !truncateAfterFilter.accept(step.getStackTraceElement());
     }
 
-
     /**
      * Appends a single stack trace element.
      */
@@ -633,24 +527,14 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
             return;
         }
         indent(builder, indent);
-
         StackTraceElement stackTraceElement = step.getStackTraceElement();
-
         String fileName = stackTraceElement.getFileName();
         int lineNumber = stackTraceElement.getLineNumber();
-        builder.append("at ")
-                .append(abbreviator.abbreviate(stackTraceElement.getClassName()))
-                .append(".")
-                .append(stackTraceElement.getMethodName())
-                .append("(")
-                .append(fileName == null ? "Unknown Source" : fileName);
-
+        builder.append("at ").append(abbreviator.abbreviate(stackTraceElement.getClassName())).append(".").append(stackTraceElement.getMethodName()).append("(").append(fileName == null ? "Unknown Source" : fileName);
         if (lineNumber >= 0) {
-            builder.append(":")
-                    .append(lineNumber);
+            builder.append(":").append(lineNumber);
         }
         builder.append(")");
-
         if (shouldAppendPackagingData(step, previousStep)) {
             appendPackagingData(builder, step);
         }
@@ -692,10 +576,7 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
             // inline stack hash
             builder.append("<#" + hash + "> ");
         }
-        builder.append(abbreviator.abbreviate(throwableProxy.getClassName()))
-                .append(": ")
-                .append(getMessage(throwableProxy, event))
-                .append(getLineSeparator());
+        builder.append(abbreviator.abbreviate(throwableProxy.getClassName())).append(": ").append(getMessage(throwableProxy, event)).append(getLineSeparator());
     }
 
     private void indent(StringBuilder builder, int indent) {
@@ -703,203 +584,112 @@ public class ShortenedThrowableConverter extends ThrowableHandlingConverter {
     }
 
     protected String getMessage(IThrowableProxy throwableProxy, ILoggingEvent event) {
-        if (event.getMarkerList() != null && event.getMarkerList().contains(OMIT_THROWABLE_MESSAGE)) {
-            return "";
-        }
-        return throwableProxy.getMessage();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Set the length to which class names should be abbreviated.
-     * Cannot be used if a custom {@link Abbreviator} has been set through {@link #setClassNameAbbreviator(Abbreviator)}.
-     *
-     * @param length the desired maximum length or {@code -1} to disable the feature and allow for any arbitrary length.
-     */
     public void setShortenedClassNameLength(int length) {
-        if (this.abbreviator instanceof DefaultTargetLengthAbbreviator) {
-            ((DefaultTargetLengthAbbreviator) this.abbreviator).setTargetLength(length);
-        }
-        else {
-            throw new IllegalStateException("Cannot set shortenedClassNameLength on non default Abbreviator");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the class name abbreviation target length.
-     * Cannot be used if a custom {@link Abbreviator} has been set through {@link #setClassNameAbbreviator(Abbreviator)}.
-     *
-     * @return the abbreviation target length
-     */
     public int getShortenedClassNameLength() {
-        if (this.abbreviator instanceof DefaultTargetLengthAbbreviator) {
-            return ((DefaultTargetLengthAbbreviator) this.abbreviator).getTargetLength();
-        }
-        else {
-            throw new IllegalStateException("Cannot invoke getShortenedClassNameLength on non default abbreviator");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Set a custom {@link Abbreviator} used to shorten class names.
-     *
-     * @param abbreviator the {@link Abbreviator} to use.
-     */
     @DefaultClass(DefaultTargetLengthAbbreviator.class)
     public void setClassNameAbbreviator(Abbreviator abbreviator) {
-        this.abbreviator = Objects.requireNonNull(abbreviator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Abbreviator getClassNameAbbreviator() {
-        return this.abbreviator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Set a limit on the number of stackTraceElements per throwable.
-     * Use {@code -1} to disable the feature and allow for an unlimited depth.
-     *
-     * @param maxDepthPerThrowable the maximum number of stacktrace elements per throwable or {@code -1} to
-     * disable the feature and allows for an unlimited amount.
-     */
     public void setMaxDepthPerThrowable(int maxDepthPerThrowable) {
-        if (maxDepthPerThrowable <= 0 && maxDepthPerThrowable != -1) {
-            throw new IllegalArgumentException("maxDepthPerThrowable must be > 0, or -1 to disable the feature");
-        }
-        if (maxDepthPerThrowable == -1) {
-            maxDepthPerThrowable = FULL_MAX_DEPTH_PER_THROWABLE;
-        }
-        this.maxDepthPerThrowable = maxDepthPerThrowable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getMaxDepthPerThrowable() {
-        return maxDepthPerThrowable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Set a hard limit on the size of the rendered stacktrace, all throwables included.
-     * Use {@code -1} to disable the feature and allows for any size.
-     *
-     * @param maxLength the maximum size of the rendered stacktrace or {@code -1} for no limit.
-     */
     public void setMaxLength(int maxLength) {
-        if (maxLength <= 0 && maxLength != -1) {
-            throw new IllegalArgumentException("maxLength must be > 0, or -1 to disable the feature");
-        }
-        if (maxLength == -1) {
-            maxLength = FULL_MAX_LENGTH;
-        }
-        this.maxLength = maxLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public int getMaxLength() {
-        return maxLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-
-    /**
-     * Control whether common frames should be omitted for nested throwables or not.
-     *
-     * @param omitCommonFrames {@code true} to omit common frames
-     */
     public void setOmitCommonFrames(boolean omitCommonFrames) {
-        this.omitCommonFrames = omitCommonFrames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isOmitCommonFrames() {
-        return this.omitCommonFrames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isRootCauseFirst() {
-        return rootCauseFirst;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setRootCauseFirst(boolean rootCauseFirst) {
-        this.rootCauseFirst = rootCauseFirst;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isInlineHash() {
-        return inlineHash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setInlineHash(boolean inlineHash) {
-        this.inlineHash = inlineHash;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /* visible for testing */
     void setStackHasher(StackHasher stackHasher) {
-        this.stackHasher = stackHasher;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addExclude(String exclusionPattern) {
-        excludes.add(Pattern.compile(exclusionPattern));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add multiple exclusion patterns as a list of comma separated patterns
-     * @param commaSeparatedPatterns list of comma separated patterns
-     */
     public void addExclusions(String commaSeparatedPatterns) {
-        for (String regex: StringUtils.commaDelimitedListToStringArray(commaSeparatedPatterns)) {
-            addExclude(regex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExcludes(List<String> patterns) {
-        this.excludes = new ArrayList<>(patterns.size());
-        for (String pattern : patterns) {
-            addExclude(pattern);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludes() {
-        return this.excludes
-                .stream()
-                .map(Pattern::pattern)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addTruncateAfter(String regex) {
-        this.truncateAfterPatterns.add(Pattern.compile(regex));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getTruncateAfters() {
-        return this.truncateAfterPatterns
-                .stream()
-                .map(Pattern::pattern)
-                .collect(Collectors.toList());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Add multiple truncate after patterns as a list of comma separated patterns.
-     *
-     * @param commaSeparatedPatterns list of comma separated patterns
-     */
     public void addTruncateAfters(String commaSeparatedPatterns) {
-        for (String regex: StringUtils.commaDelimitedListToStringArray(commaSeparatedPatterns)) {
-            addTruncateAfter(regex);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTruncateAfters(List<String> patterns) {
-        this.truncateAfterPatterns = new ArrayList<>(patterns.size());
-        for (String pattern: patterns) {
-            addTruncateAfter(pattern);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEvaluator(EventEvaluator<ILoggingEvent> evaluator) {
-        evaluators.add(Objects.requireNonNull(evaluator));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setEvaluators(List<EventEvaluator<ILoggingEvent>> evaluators) {
-        if (evaluators == null || evaluators.isEmpty()) {
-            this.evaluators = new ArrayList<>(1);
-        } else {
-            this.evaluators = new ArrayList<>(evaluators);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<EventEvaluator<ILoggingEvent>> getEvaluators() {
-        return new ArrayList<>(evaluators);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

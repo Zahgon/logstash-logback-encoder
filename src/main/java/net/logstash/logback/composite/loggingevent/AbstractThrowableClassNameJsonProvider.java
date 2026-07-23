@@ -17,13 +17,13 @@ package net.logstash.logback.composite.loggingevent;
 
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.JsonWritingUtils;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.IThrowableProxy;
 import ch.qos.logback.classic.spi.ThrowableProxy;
 import tools.jackson.core.JsonGenerator;
 
 public abstract class AbstractThrowableClassNameJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> {
+
     static final boolean DEFAULT_USE_SIMPLE_CLASS_NAME = true;
 
     private boolean useSimpleClassName = DEFAULT_USE_SIMPLE_CLASS_NAME;
@@ -34,11 +34,7 @@ public abstract class AbstractThrowableClassNameJsonProvider extends AbstractFie
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        IThrowableProxy throwable = getThrowable(event.getThrowableProxy());
-        if (throwable != null) {
-            String throwableClassName = determineClassName(throwable);
-            JsonWritingUtils.writeStringField(generator, getFieldName(), throwableClassName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private String determineClassName(IThrowableProxy throwable) {
@@ -58,6 +54,6 @@ public abstract class AbstractThrowableClassNameJsonProvider extends AbstractFie
     protected abstract IThrowableProxy getThrowable(IThrowableProxy throwable);
 
     public void setUseSimpleClassName(boolean useSimpleClassName) {
-        this.useSimpleClassName = useSimpleClassName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

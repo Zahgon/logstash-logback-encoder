@@ -30,7 +30,6 @@ import java.util.Map;
  *
  * This is a performance optimization to save {@link MessageFormat} construction and parsing time
  * for each argument/marker.
- *
  */
 public class MessageFormatCache {
 
@@ -40,18 +39,13 @@ public class MessageFormatCache {
      * Use a {@link ThreadLocal} cache, since {@link MessageFormat}s are not threadsafe.
      */
     private ThreadLocal<Map<String, MessageFormat>> messageFormats = new ThreadLocal<Map<String, MessageFormat>>() {
+
         protected Map<String, MessageFormat> initialValue() {
-            return new HashMap<String, MessageFormat>();
-        };
+            throw new UnsupportedOperationException("STUB: not implemented");
+        }
     };
 
     public MessageFormat getMessageFormat(String formatPattern) {
-        Map<String, MessageFormat> messageFormatsForCurrentThread = messageFormats.get();
-        MessageFormat messageFormat = messageFormatsForCurrentThread.get(formatPattern);
-        if (messageFormat == null) {
-            messageFormat = new MessageFormat(formatPattern);
-            messageFormatsForCurrentThread.put(formatPattern, messageFormat);
-        }
-        return messageFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

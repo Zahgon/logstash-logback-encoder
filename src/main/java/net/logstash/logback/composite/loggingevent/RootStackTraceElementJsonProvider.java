@@ -19,7 +19,6 @@ import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.classic.spi.IThrowableProxy;
 import ch.qos.logback.classic.spi.ThrowableProxy;
@@ -35,10 +34,13 @@ import tools.jackson.core.JsonGenerator;
 public class RootStackTraceElementJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> implements FieldNamesAware<LogstashFieldNames> {
 
     public static final String FIELD_CLASS_NAME = "class_name";
+
     public static final String FIELD_METHOD_NAME = "method_name";
+
     public static final String FIELD_STACKTRACE_ELEMENT = "root_stack_trace_element";
 
     private String classFieldName = FIELD_CLASS_NAME;
+
     private String methodFieldName = FIELD_METHOD_NAME;
 
     public RootStackTraceElementJsonProvider() {
@@ -47,31 +49,19 @@ public class RootStackTraceElementJsonProvider extends AbstractFieldJsonProvider
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        IThrowableProxy throwableProxy = event.getThrowableProxy();
-        if (throwableProxy instanceof ThrowableProxy) {
-            if (throwableProxy.getStackTraceElementProxyArray().length > 0) {
-                StackTraceElement stackTraceElement = throwableProxy.getStackTraceElementProxyArray()[0].getStackTraceElement();
-
-                generator.writeObjectPropertyStart(getFieldName());
-                JsonWritingUtils.writeStringField(generator, classFieldName, stackTraceElement.getClassName());
-                JsonWritingUtils.writeStringField(generator, methodFieldName, stackTraceElement.getMethodName());
-                generator.writeEndObject();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getRootStackTraceElement());
-        setClassFieldName(fieldNames.getRootStackTraceElementClass());
-        setMethodFieldName(fieldNames.getRootStackTraceElementMethod());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setClassFieldName(String classFieldName) {
-        this.classFieldName = classFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMethodFieldName(String methodFieldName) {
-        this.methodFieldName = methodFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -22,9 +22,7 @@ import tools.jackson.databind.cfg.MapperBuilder;
 /**
  * A {@link MapperBuilderDecorator} that allows enabling/disabling of {@link MapperFeature} features.
  */
-public class MapperFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>>
-        extends FeatureDecorator<B, MapperFeature>
-        implements MapperBuilderDecorator<M, B> {
+public class MapperFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>> extends FeatureDecorator<B, MapperFeature> implements MapperBuilderDecorator<M, B> {
 
     public MapperFeatureDecorator() {
         super(MapperFeature.class);
@@ -32,6 +30,6 @@ public class MapperFeatureDecorator<M extends ObjectMapper, B extends MapperBuil
 
     @Override
     protected B configure(B builder, MapperFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

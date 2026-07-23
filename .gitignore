@@ -12,3 +12,8 @@ target-eclipse/
 *.iml
 test.log
 /.checkstyle
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

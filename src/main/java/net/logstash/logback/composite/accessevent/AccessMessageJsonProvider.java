@@ -18,7 +18,6 @@ package net.logstash.logback.composite.accessevent;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.composite.loggingevent.MessageJsonProvider;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import tools.jackson.core.JsonGenerator;
 
@@ -32,20 +31,11 @@ public class AccessMessageJsonProvider extends AccessEventFormattedTimestampJson
 
     @Override
     public void writeTo(JsonGenerator generator, IAccessEvent event) {
-        JsonWritingUtils.writeStringField(generator,
-                getFieldName(),
-                String.format("%s - %s [%s] \"%s\" %s %s",
-                        event.getRemoteHost(),
-                        event.getRemoteUser() == null ? "-" : event.getRemoteUser(),
-                        getFormattedTimestamp(event),
-                        event.getRequestURL(),
-                        event.getStatusCode(),
-                        event.getContentLength()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        setFieldName(fieldNames.getMessage());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

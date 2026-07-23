@@ -17,12 +17,10 @@ package net.logstash.logback.composite.accessevent;
 
 import java.util.HashMap;
 import java.util.Map;
-
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.core.joran.spi.DefaultClass;
 import tools.jackson.core.JsonGenerator;
@@ -38,40 +36,28 @@ public class RequestHeadersJsonProvider extends AbstractFieldJsonProvider<IAcces
 
     @Override
     public void writeTo(JsonGenerator generator, IAccessEvent event) {
-        Map<String, String> headers;
-        if (filter == null) {
-            headers = event.getRequestHeaderMap();
-        } else {
-            headers = new HashMap<>(event.getRequestHeaderMap().size());
-            for (Map.Entry<String, String> header : event.getRequestHeaderMap().entrySet()) {
-                if (filter.includeHeader(header.getKey(), header.getValue())) {
-                    headers.put(header.getKey(), header.getValue());
-                }
-            }
-        }
-        JsonWritingUtils.writeMapStringFields(generator, getFieldName(), headers, lowerCaseHeaderNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        setFieldName(fieldNames.getRequestHeaders());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getLowerCaseHeaderNames() {
-        return lowerCaseHeaderNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setLowerCaseHeaderNames(boolean lowerCaseHeaderNames) {
-        this.lowerCaseHeaderNames = lowerCaseHeaderNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderFilter getFilter() {
-        return filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DefaultClass(IncludeExcludeHeaderFilter.class)
     public void setFilter(HeaderFilter filter) {
-        this.filter = filter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

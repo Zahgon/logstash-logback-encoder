@@ -16,7 +16,6 @@
 package net.logstash.logback.composite.loggingevent;
 
 import net.logstash.logback.composite.JsonProviders;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 
 /**
@@ -35,75 +34,98 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 public class LoggingEventJsonProviders extends JsonProviders<ILoggingEvent> {
 
     public void addTimestamp(LoggingEventFormattedTimestampJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addMessage(MessageJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addRawMessage(RawMessageJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addLoggerName(LoggerNameJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addThreadName(LoggingEventThreadNameJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addLogLevel(LogLevelJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addLogLevelValue(LogLevelValueJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addCallerData(CallerDataJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addStackTrace(StackTraceJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addRootStackTraceElement(RootStackTraceElementJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addStackHash(StackHashJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addContextName(ContextNameJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addMdc(MdcJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addKeyValuePairs(KeyValuePairsJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addTags(TagsJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addLogstashMarkers(LogstashMarkersJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addPattern(LoggingEventPatternJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addArguments(ArgumentsJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addNestedField(LoggingEventNestedJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addThrowableClassName(ThrowableClassNameJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addThrowableMessage(ThrowableMessageJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addThrowableRootCauseClassName(ThrowableRootCauseClassNameJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addThrowableRootCauseMessage(ThrowableRootCauseMessageJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addSequence(SequenceJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

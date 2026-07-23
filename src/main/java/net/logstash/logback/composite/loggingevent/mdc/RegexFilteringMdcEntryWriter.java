@@ -19,7 +19,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.regex.Pattern;
-
 import tools.jackson.core.JsonGenerator;
 
 /**
@@ -36,44 +35,43 @@ import tools.jackson.core.JsonGenerator;
 public class RegexFilteringMdcEntryWriter implements MdcEntryWriter {
 
     private Pattern includeMdcKeyPattern;
+
     private Pattern excludeMdcKeyPattern;
+
     private final List<MdcEntryWriter> mdcEntryWriters = new ArrayList<>();
 
     @Override
     public boolean writeMdcEntry(JsonGenerator generator, String fieldName, String mdcKey, String mdcValue) {
-        if (shouldWrite(mdcKey)) {
-            for (MdcEntryWriter mdcEntryWriter : this.mdcEntryWriters) {
-                if (mdcEntryWriter.writeMdcEntry(generator, fieldName, mdcKey, mdcValue)) {
-                    return true;
-                }
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Pattern getIncludeMdcKeyPattern() {
-        return includeMdcKeyPattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setIncludeMdcKeyPattern(String includeMdcKeyPattern) {
-        this.includeMdcKeyPattern = Pattern.compile(includeMdcKeyPattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Pattern getExcludeMdcKeyPattern() {
-        return excludeMdcKeyPattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setExcludeMdcKeyPattern(String excludeMdcKeyPattern) {
-        this.excludeMdcKeyPattern = Pattern.compile(excludeMdcKeyPattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<MdcEntryWriter> getMdcEntryWriters() {
-        return Collections.unmodifiableList(mdcEntryWriters);
-    }
-    public void addMdcEntryWriter(MdcEntryWriter mdcEntryWriter) {
-        this.mdcEntryWriters.add(mdcEntryWriter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /** Returns true if passed MDC key should be written to the JSON output. */
+    public void addMdcEntryWriter(MdcEntryWriter mdcEntryWriter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    /**
+     * Returns true if passed MDC key should be written to the JSON output.
+     */
     private boolean shouldWrite(String key) {
         if (this.mdcEntryWriters.isEmpty()) {
             return false;
@@ -82,5 +80,4 @@ public class RegexFilteringMdcEntryWriter implements MdcEntryWriter {
         boolean excludeKey = excludeMdcKeyPattern != null && excludeMdcKeyPattern.matcher(key).matches();
         return includeKey && !excludeKey;
     }
-
 }

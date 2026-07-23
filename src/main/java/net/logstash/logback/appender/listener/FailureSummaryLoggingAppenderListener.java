@@ -20,9 +20,7 @@ import java.time.Instant;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.TimeZone;
-
 import net.logstash.logback.argument.StructuredArguments;
-
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -41,39 +39,16 @@ public class FailureSummaryLoggingAppenderListener<Event extends DeferredProcess
 
     private volatile Logger logger = LoggerFactory.getLogger(FailureSummaryLoggingAppenderListener.class);
 
-    /**
-     * Logs a message with the details from the given {@link FailureSummaryAppenderListener.FailureSummary}
-     * with the given callback type.
-     *
-     * @param failureSummary contains summary details of all the consecutive failures
-     * @param callbackType the type of failure (append/send/connect)
-     */
     @Override
     protected void handleFailureSummary(FailureSummary failureSummary, CallbackType callbackType) {
-        if (logger.isWarnEnabled()) {
-            if (failureSummary.getFirstFailure() != failureSummary.getMostRecentFailure()) {
-                failureSummary.getMostRecentFailure().addSuppressed(failureSummary.getFirstFailure());
-            }
-            logger.warn("{} {} failures since {} for {}.",
-                    StructuredArguments.value("failEventCount", failureSummary.getConsecutiveFailures()),
-                    StructuredArguments.value("failType", callbackType.name().toLowerCase()),
-                    StructuredArguments.value("failStartTime", DateTimeFormatter.ISO_OFFSET_DATE_TIME.withZone(TimeZone.getDefault().toZoneId()).format(Instant.ofEpochMilli(failureSummary.getFirstFailureTime()))),
-                    StructuredArguments.value("failDuration", Duration.ofMillis(System.currentTimeMillis() - failureSummary.getFirstFailureTime()).toString()),
-                    failureSummary.getMostRecentFailure());
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getLoggerName() {
-        return logger.getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the slf4j logger name to which to log.
-     * Defaults to the fully qualified name of {@link FailureSummaryLoggingAppenderListener}.
-     *
-     * @param loggerName the name of the logger to which to log.
-     */
     public void setLoggerName(String loggerName) {
-        logger = LoggerFactory.getLogger(Objects.requireNonNull(loggerName));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

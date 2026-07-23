@@ -16,14 +16,12 @@
 package net.logstash.logback.composite.loggingevent;
 
 import java.util.Objects;
-
 import net.logstash.logback.abbreviator.DefaultTargetLengthAbbreviator;
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
 import net.logstash.logback.util.LogbackUtils;
-
 import ch.qos.logback.classic.pattern.Abbreviator;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.joran.spi.DefaultClass;
@@ -37,62 +35,45 @@ public class LoggerNameJsonProvider extends AbstractFieldJsonProvider<ILoggingEv
      * Abbreviator that will shorten the logger classname
      */
     private Abbreviator abbreviator = new DefaultTargetLengthAbbreviator();
-    
-    
+
     public LoggerNameJsonProvider() {
         setFieldName(FIELD_LOGGER_NAME);
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        if (!isStarted()) {
-            throw new IllegalStateException("Generator is not started");
-        }
-        JsonWritingUtils.writeStringField(generator, getFieldName(), abbreviator.abbreviate(event.getLoggerName()));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getLogger());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getShortenedLoggerNameLength() {
-        if (this.abbreviator instanceof DefaultTargetLengthAbbreviator) {
-            return ((DefaultTargetLengthAbbreviator) this.abbreviator).getTargetLength();
-        }
-        else {
-            throw new IllegalStateException("Cannot invoke getShortenedLoggerNameLength on non default abbreviator");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setShortenedLoggerNameLength(int length) {
-        if (this.abbreviator instanceof DefaultTargetLengthAbbreviator) {
-            ((DefaultTargetLengthAbbreviator) this.abbreviator).setTargetLength(length);
-        }
-        else {
-            throw new IllegalStateException("Cannot set shortenedLoggerNameLength on non default Abbreviator");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void start() {
-        LogbackUtils.start(getContext(), this.abbreviator);
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void stop() {
-        super.stop();
-        LogbackUtils.stop(this.abbreviator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
+
     @DefaultClass(DefaultTargetLengthAbbreviator.class)
     public void setAbbreviator(Abbreviator abbreviator) {
-        this.abbreviator = Objects.requireNonNull(abbreviator);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Abbreviator getAbbreviator() {
-        return abbreviator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

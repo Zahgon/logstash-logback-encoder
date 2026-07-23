@@ -19,7 +19,6 @@ import net.logstash.logback.argument.StructuredArgument;
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import tools.jackson.core.JsonGenerator;
 
@@ -30,7 +29,7 @@ import tools.jackson.core.JsonGenerator;
  * Arguments that are an instance of {@link StructuredArgument} will be output
  * as specified by {@link StructuredArgument#writeTo(JsonGenerator)}.
  * <p>
- * 
+ *
  * Non-{@link StructuredArgument}s will be omitted unless {@link #includeNonStructuredArguments} is true.
  * When true, they will be included in the JSON output as separate fields
  * whose names are {@link #nonStructuredArgumentsFieldPrefix} plus the argument index.
@@ -43,78 +42,42 @@ import tools.jackson.core.JsonGenerator;
 public class ArgumentsJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> implements FieldNamesAware<LogstashFieldNames> {
 
     private boolean includeStructuredArguments = true;
+
     private boolean includeNonStructuredArguments;
+
     private String nonStructuredArgumentsFieldPrefix = "arg";
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        
-        if (!includeStructuredArguments && !includeNonStructuredArguments) {
-            // Short-circuit if nothing is included
-            return;
-        }
-
-        Object[] args = event.getArgumentArray();
-
-        if (args == null || args.length == 0) {
-            return;
-        }
-
-        boolean hasWrittenFieldName = false;
-        
-        for (int argIndex = 0; argIndex < args.length; argIndex++) {
-
-            Object arg = args[argIndex];
-
-            if (arg instanceof StructuredArgument structuredArgument) {
-                if (includeStructuredArguments) {
-                    if (!hasWrittenFieldName && getFieldName() != null) {
-                        generator.writeObjectPropertyStart(getFieldName());
-                        hasWrittenFieldName = true;
-                    }
-                    structuredArgument.writeTo(generator);
-                }
-            } else if (includeNonStructuredArguments) {
-                if (!hasWrittenFieldName && getFieldName() != null) {
-                    generator.writeObjectPropertyStart(getFieldName());
-                    hasWrittenFieldName = true;
-                }
-                String fieldName = nonStructuredArgumentsFieldPrefix + argIndex;
-                generator.writePOJOProperty(fieldName, arg);
-            }
-        }
-
-        if (hasWrittenFieldName) {
-            generator.writeEndObject();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isIncludeStructuredArguments() {
-        return includeStructuredArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeStructuredArguments(boolean includeStructuredArguments) {
-        this.includeStructuredArguments = includeStructuredArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public boolean isIncludeNonStructuredArguments() {
-        return includeNonStructuredArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeNonStructuredArguments(boolean includeNonStructuredArguments) {
-        this.includeNonStructuredArguments = includeNonStructuredArguments;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNonStructuredArgumentsFieldPrefix() {
-        return nonStructuredArgumentsFieldPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNonStructuredArgumentsFieldPrefix(String nonStructuredArgumentsFieldPrefix) {
-        this.nonStructuredArgumentsFieldPrefix = nonStructuredArgumentsFieldPrefix;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getArguments());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

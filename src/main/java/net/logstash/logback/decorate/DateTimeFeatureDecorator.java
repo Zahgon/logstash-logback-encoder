@@ -22,9 +22,7 @@ import tools.jackson.databind.cfg.MapperBuilder;
 /**
  * A {@link MapperBuilderDecorator} that allows enabling/disabling of {@link DateTimeFeature} features.
  */
-public class DateTimeFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>>
-        extends FeatureDecorator<B, DateTimeFeature>
-        implements MapperBuilderDecorator<M, B> {
+public class DateTimeFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>> extends FeatureDecorator<B, DateTimeFeature> implements MapperBuilderDecorator<M, B> {
 
     public DateTimeFeatureDecorator() {
         super(DateTimeFeature.class);
@@ -32,6 +30,6 @@ public class DateTimeFeatureDecorator<M extends ObjectMapper, B extends MapperBu
 
     @Override
     protected B configure(B builder, DateTimeFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

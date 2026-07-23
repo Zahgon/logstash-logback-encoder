@@ -20,9 +20,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Iterator;
 import java.util.concurrent.BlockingQueue;
-
 import net.logstash.logback.appender.listener.AppenderListener;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
@@ -37,7 +35,7 @@ import com.lmax.disruptor.RingBuffer;
 /**
  * An {@link AsyncDisruptorAppender} that delegates appending of an event
  * to delegate {@link #appenders}.
- * 
+ *
  * This is very similar to logback's {@link AsyncAppenderBase}, except that:
  * <ul>
  * <li>it uses a {@link RingBuffer} instead of a {@link BlockingQueue}</li>
@@ -49,49 +47,24 @@ import com.lmax.disruptor.RingBuffer;
  * @param <Event> type of event ({@link ILoggingEvent} or {@link IAccessEvent}).
  */
 public abstract class DelegatingAsyncDisruptorAppender<Event extends DeferredProcessingAware, Listener extends AppenderListener<Event>> extends AsyncDisruptorAppender<Event, Listener> implements AppenderAttachable<Event> {
-    
+
     /**
      * The delegate appenders.
      */
     private final AppenderAttachableImpl<Event> appenders = new AppenderAttachableImpl<>();
-    
+
     private class DelegatingEventHandler implements EventHandler<LogEvent<Event>> {
+
         /**
          * Whether exceptions should be reported with a error status or not.
          */
         private boolean silentError;
-        
+
         @Override
         public void onEvent(LogEvent<Event> logEvent, long sequence, boolean endOfBatch) throws Exception {
-            
-            boolean exceptionThrown = false;
-            for (Iterator<Appender<Event>> it = appenders.iteratorForAppenders(); it.hasNext();) {
-                Appender<Event> appender = it.next();
-                
-                try {
-                    appender.doAppend(logEvent.event);
-                    
-                    /*
-                     * Optimization:
-                     *
-                     * If any of the delegate appenders are instances of OutputStreamAppender or Flushable,
-                     * then flush them at the end of the batch.
-                     */
-                    if (endOfBatch) {
-                        flushAppender(appender);
-                    }
-                } catch (Exception e) {
-                    exceptionThrown = true;
-                    if (!this.silentError) {
-                        addError(String.format("Unable to forward event to appender [%s]: %s", appender.getName(), e.getMessage()), e);
-                    }
-                }
-            }
-            
-            this.silentError = exceptionThrown;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
-        
+
         private void flushAppender(Appender<Event> appender) throws IOException {
             // Similar to #doAppend() - don't flush if appender is stopped
             if (!appender.isStarted()) {
@@ -103,7 +76,7 @@ public abstract class DelegatingAsyncDisruptorAppender<Event extends DeferredPro
                 flushAppender((OutputStreamAppender<Event>) appender);
             }
         }
-        
+
         private void flushAppender(OutputStreamAppender<Event> appender) throws IOException {
             if (!appender.isImmediateFlush()) {
                 OutputStream os = appender.getOutputStream();
@@ -112,34 +85,29 @@ public abstract class DelegatingAsyncDisruptorAppender<Event extends DeferredPro
                 }
             }
         }
-        
+
         private void flushAppender(Flushable appender) throws IOException {
             appender.flush();
         }
     }
-    
+
     @Override
     protected EventHandler<LogEvent<Event>> createEventHandler() {
-        return new DelegatingEventHandler();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void start() {
-        startDelegateAppenders();
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void stop() {
-        if (!isStarted()) {
-            return;
-        }
-        super.stop();
-        stopDelegateAppenders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void startDelegateAppenders() {
-        for (Iterator<Appender<Event>> appenderIter = appenders.iteratorForAppenders(); appenderIter.hasNext();) {
+        for (Iterator<Appender<Event>> appenderIter = appenders.iteratorForAppenders(); appenderIter.hasNext(); ) {
             Appender<Event> appender = appenderIter.next();
             if (appender.getContext() == null) {
                 appender.setContext(getContext());
@@ -151,7 +119,7 @@ public abstract class DelegatingAsyncDisruptorAppender<Event extends DeferredPro
     }
 
     private void stopDelegateAppenders() {
-        for (Iterator<Appender<Event>> appenderIter = appenders.iteratorForAppenders(); appenderIter.hasNext();) {
+        for (Iterator<Appender<Event>> appenderIter = appenders.iteratorForAppenders(); appenderIter.hasNext(); ) {
             Appender<Event> appender = appenderIter.next();
             if (appender.isStarted()) {
                 appender.stop();
@@ -161,37 +129,36 @@ public abstract class DelegatingAsyncDisruptorAppender<Event extends DeferredPro
 
     @Override
     public void addAppender(Appender<Event> newAppender) {
-        appenders.addAppender(newAppender);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Iterator<Appender<Event>> iteratorForAppenders() {
-        return appenders.iteratorForAppenders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Appender<Event> getAppender(String name) {
-        return appenders.getAppender(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean isAttached(Appender<Event> appender) {
-        return appenders.isAttached(appender);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void detachAndStopAllAppenders() {
-        appenders.detachAndStopAllAppenders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean detachAppender(Appender<Event> appender) {
-        return appenders.detachAppender(appender);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean detachAppender(String name) {
-        return appenders.detachAppender(name);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

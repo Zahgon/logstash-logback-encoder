@@ -17,7 +17,6 @@ package net.logstash.logback.composite.loggingevent;
 
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.JsonWritingUtils;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import tools.jackson.core.JsonGenerator;
 
@@ -28,10 +27,9 @@ public class ContextNameJsonProvider extends AbstractFieldJsonProvider<ILoggingE
     public ContextNameJsonProvider() {
         setFieldName(FIELD_CONTEXT_NAME);
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        JsonWritingUtils.writeStringField(generator, getFieldName(), event.getLoggerContextVO().getName());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
 }

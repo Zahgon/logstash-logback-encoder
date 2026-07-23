@@ -16,7 +16,6 @@
 package net.logstash.logback.composite;
 
 import java.util.Objects;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.spi.DeferredProcessingAware;
@@ -25,58 +24,52 @@ import tools.jackson.databind.ObjectMapper;
 
 /**
  * A {@link JsonProvider} that nests other providers within a subobject.
- * 
+ *
  * @param <Event> type of event ({@link ILoggingEvent} or {@link IAccessEvent}).
  */
 public abstract class AbstractNestedJsonProvider<Event extends DeferredProcessingAware> extends AbstractFieldJsonProvider<Event> implements ObjectMapperAware {
-    
+
     public static final String FIELD_NESTED = "nested";
-    
+
     /**
      * The providers that are used to populate the output nested JSON object.
      */
     private JsonProviders<Event> jsonProviders = new JsonProviders<>();
-    
+
     public AbstractNestedJsonProvider() {
         setFieldName(FIELD_NESTED);
     }
-    
+
     @Override
     public void start() {
-        getProviders().start();
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void stop() {
-        // stop components in reverse order they were started
-        super.stop();
-        getProviders().stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        generator.writeObjectPropertyStart(getFieldName());
-        jsonProviders.writeTo(generator, event);
-        generator.writeEndObject();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public JsonProviders<Event> getProviders() {
-        return jsonProviders;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setProviders(JsonProviders<Event> jsonProviders) {
-        this.jsonProviders = Objects.requireNonNull(jsonProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObjectMapper(ObjectMapper objectMapper) {
-        getProviders().setObjectMapper(Objects.requireNonNull(objectMapper));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void prepareForDeferredProcessing(Event event) {
-        super.prepareForDeferredProcessing(event);
-        getProviders().prepareForDeferredProcessing(event);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

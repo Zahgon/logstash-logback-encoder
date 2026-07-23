@@ -17,13 +17,12 @@ package net.logstash.logback.appender.listener;
 
 import java.net.InetSocketAddress;
 import java.net.Socket;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 
 /**
  * Implementation of {@link TcpAppenderListener} for {@link ILoggingEvent}s that does nothing.
- * 
+ *
  * @deprecated Replaced by default methods in interface.
  */
 @Deprecated
@@ -31,22 +30,26 @@ public class LoggingEventTcpAppenderListenerImpl extends LoggingEventAppenderLis
 
     @Override
     public void eventSent(Appender<ILoggingEvent> appender, Socket socket, ILoggingEvent event, long durationInNanos) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void eventSendFailure(Appender<ILoggingEvent> appender, ILoggingEvent event, Throwable reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectionOpened(Appender<ILoggingEvent> appender, Socket socket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectionFailed(Appender<ILoggingEvent> appender, InetSocketAddress address, Throwable reason) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void connectionClosed(Appender<ILoggingEvent> appender, Socket socket) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

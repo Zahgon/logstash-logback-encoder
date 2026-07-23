@@ -18,6 +18,7 @@ package net.logstash.logback.composite.loggingevent;
 import ch.qos.logback.classic.spi.IThrowableProxy;
 
 public class ThrowableClassNameJsonProvider extends AbstractThrowableClassNameJsonProvider {
+
     static final String FIELD_NAME = "throwable_class";
 
     public ThrowableClassNameJsonProvider() {
@@ -26,6 +27,6 @@ public class ThrowableClassNameJsonProvider extends AbstractThrowableClassNameJs
 
     @Override
     protected IThrowableProxy getThrowable(IThrowableProxy throwable) {
-        return throwable;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

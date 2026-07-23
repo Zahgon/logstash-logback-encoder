@@ -16,7 +16,6 @@
 package net.logstash.logback.composite;
 
 import net.logstash.logback.fieldnames.LogstashCommonFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Context;
@@ -36,21 +35,11 @@ public class ContextJsonProvider<Event extends DeferredProcessingAware> extends 
 
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        if (getContext() != null) {
-            if (getFieldName() != null) {
-                generator.writeObjectPropertyStart(getFieldName());
-            }
-            JsonWritingUtils.writeMapEntries(generator, context.getCopyOfPropertyMap());
-
-            if (getFieldName() != null) {
-                generator.writeEndObject();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFieldNames(LogstashCommonFieldNames fieldNames) {
-        setFieldName(fieldNames.getContext());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

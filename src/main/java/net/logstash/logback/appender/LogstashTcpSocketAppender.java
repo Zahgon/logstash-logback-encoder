@@ -16,7 +16,6 @@
 package net.logstash.logback.appender;
 
 import net.logstash.logback.appender.listener.TcpAppenderListener;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import com.lmax.disruptor.RingBuffer;
 
@@ -33,18 +32,14 @@ public class LogstashTcpSocketAppender extends AbstractLogstashTcpSocketAppender
 
     @Override
     protected void prepareForDeferredProcessing(final ILoggingEvent event) {
-        super.prepareForDeferredProcessing(event);
-        if (includeCallerData) {
-            event.getCallerData();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeCallerData() {
-        return includeCallerData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeCallerData(boolean includeCallerData) {
-        this.includeCallerData = includeCallerData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

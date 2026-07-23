@@ -31,56 +31,24 @@ public class PrettyPrintingDecorator<M extends ObjectMapper, B extends MapperBui
 
     private static final DefaultPrettyPrinter.FixedSpaceIndenter DEFAULT_ARRAY_INDENTER = DefaultPrettyPrinter.FixedSpaceIndenter.instance();
 
-    private Separators separators = PrettyPrinter.DEFAULT_SEPARATORS
-            .withRootSeparator(CoreConstants.EMPTY_STRING);
+    private Separators separators = PrettyPrinter.DEFAULT_SEPARATORS.withRootSeparator(CoreConstants.EMPTY_STRING);
 
-    private DefaultPrettyPrinter prettyPrinter = new DefaultPrettyPrinter(separators)
-            .withArrayIndenter(DEFAULT_ARRAY_INDENTER);
+    private DefaultPrettyPrinter prettyPrinter = new DefaultPrettyPrinter(separators).withArrayIndenter(DEFAULT_ARRAY_INDENTER);
 
     @Override
     public B decorate(B mapperBuilder) {
-        return mapperBuilder
-                .enable(SerializationFeature.INDENT_OUTPUT)
-                .defaultPrettyPrinter(prettyPrinter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets the root separator used by the pretty printer.
-     *
-     * <p>Replaces occurrences of the string literal {@code [SPACE]} with a space character
-     * to work around the fact that logback trims values read from xml before calling the setter.
-     * Therefore, to set the root separator to a single space, you can specify
-     * {@code <rootSeparator>[SPACE]</rootSeparator>} in the xml configuration.</p>
-     *
-     * @param rootSeparator the new root separator
-     * @see Separators#withRootSeparator(String)
-     */
     public void setRootSeparator(String rootSeparator) {
-        separators = separators.withRootSeparator(rootSeparator == null ? null : rootSeparator.replace("[SPACE]", " "));
-        prettyPrinter = prettyPrinter.withSeparators(separators);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets whether spaces appear in object entries.
-     *
-     * @param spacesInObjectEntries whether spaces appear in object entries.
-     * @see Separators#withObjectEntrySpacing(Separators.Spacing)
-     */
     public void setSpacesInObjectEntries(boolean spacesInObjectEntries) {
-        separators = separators.withObjectNameValueSpacing(spacesInObjectEntries ? Separators.Spacing.BOTH : Separators.Spacing.NONE);
-        prettyPrinter = prettyPrinter.withSeparators(separators);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Sets whether arrays are indented with a new line.
-     *
-     * @param indentArraysWithNewLine whether arrays are indented with a new line.
-     */
     public void setIndentArraysWithNewLine(boolean indentArraysWithNewLine) {
-        if (indentArraysWithNewLine) {
-            prettyPrinter = prettyPrinter.withArrayIndenter(DefaultIndenter.SYSTEM_LINEFEED_INSTANCE);
-        } else {
-            prettyPrinter = prettyPrinter.withArrayIndenter(DEFAULT_ARRAY_INDENTER);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

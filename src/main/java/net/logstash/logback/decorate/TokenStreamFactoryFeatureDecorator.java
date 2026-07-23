@@ -21,9 +21,7 @@ import tools.jackson.core.TokenStreamFactory;
 /**
  * A {@link TokenStreamFactoryBuilderDecorator} that allows enabling/disabling of {@link TokenStreamFactory.Feature} features.
  */
-public class TokenStreamFactoryFeatureDecorator<F extends TokenStreamFactory, B extends TSFBuilder<F, B>>
-        extends FeatureDecorator<B, TokenStreamFactory.Feature>
-        implements TokenStreamFactoryBuilderDecorator<F, B> {
+public class TokenStreamFactoryFeatureDecorator<F extends TokenStreamFactory, B extends TSFBuilder<F, B>> extends FeatureDecorator<B, TokenStreamFactory.Feature> implements TokenStreamFactoryBuilderDecorator<F, B> {
 
     public TokenStreamFactoryFeatureDecorator() {
         super(TokenStreamFactory.Feature.class);
@@ -31,6 +29,6 @@ public class TokenStreamFactoryFeatureDecorator<F extends TokenStreamFactory, B 
 
     @Override
     protected B configure(B builder, TokenStreamFactory.Feature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

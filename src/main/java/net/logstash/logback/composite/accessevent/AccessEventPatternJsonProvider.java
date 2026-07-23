@@ -18,7 +18,6 @@ package net.logstash.logback.composite.accessevent;
 import net.logstash.logback.composite.AbstractPatternJsonProvider;
 import net.logstash.logback.pattern.AbstractJsonPatternParser;
 import net.logstash.logback.pattern.AccessEventJsonPatternParser;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 
 /**
@@ -28,7 +27,6 @@ public class AccessEventPatternJsonProvider extends AbstractPatternJsonProvider<
 
     @Override
     protected AbstractJsonPatternParser<IAccessEvent> createParser() {
-        return new AccessEventJsonPatternParser(getContext(), objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

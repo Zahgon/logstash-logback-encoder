@@ -20,9 +20,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
-
 import net.logstash.logback.decorate.TokenStreamFactoryBuilderDecorator;
-
 import tools.jackson.core.SerializableString;
 import tools.jackson.core.io.CharacterEscapes;
 import tools.jackson.core.io.SerializedString;
@@ -65,16 +63,13 @@ public class CharacterEscapesDecorator implements TokenStreamFactoryBuilderDecor
                 escapeCodesForAscii = new int[128];
                 Arrays.fill(escapeCodesForAscii, ESCAPE_NONE);
             }
-
             /*
              * Sort the escapes, so that binarySearch can be used by getEscapeSequence
              */
             List<Escape> sortedEscapes = new ArrayList<>(escapes);
             Collections.sort(sortedEscapes);
-
             targetCharacterCodes = new int[sortedEscapes.size()];
             escapeSequences = new SerializedString[sortedEscapes.size()];
-
             for (int i = 0; i < sortedEscapes.size(); i++) {
                 Escape escape = sortedEscapes.get(i);
                 if (escape.getTargetCharacterCode() < 128) {
@@ -91,19 +86,12 @@ public class CharacterEscapesDecorator implements TokenStreamFactoryBuilderDecor
 
         @Override
         public SerializableString getEscapeSequence(int ch) {
-
-            int index = Arrays.binarySearch(targetCharacterCodes, ch);
-            if (index >= 0) {
-                return escapeSequences[index];
-            }
-            // for `ch < 128` only registered characters will be passed.
-            // for `ch >= 128` null value is ok (if we got not replacement)
-            return null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int[] getEscapeCodesForAscii() {
-            return escapeCodesForAscii;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -118,6 +106,7 @@ public class CharacterEscapesDecorator implements TokenStreamFactoryBuilderDecor
          * The character code of the character that will be replaced with the {@link #escapeSequence} when written.
          */
         private int targetCharacterCode = -1;
+
         /**
          * The string with which the {@link #targetCharacterCode} will be replaced.
          */
@@ -141,47 +130,28 @@ public class CharacterEscapesDecorator implements TokenStreamFactoryBuilderDecor
             setEscapeSequence(escapeSequence);
         }
 
-        /**
-         * Sets the target string that will be replaced with the {@link #escapeSequence}.  Must have length == 1
-         *
-         * @param target the target string that will be escaped
-         * @throws IllegalArgumentException if target length is != 1
-         */
         public void setTarget(String target) {
-            if (target == null || target.length() != 1) {
-                throw new IllegalArgumentException("target's length must be 1");
-            }
-            setTargetCharacterCode(target.charAt(0));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
-        /**
-         * Sets the target character that will be replaced with the {@link #escapeSequence}.
-         * 
-         * @param targetCharacter the target character
-         */
         public void setTargetCharacter(char targetCharacter) {
-            setTargetCharacterCode(targetCharacter);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public int getTargetCharacterCode() {
-            return targetCharacterCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         public void setTargetCharacterCode(int targetCharacterCode) {
-            if (targetCharacterCode < 0) {
-                throw new IllegalArgumentException("targetCharacterCode must be greater than zero");
-            }
-            this.targetCharacterCode = targetCharacterCode;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         public SerializedString getEscapeSequence() {
-            return escapeSequence;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
+
         public void setEscapeSequence(String escapeSequence) {
-            if (escapeSequence == null) {
-                this.escapeSequence = EMPTY_ESCAPE_SEQUENCE;
-            } else {
-                this.escapeSequence = new SerializedString(escapeSequence);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         private void assertValid() {
@@ -192,35 +162,18 @@ public class CharacterEscapesDecorator implements TokenStreamFactoryBuilderDecor
 
         @Override
         public int compareTo(Escape that) {
-            if (that == null) {
-                return 1;
-            }
-            int targetCharacterCodeComparison = this.targetCharacterCode - that.targetCharacterCode;
-            if (targetCharacterCodeComparison != 0) {
-                return targetCharacterCodeComparison;
-            }
-
-            return this.escapeSequence.getValue().compareTo(that.escapeSequence.getValue());
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public boolean equals(Object o) {
-            if (this == o) {
-                return true;
-            }
-            if (o == null || getClass() != o.getClass()) {
-                return false;
-            }
-            Escape that = (Escape) o;
-            return this.targetCharacterCode == that.targetCharacterCode
-                    && this.escapeSequence.equals(that.escapeSequence);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public int hashCode() {
-            return Objects.hash(targetCharacterCode);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-
     }
 
     /**
@@ -249,28 +202,22 @@ public class CharacterEscapesDecorator implements TokenStreamFactoryBuilderDecor
 
     @Override
     public JsonFactoryBuilder decorate(JsonFactoryBuilder builder) {
-        if (needsInitialization) {
-            characterEscapes = new CustomizedCharacterEscapes(includeStandardAsciiEscapesForJSON, escapes);
-            needsInitialization = false;
-        }
-        return builder.characterEscapes(characterEscapes);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeStandardAsciiEscapesForJSON() {
-        return includeStandardAsciiEscapesForJSON;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setIncludeStandardAsciiEscapesForJSON(boolean includeStandardAsciiEscapesForJSON) {
-        this.includeStandardAsciiEscapesForJSON = includeStandardAsciiEscapesForJSON;
-        needsInitialization = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addEscape(Escape escape) {
-        escape.assertValid();
-        escapes.add(escape);
-        needsInitialization = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void removeEscape(Escape escape) {
-        escapes.remove(escape);
-        needsInitialization = true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -23,6 +23,7 @@ import ch.qos.logback.classic.spi.IThrowableProxy;
  * it has no cause.
  */
 public class ThrowableRootCauseClassNameJsonProvider extends AbstractThrowableClassNameJsonProvider {
+
     static final String FIELD_NAME = "throwable_root_cause_class";
 
     public ThrowableRootCauseClassNameJsonProvider() {
@@ -31,6 +32,6 @@ public class ThrowableRootCauseClassNameJsonProvider extends AbstractThrowableCl
 
     @Override
     protected IThrowableProxy getThrowable(IThrowableProxy throwable) {
-        return throwable == null ? null : ThrowableSelectors.rootCause(throwable);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

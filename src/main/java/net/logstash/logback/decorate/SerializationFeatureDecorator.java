@@ -22,9 +22,7 @@ import tools.jackson.databind.cfg.MapperBuilder;
 /**
  * A {@link MapperBuilderDecorator} that allows enabling/disabling of {@link SerializationFeature} features.
  */
-public class SerializationFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>>
-        extends FeatureDecorator<B, SerializationFeature>
-        implements MapperBuilderDecorator<M, B> {
+public class SerializationFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>> extends FeatureDecorator<B, SerializationFeature> implements MapperBuilderDecorator<M, B> {
 
     public SerializationFeatureDecorator() {
         super(SerializationFeature.class);
@@ -32,6 +30,6 @@ public class SerializationFeatureDecorator<M extends ObjectMapper, B extends Map
 
     @Override
     protected B configure(B builder, SerializationFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

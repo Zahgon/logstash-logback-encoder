@@ -17,7 +17,6 @@ package net.logstash.logback.decorate.cbor;
 
 import net.logstash.logback.decorate.FeatureDecorator;
 import net.logstash.logback.decorate.TokenStreamFactoryBuilderDecorator;
-
 import tools.jackson.dataformat.cbor.CBORFactory;
 import tools.jackson.dataformat.cbor.CBORFactoryBuilder;
 import tools.jackson.dataformat.cbor.CBORWriteFeature;
@@ -25,9 +24,7 @@ import tools.jackson.dataformat.cbor.CBORWriteFeature;
 /**
  * A {@link TokenStreamFactoryBuilderDecorator} that allows enabling/disabling of {@link CBORWriteFeature} features.
  */
-public class CborWriteFeatureDecorator
-        extends FeatureDecorator<CBORFactoryBuilder, CBORWriteFeature>
-        implements TokenStreamFactoryBuilderDecorator<CBORFactory, CBORFactoryBuilder> {
+public class CborWriteFeatureDecorator extends FeatureDecorator<CBORFactoryBuilder, CBORWriteFeature> implements TokenStreamFactoryBuilderDecorator<CBORFactory, CBORFactoryBuilder> {
 
     public CborWriteFeatureDecorator() {
         super(CBORWriteFeature.class);
@@ -35,6 +32,6 @@ public class CborWriteFeatureDecorator
 
     @Override
     protected CBORFactoryBuilder configure(CBORFactoryBuilder builder, CBORWriteFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

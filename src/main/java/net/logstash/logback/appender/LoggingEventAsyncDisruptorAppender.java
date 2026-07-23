@@ -16,7 +16,6 @@
 package net.logstash.logback.appender;
 
 import net.logstash.logback.appender.listener.AppenderListener;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import com.lmax.disruptor.RingBuffer;
 
@@ -32,18 +31,14 @@ public class LoggingEventAsyncDisruptorAppender extends DelegatingAsyncDisruptor
     private boolean includeCallerData;
 
     protected void prepareForDeferredProcessing(ILoggingEvent event) {
-        super.prepareForDeferredProcessing(event);
-        if (includeCallerData) {
-            event.getCallerData();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeCallerData() {
-        return includeCallerData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeCallerData(boolean includeCallerData) {
-        this.includeCallerData = includeCallerData;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

@@ -17,7 +17,6 @@ package net.logstash.logback.decorate.json;
 
 import net.logstash.logback.decorate.FeatureDecorator;
 import net.logstash.logback.decorate.TokenStreamFactoryBuilderDecorator;
-
 import tools.jackson.core.json.JsonFactory;
 import tools.jackson.core.json.JsonFactoryBuilder;
 import tools.jackson.core.json.JsonWriteFeature;
@@ -25,9 +24,7 @@ import tools.jackson.core.json.JsonWriteFeature;
 /**
  * A {@link TokenStreamFactoryBuilderDecorator} that allows enabling/disabling of {@link JsonWriteFeature} features.
  */
-public class JsonWriteFeatureDecorator
-        extends FeatureDecorator<JsonFactoryBuilder, JsonWriteFeature>
-        implements TokenStreamFactoryBuilderDecorator<JsonFactory, JsonFactoryBuilder> {
+public class JsonWriteFeatureDecorator extends FeatureDecorator<JsonFactoryBuilder, JsonWriteFeature> implements TokenStreamFactoryBuilderDecorator<JsonFactory, JsonFactoryBuilder> {
 
     public JsonWriteFeatureDecorator() {
         super(JsonWriteFeature.class);
@@ -35,6 +32,6 @@ public class JsonWriteFeatureDecorator
 
     @Override
     protected JsonFactoryBuilder configure(JsonFactoryBuilder builder, JsonWriteFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

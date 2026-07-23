@@ -18,7 +18,6 @@ package net.logstash.logback.dataformat.yaml;
 import net.logstash.logback.dataformat.DataFormatFactory;
 import net.logstash.logback.decorate.TokenStreamFactoryFeatureDecorator;
 import net.logstash.logback.decorate.yaml.YamlWriteFeatureDecorator;
-
 import tools.jackson.core.StreamWriteFeature;
 import tools.jackson.core.TokenStreamFactory;
 import tools.jackson.dataformat.yaml.YAMLFactory;
@@ -36,22 +35,16 @@ public class YamlDataFormatFactory implements DataFormatFactory<YAMLFactory, YAM
 
     @Override
     public String getName() {
-        return YAML;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public YAMLFactoryBuilder createTokenStreamFactoryBuilder() {
-        return YAMLFactory.builder()
-                /*
-                 * YAMLGenerator needs to pass the flush to the stream.
-                 * It doesn't maintain an internal buffer like the other generators.
-                 * To see this, look at the .flush() implementations of each of the generator classes.
-                 */
-                .enable(StreamWriteFeature.FLUSH_PASSED_TO_STREAM);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public YAMLMapper.Builder createMapperBuilder(YAMLFactory factory) {
-        return YAMLMapper.builder(factory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

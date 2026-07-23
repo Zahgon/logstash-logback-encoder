@@ -22,9 +22,7 @@ import tools.jackson.databind.cfg.MapperBuilder;
 /**
  * A {@link MapperBuilderDecorator} that allows enabling/disabling of {@link JsonNodeFeature} features.
  */
-public class JsonNodeFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>>
-        extends FeatureDecorator<B, JsonNodeFeature>
-        implements MapperBuilderDecorator<M, B> {
+public class JsonNodeFeatureDecorator<M extends ObjectMapper, B extends MapperBuilder<M, B>> extends FeatureDecorator<B, JsonNodeFeature> implements MapperBuilderDecorator<M, B> {
 
     public JsonNodeFeatureDecorator() {
         super(JsonNodeFeature.class);
@@ -32,6 +30,6 @@ public class JsonNodeFeatureDecorator<M extends ObjectMapper, B extends MapperBu
 
     @Override
     protected B configure(B builder, JsonNodeFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -16,26 +16,25 @@
 package net.logstash.logback.composite;
 
 import net.logstash.logback.fieldnames.LogstashCommonFieldNames;
-
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 import tools.jackson.core.JsonGenerator;
 
 public abstract class AbstractThreadNameJsonProvider<Event extends DeferredProcessingAware> extends AbstractFieldJsonProvider<Event> implements FieldNamesAware<LogstashCommonFieldNames> {
 
     public static final String FIELD_THREAD_NAME = "thread_name";
-    
+
     public AbstractThreadNameJsonProvider() {
         setFieldName(FIELD_THREAD_NAME);
     }
-    
+
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        JsonWritingUtils.writeStringField(generator, getFieldName(), getThreadName(event));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void setFieldNames(LogstashCommonFieldNames fieldNames) {
-        setFieldName(fieldNames.getThread());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected abstract String getThreadName(Event event);

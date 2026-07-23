@@ -17,11 +17,9 @@ package net.logstash.logback.marker;
 
 import java.util.Map;
 import java.util.Objects;
-
 import net.logstash.logback.argument.StructuredArgument;
 import net.logstash.logback.composite.loggingevent.ArgumentsJsonProvider;
 import net.logstash.logback.composite.loggingevent.LogstashMarkersJsonProvider;
-
 import org.slf4j.Marker;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.databind.ObjectMapper;
@@ -51,7 +49,7 @@ import tools.jackson.databind.ObjectMapper;
  * name4= a map containing  name5=6
  * }
  * </pre>
- * 
+ *
  * Then the message, name1, name2, name3, name4 fields will be added to the json for the logstash event.
  * <p>
  * For example:
@@ -82,39 +80,21 @@ public class MapEntriesAppendingMarker extends LogstashMarker implements Structu
 
     @Override
     public void writeTo(JsonGenerator generator) {
-        if (map != null) {
-            for (Map.Entry<?, ?> entry : map.entrySet()) {
-                generator.writePOJOProperty(String.valueOf(entry.getKey()), entry.getValue());
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String toStringSelf() {
-        return String.valueOf(map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof MapEntriesAppendingMarker other)) {
-            return false;
-        }
-
-        return Objects.equals(this.map, other.map);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + super.hashCode();
-        result = prime * result + (this.map == null ? 0 : this.map.hashCode());
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

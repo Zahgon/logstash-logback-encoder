@@ -16,7 +16,6 @@
 package net.logstash.logback.composite.loggingevent.mdc;
 
 import java.util.regex.Pattern;
-
 import tools.jackson.core.JsonGenerator;
 
 /**
@@ -29,16 +28,7 @@ public class DoubleMdcEntryWriter implements MdcEntryWriter {
 
     @Override
     public boolean writeMdcEntry(JsonGenerator generator, String fieldName, String mdcKey, String mdcValue) {
-        if (shouldParse(mdcValue)) {
-            try {
-                double parsedValue = Double.parseDouble(mdcValue);
-                generator.writeNumberProperty(fieldName, parsedValue);
-                return true;
-            } catch (NumberFormatException ignore) {
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -63,38 +53,24 @@ public class DoubleMdcEntryWriter implements MdcEntryWriter {
         // an exponent is 'e' or 'E' followed by an optionally
         // signed decimal integer.
         final String Exp = "[eE][+-]?" + Digits;
-        final String fpRegex =
-                ("[\\x00-\\x20]*"  // Optional leading "whitespace"
-                        + "[+-]?(" // Optional sign character
-
-                        // A decimal floating-point string representing a finite positive
-                        // number without a leading sign has at most five basic pieces:
-                        // Digits . Digits ExponentPart FloatTypeSuffix
-                        //
-                        // Since this method allows integer-only strings as input
-                        // in addition to strings of floating-point literals, the
-                        // two sub-patterns below are simplifications of the grammar
-                        // productions from section 3.10.2 of
-                        // The Java Language Specification.
-
-                        // Digits ._opt Digits_opt ExponentPart_opt FloatTypeSuffix_opt
-                        + "(((" + Digits + "(\\.)?(" + Digits + "?)(" + Exp + ")?)|"
-
-                        // . Digits ExponentPart_opt FloatTypeSuffix_opt
-                        + "(\\.(" + Digits + ")(" + Exp + ")?)|"
-
-                        // Hexadecimal strings
-                        + "(("
-                        // 0[xX] HexDigits ._opt BinaryExponent FloatTypeSuffix_opt
-                        + "(0[xX]" + HexDigits + "(\\.)?)|"
-
-                        // 0[xX] HexDigits_opt . HexDigits BinaryExponent FloatTypeSuffix_opt
-                        + "(0[xX]" + HexDigits + "?(\\.)" + HexDigits + ")"
-
-                        + ")[pP][+-]?" + Digits + "))"
-                        + "[fFdD]?))"
-                        + "[\\x00-\\x20]*"); // Optional trailing "whitespace"
+        final String fpRegex = (// Optional leading "whitespace"
+        "[\\x00-\\x20]*" + // Optional sign character
+        "[+-]?(" + // A decimal floating-point string representing a finite positive
+        // number without a leading sign has at most five basic pieces:
+        // Digits . Digits ExponentPart FloatTypeSuffix
+        //
+        // Since this method allows integer-only strings as input
+        // in addition to strings of floating-point literals, the
+        // two sub-patterns below are simplifications of the grammar
+        // productions from section 3.10.2 of
+        // The Java Language Specification.
+        // Digits ._opt Digits_opt ExponentPart_opt FloatTypeSuffix_opt
+        "(((" + Digits + "(\\.)?(" + Digits + "?)(" + Exp + ")?)|" + // . Digits ExponentPart_opt FloatTypeSuffix_opt
+        "(\\.(" + Digits + ")(" + Exp + ")?)|" + // Hexadecimal strings
+        "((" + // 0[xX] HexDigits ._opt BinaryExponent FloatTypeSuffix_opt
+        "(0[xX]" + HexDigits + "(\\.)?)|" + // 0[xX] HexDigits_opt . HexDigits BinaryExponent FloatTypeSuffix_opt
+        "(0[xX]" + HexDigits + "?(\\.)" + HexDigits + ")" + ")[pP][+-]?" + Digits + "))" + "[fFdD]?))" + // Optional trailing "whitespace"
+        "[\\x00-\\x20]*");
         return Pattern.compile(fpRegex);
     }
-
 }

@@ -20,12 +20,10 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
 import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.loggingevent.mdc.MdcEntryWriter;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import org.slf4j.MDC;
 import tools.jackson.core.JsonGenerator;
@@ -83,93 +81,57 @@ public class MdcJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> im
 
     @Override
     public void start() {
-        if (!this.includeMdcKeyNames.isEmpty() && !this.excludeMdcKeyNames.isEmpty()) {
-            addError("Both includeMdcKeyNames and excludeMdcKeyNames are not empty.  Only one is allowed to be not empty.");
-        }
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        Map<String, String> mdcProperties = event.getMDCPropertyMap();
-        if (mdcProperties != null && !mdcProperties.isEmpty()) {
-
-            boolean hasWrittenStart = false;
-
-            for (Map.Entry<String, String> entry : mdcProperties.entrySet()) {
-                if (entry.getKey() != null && entry.getValue() != null
-                        && (includeMdcKeyNames.isEmpty() || includeMdcKeyNames.contains(entry.getKey()))
-                        && (excludeMdcKeyNames.isEmpty() || !excludeMdcKeyNames.contains(entry.getKey()))) {
-
-                    String fieldName = mdcKeyFieldNames.get(entry.getKey());
-                    if (fieldName == null) {
-                        fieldName = entry.getKey();
-                    }
-                    if (!hasWrittenStart && getFieldName() != null) {
-                        generator.writeObjectPropertyStart(getFieldName());
-                        hasWrittenStart = true;
-                    }
-                    writeMdcEntry(generator, fieldName, entry.getKey(), entry.getValue());
-                }
-            }
-            if (hasWrittenStart) {
-                generator.writeEndObject();
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getMdc());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getIncludeMdcKeyNames() {
-        return Collections.unmodifiableList(includeMdcKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIncludeMdcKeyName(String includedMdcKeyName) {
-        this.includeMdcKeyNames.add(includedMdcKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeMdcKeyNames(List<String> includeMdcKeyNames) {
-        this.includeMdcKeyNames = new ArrayList<>(includeMdcKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludeMdcKeyNames() {
-        return Collections.unmodifiableList(excludeMdcKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addExcludeMdcKeyName(String excludedMdcKeyName) {
-        this.excludeMdcKeyNames.add(excludedMdcKeyName);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setExcludeMdcKeyNames(List<String> excludeMdcKeyNames) {
-        this.excludeMdcKeyNames = new ArrayList<>(excludeMdcKeyNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public Map<String, String> getMdcKeyFieldNames() {
-        return mdcKeyFieldNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<MdcEntryWriter> getMdcEntryWriters() {
-        return Collections.unmodifiableList(mdcEntryWriters);
-    }
-    public void addMdcEntryWriter(MdcEntryWriter mdcEntryWriter) {
-        this.mdcEntryWriters.add(mdcEntryWriter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Adds the given mdcKeyFieldName entry in the form mdcKeyName=fieldName
-     * to use an alternative field name for an MDC key.
-     *
-     * @param mdcKeyFieldName a string in the form mdcKeyName=fieldName that identifies what field name to use for a specific MDC key.
-     */
+    public void addMdcEntryWriter(MdcEntryWriter mdcEntryWriter) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     public void addMdcKeyFieldName(String mdcKeyFieldName) {
-        String[] split = mdcKeyFieldName.split("=");
-        if (split.length != 2) {
-            throw new IllegalArgumentException("mdcKeyFieldName (" + mdcKeyFieldName + ") must be in the form mdcKeyName=fieldName");
-        }
-        mdcKeyFieldNames.put(split[0], split[1]);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -189,8 +151,6 @@ public class MdcJsonProvider extends AbstractFieldJsonProvider<ILoggingEvent> im
                 return;
             }
         }
-
         generator.writePOJOProperty(fieldName, mdcValue);
     }
-
 }

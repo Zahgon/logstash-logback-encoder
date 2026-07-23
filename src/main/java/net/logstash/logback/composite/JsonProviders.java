@@ -18,7 +18,6 @@ package net.logstash.logback.composite;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Context;
@@ -29,84 +28,69 @@ import tools.jackson.databind.ObjectMapper;
 /**
  * Contains a collection of {@link JsonProvider}s to be used to write
  * JSON output for an Event.
- * 
+ *
  * Subclasses will provide convenience methods for specific provider
  * implementations, so that they can easily be added via XML configuration.
- * 
+ *
  * Most methods on this class just delegate to the method of the same
  * name on each {@link JsonProvider}.
  *
  * @param <Event> type of event ({@link ILoggingEvent} or {@link IAccessEvent}).
  */
 public class JsonProviders<Event extends DeferredProcessingAware> implements ObjectMapperAware {
-    
+
     private final List<JsonProvider<Event>> jsonProviders = new ArrayList<>();
-    
+
     public void start() {
-        for (JsonProvider<Event> jsonProvider : jsonProviders) {
-            jsonProvider.start();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void stop() {
-        for (JsonProvider<Event> jsonProvider : jsonProviders) {
-            jsonProvider.stop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setContext(Context context) {
-        for (JsonProvider<Event> jsonProvider : jsonProviders) {
-            jsonProvider.setContext(context);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void addProvider(JsonProvider<Event> provider) {
-        if (provider != null) {
-            this.jsonProviders.add(provider);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void removeProvider(JsonProvider<Event> provider) {
-        if (provider != null) {
-            this.jsonProviders.remove(provider);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void writeTo(JsonGenerator generator, Event event) {
-        for (JsonProvider<Event> jsonProvider : jsonProviders) {
-            jsonProvider.writeTo(generator, event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void prepareForDeferredProcessing(Event event) {
-        for (JsonProvider<Event> jsonProvider : jsonProviders) {
-            jsonProvider.prepareForDeferredProcessing(event);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setObjectMapper(ObjectMapper objectMapper) {
-        for (JsonProvider<Event> jsonProvider : jsonProviders) {
-            if (jsonProvider instanceof ObjectMapperAware) {
-                ((ObjectMapperAware) jsonProvider).setObjectMapper(objectMapper);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public List<JsonProvider<Event>> getProviders() {
-        return Collections.unmodifiableList(jsonProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void addContext(ContextJsonProvider<Event> provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addGlobalCustomFields(GlobalCustomFieldsJsonProvider<Event> provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addUuid(UuidJsonProvider<Event> provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addVersion(LogstashVersionJsonProvider<Event> provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

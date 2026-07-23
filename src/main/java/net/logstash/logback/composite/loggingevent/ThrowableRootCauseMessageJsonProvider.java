@@ -31,7 +31,6 @@ public class ThrowableRootCauseMessageJsonProvider extends AbstractThrowableMess
 
     @Override
     protected IThrowableProxy getThrowable(ILoggingEvent event) {
-        IThrowableProxy t = event.getThrowableProxy();
-        return t == null ? null : ThrowableSelectors.rootCause(t);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

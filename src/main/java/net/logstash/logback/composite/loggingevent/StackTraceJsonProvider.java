@@ -19,7 +19,6 @@ import net.logstash.logback.composite.AbstractFieldJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.JsonWritingUtils;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.pattern.ExtendedThrowableProxyConverter;
 import ch.qos.logback.classic.pattern.ThrowableHandlingConverter;
 import ch.qos.logback.classic.spi.ILoggingEvent;
@@ -53,50 +52,37 @@ public class StackTraceJsonProvider extends AbstractFieldJsonProvider<ILoggingEv
 
     @Override
     public void start() {
-        this.throwableConverter.start();
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        this.throwableConverter.stop();
-        super.stop();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void writeTo(JsonGenerator generator, ILoggingEvent event) {
-        IThrowableProxy throwableProxy = event.getThrowableProxy();
-        if (throwableProxy == null) {
-            return;
-        }
-        String stacktrace = throwableConverter.convert(event);
-        if (writeAsArray) {
-            String[] lines = stacktrace.split("\n");
-            JsonWritingUtils.writeStringArrayField(generator, getFieldName(), lines);
-        } else {
-            JsonWritingUtils.writeStringField(generator, getFieldName(), stacktrace);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        setFieldName(fieldNames.getStackTrace());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ThrowableHandlingConverter getThrowableConverter() {
-        return throwableConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThrowableConverter(ThrowableHandlingConverter throwableConverter) {
-        this.throwableConverter = throwableConverter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteAsArray() {
-        return writeAsArray;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWriteAsArray(boolean writeAsArray) {
-        this.writeAsArray = writeAsArray;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

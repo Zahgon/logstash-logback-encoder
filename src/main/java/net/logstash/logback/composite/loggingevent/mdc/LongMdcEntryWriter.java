@@ -24,16 +24,7 @@ public class LongMdcEntryWriter implements MdcEntryWriter {
 
     @Override
     public boolean writeMdcEntry(JsonGenerator generator, String fieldName, String mdcKey, String mdcValue) {
-        if (shouldParse(mdcValue)) {
-            try {
-                long parsedValue = Long.parseLong(mdcValue);
-                generator.writeNumberProperty(fieldName, parsedValue);
-                return true;
-            } catch (NumberFormatException ignore) {
-            }
-        }
-
-        return false;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -53,12 +44,10 @@ public class LongMdcEntryWriter implements MdcEntryWriter {
                 if (i != 0 || value.length() == 1) {
                     return false;
                 }
-            }
-            else if (!Character.isDigit(c)) {
+            } else if (!Character.isDigit(c)) {
                 return false;
             }
         }
         return true;
     }
-
 }

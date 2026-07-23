@@ -28,20 +28,19 @@ public class AccessEventJsonPatternParser extends AbstractJsonPatternParser<IAcc
 
     public AccessEventJsonPatternParser(Context context, ObjectMapper objectMapper) {
         super(context, objectMapper);
-        
         addOperation("nullNA", new NullNaValueOperation());
     }
-    
+
     protected class NullNaValueOperation implements Operation<String> {
+
         @Override
         public String apply(final String value) {
-            return "-".equals(value) ? null : value;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    
     @Override
     protected PatternLayoutBase<IAccessEvent> createLayout() {
-        return new PatternLayout();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

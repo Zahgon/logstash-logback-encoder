@@ -16,7 +16,6 @@
 package net.logstash.logback.composite.accessevent;
 
 import net.logstash.logback.composite.JsonProviders;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 
 /**
@@ -35,9 +34,9 @@ import ch.qos.logback.access.common.spi.IAccessEvent;
 public class AccessEventJsonProviders extends JsonProviders<IAccessEvent> {
 
     public void addTimestamp(AccessEventFormattedTimestampJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     /**
      * @deprecated Use {@link #addMessage(AccessMessageJsonProvider)} instead.
      * @param provider the provider to add
@@ -46,53 +45,68 @@ public class AccessEventJsonProviders extends JsonProviders<IAccessEvent> {
     public void addAccessMessage(AccessMessageJsonProvider provider) {
         addProvider(provider);
     }
+
     public void addMessage(AccessMessageJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void addMethod(MethodJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addProtocol(ProtocolJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addStatusCode(StatusCodeJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addRequestedUrl(RequestedUrlJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addRequestedUri(RequestedUriJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addRemoteHost(RemoteHostJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addRemoteUser(RemoteUserJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addContentLength(ContentLengthJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addElapsedTime(ElapsedTimeJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addRequestHeaders(RequestHeadersJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addResponseHeaders(ResponseHeadersJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addPattern(AccessEventPatternJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addNestedField(AccessEventNestedJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addThreadName(AccessEventThreadNameJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addSequence(SequenceJsonProvider provider) {
-        addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

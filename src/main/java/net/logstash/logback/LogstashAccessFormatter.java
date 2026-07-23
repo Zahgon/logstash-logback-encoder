@@ -40,7 +40,6 @@ import net.logstash.logback.composite.accessevent.RequestedUrlJsonProvider;
 import net.logstash.logback.composite.accessevent.ResponseHeadersJsonProvider;
 import net.logstash.logback.composite.accessevent.StatusCodeJsonProvider;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.core.joran.spi.DefaultClass;
 import ch.qos.logback.core.spi.ContextAware;
@@ -68,27 +67,41 @@ public class LogstashAccessFormatter extends AccessEventCompositeJsonFormatter {
     protected LogstashAccessFieldNames fieldNames = new LogstashAccessFieldNames();
 
     private final AccessEventFormattedTimestampJsonProvider timestampProvider = new AccessEventFormattedTimestampJsonProvider();
+
     private final LogstashVersionJsonProvider<IAccessEvent> versionProvider = new LogstashVersionJsonProvider<>();
+
     private final MethodJsonProvider methodProvider = new MethodJsonProvider();
+
     private final ProtocolJsonProvider protocolProvider = new ProtocolJsonProvider();
+
     private final StatusCodeJsonProvider statusCodeProvider = new StatusCodeJsonProvider();
+
     private final RequestedUrlJsonProvider requestedUrlProvider = new RequestedUrlJsonProvider();
+
     private final RequestedUriJsonProvider requestedUriProvider = new RequestedUriJsonProvider();
+
     private final RemoteHostJsonProvider remoteHostProvider = new RemoteHostJsonProvider();
+
     private final RemoteUserJsonProvider remoteUserProvider = new RemoteUserJsonProvider();
+
     private final ContentLengthJsonProvider contentLengthProvider = new ContentLengthJsonProvider();
+
     private final ElapsedTimeJsonProvider elapsedTimeProvider = new ElapsedTimeJsonProvider();
+
     private final RequestHeadersJsonProvider requestHeadersProvider = new RequestHeadersJsonProvider();
+
     private final ResponseHeadersJsonProvider responseHeadersProvider = new ResponseHeadersJsonProvider();
+
     private JsonProvider<IAccessEvent> messageProvider;
+
     private ContextJsonProvider<IAccessEvent> contextProvider = new ContextJsonProvider<>();
+
     private GlobalCustomFieldsJsonProvider<IAccessEvent> globalCustomFieldsProvider;
 
     private String messagePattern;
 
     public LogstashAccessFormatter(ContextAware declaredOrigin) {
         super(declaredOrigin);
-
         getProviders().addTimestamp(this.timestampProvider);
         getProviders().addVersion(this.versionProvider);
         getProviders().addMethod(this.methodProvider);
@@ -107,9 +120,7 @@ public class LogstashAccessFormatter extends AccessEventCompositeJsonFormatter {
 
     @Override
     public void start() {
-        updateMessageProvider();
-        configureProviderFieldNames();
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private void updateMessageProvider() {
@@ -119,16 +130,10 @@ public class LogstashAccessFormatter extends AccessEventCompositeJsonFormatter {
             //
             //    { "fieldName": "messagePattern" }
             //
-            String accessEventPattern = "{\""
-                    + this.fieldNames.getMessage()
-                    + "\": \""
-                    + escapeJson(this.messagePattern)
-                    + "\"}";
-            
+            String accessEventPattern = "{\"" + this.fieldNames.getMessage() + "\": \"" + escapeJson(this.messagePattern) + "\"}";
             AccessEventPatternJsonProvider messagePatternProvider = new AccessEventPatternJsonProvider();
             messagePatternProvider.setPattern(accessEventPattern);
             this.messageProvider = messagePatternProvider;
-
         } else {
             AccessMessageJsonProvider accessMessageJsonProvider = new AccessMessageJsonProvider();
             accessMessageJsonProvider.setTimeZone(this.timestampProvider.getTimeZone());
@@ -139,161 +144,121 @@ public class LogstashAccessFormatter extends AccessEventCompositeJsonFormatter {
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected void configureProviderFieldNames() {
-        for (JsonProvider<IAccessEvent> provider : getProviders().getProviders()) {
-            if (provider instanceof FieldNamesAware) {
-                ((FieldNamesAware) provider).setFieldNames(fieldNames);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addProvider(JsonProvider<IAccessEvent> provider) {
-        getProviders().addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public AccessEventJsonProviders getProviders() {
-        return (AccessEventJsonProviders) super.getProviders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LogstashAccessFieldNames getFieldNames() {
-        return fieldNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        this.fieldNames = fieldNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimeZone() {
-        return timestampProvider.getTimeZone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setTimeZone(String timeZoneId) {
-        this.timestampProvider.setTimeZone(timeZoneId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public String getTimestampPattern() {
-        return timestampProvider.getPattern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setTimestampPattern(String pattern) {
-        timestampProvider.setPattern(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCustomFieldsAsString() {
-        return globalCustomFieldsProvider == null
-                ? null
-                : globalCustomFieldsProvider.getCustomFields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomFieldsFromString(String customFields) {
-        if (customFields == null || customFields.isEmpty()) {
-            getProviders().removeProvider(globalCustomFieldsProvider);
-            globalCustomFieldsProvider = null;
-        } else {
-            if (globalCustomFieldsProvider == null) {
-                globalCustomFieldsProvider = new GlobalCustomFieldsJsonProvider<>();
-                getProviders().addGlobalCustomFields(globalCustomFieldsProvider);
-            }
-            globalCustomFieldsProvider.setCustomFields(customFields);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomFields(JsonNode customFields) {
-        if (customFields == null) {
-            getProviders().removeProvider(globalCustomFieldsProvider);
-            globalCustomFieldsProvider = null;
-        } else {
-            if (globalCustomFieldsProvider == null) {
-                globalCustomFieldsProvider = new GlobalCustomFieldsJsonProvider<>();
-                getProviders().addGlobalCustomFields(globalCustomFieldsProvider);
-            }
-            globalCustomFieldsProvider.setCustomFieldsNode(customFields);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JsonNode getCustomFields() {
-        return globalCustomFieldsProvider == null
-                ? null
-                : globalCustomFieldsProvider.getCustomFieldsNode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getLowerCaseHeaderNames() {
-        return this.requestHeadersProvider.getLowerCaseHeaderNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When true, names of headers will be written to JSON output in lower case.
-     * 
-     * @param lowerCaseHeaderNames When true, names of headers will be written to JSON output in lower case.
-     */
     public void setLowerCaseHeaderNames(boolean lowerCaseHeaderNames) {
-        this.requestHeadersProvider.setLowerCaseHeaderNames(lowerCaseHeaderNames);
-        this.responseHeadersProvider.setLowerCaseHeaderNames(lowerCaseHeaderNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderFilter getRequestHeaderFilter() {
-        return this.requestHeadersProvider.getFilter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DefaultClass(IncludeExcludeHeaderFilter.class)
     public void setRequestHeaderFilter(HeaderFilter filter) {
-        this.requestHeadersProvider.setFilter(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderFilter getResponseHeaderFilter() {
-        return this.responseHeadersProvider.getFilter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DefaultClass(IncludeExcludeHeaderFilter.class)
     public void setResponseHeaderFilter(HeaderFilter filter) {
-        this.responseHeadersProvider.setFilter(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeContext() {
-        return contextProvider != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeContext(boolean includeContext) {
-        if (isIncludeContext() != includeContext) {
-            getProviders().removeProvider(contextProvider);
-            if (includeContext) {
-                contextProvider = new ContextJsonProvider<>();
-                getProviders().addContext(contextProvider);
-            } else {
-                contextProvider = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessagePattern() {
-        return messagePattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessagePattern(String messagePattern) {
-        this.messagePattern = messagePattern;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVersion() {
-        return this.versionProvider.getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setVersion(String version) {
-        this.versionProvider.setVersion(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteVersionAsInteger() {
-        return this.versionProvider.isWriteAsInteger();
-    }
-    public void setWriteVersionAsInteger(boolean writeVersionAsInteger) {
-        this.versionProvider.setWriteAsInteger(writeVersionAsInteger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
+    public void setWriteVersionAsInteger(boolean writeVersionAsInteger) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     @Override
     public void setProviders(JsonProviders<IAccessEvent> jsonProviders) {
-        if (super.getProviders() != null && !super.getProviders().getProviders().isEmpty()) {
-            addError("Unable to set providers when using predefined composites.");
-        } else {
-            super.setProviders(jsonProviders);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private static String escapeJson(String str) {
         return str.replace("\"", "\\\"");
     }

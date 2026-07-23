@@ -53,66 +53,54 @@ public class DefaultTargetLengthAbbreviator implements Abbreviator, LifeCycle {
      * The desired target length, or {@code -1} to disable abbreviation
      */
     private int targetLength = -1;
-    
+
     /**
      * The actual {@link Abbreviator} to delegate
      */
     private Abbreviator delegate;
-    
-    
+
     @Override
     public boolean isStarted() {
-        return started;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     public void start() {
-        if (!isStarted()) {
-            this.delegate = createAbbreviator();
-            this.started = true;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private Abbreviator createAbbreviator() {
         if (this.targetLength < 0 || this.targetLength == Integer.MAX_VALUE) {
             return NullAbbreviator.INSTANCE;
         }
-        
         Abbreviator abbreviator;
         if (this.targetLength == 0) {
             abbreviator = new ClassNameOnlyAbbreviator();
-        }
-        else {
+        } else {
             abbreviator = new TargetLengthBasedClassNameAbbreviator(this.targetLength);
         }
         return new CachingAbbreviator(abbreviator);
     }
-    
+
     @Override
     public void stop() {
-        if (isStarted()) {
-            this.started = false;
-            this.delegate = null;
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public String abbreviate(String in) {
-        assertStarted();
-        return delegate.abbreviate(in);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setTargetLength(int targetLength) {
-        this.targetLength = targetLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public int getTargetLength() {
-        return targetLength;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     protected void assertStarted() {
-        if (!isStarted()) {
-            throw new IllegalStateException("Component is not started");
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

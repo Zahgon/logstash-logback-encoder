@@ -17,7 +17,6 @@ package net.logstash.logback.decorate.smile;
 
 import net.logstash.logback.decorate.FeatureDecorator;
 import net.logstash.logback.decorate.TokenStreamFactoryBuilderDecorator;
-
 import tools.jackson.dataformat.smile.SmileFactory;
 import tools.jackson.dataformat.smile.SmileFactoryBuilder;
 import tools.jackson.dataformat.smile.SmileWriteFeature;
@@ -25,9 +24,7 @@ import tools.jackson.dataformat.smile.SmileWriteFeature;
 /**
  * A {@link TokenStreamFactoryBuilderDecorator} that allows enabling/disabling of {@link SmileWriteFeature} features.
  */
-public class SmileWriteFeatureDecorator
-        extends FeatureDecorator<SmileFactoryBuilder, SmileWriteFeature>
-        implements TokenStreamFactoryBuilderDecorator<SmileFactory, SmileFactoryBuilder> {
+public class SmileWriteFeatureDecorator extends FeatureDecorator<SmileFactoryBuilder, SmileWriteFeature> implements TokenStreamFactoryBuilderDecorator<SmileFactory, SmileFactoryBuilder> {
 
     public SmileWriteFeatureDecorator() {
         super(SmileWriteFeature.class);
@@ -35,6 +32,6 @@ public class SmileWriteFeatureDecorator
 
     @Override
     protected SmileFactoryBuilder configure(SmileFactoryBuilder builder, SmileWriteFeature feature, boolean state) {
-        return builder.configure(feature, state);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

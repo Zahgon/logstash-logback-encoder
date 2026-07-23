@@ -28,10 +28,8 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.locks.LockSupport;
 import java.util.concurrent.locks.ReentrantLock;
 import java.util.function.Consumer;
-
 import net.logstash.logback.appender.listener.AppenderListener;
 import net.logstash.logback.status.LevelFilteringStatusListener;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.classic.AsyncAppender;
 import ch.qos.logback.classic.spi.ILoggingEvent;
@@ -96,23 +94,31 @@ import com.lmax.disruptor.dsl.ProducerType;
  * @param <Event> type of event ({@link ILoggingEvent} or {@link IAccessEvent}).
  */
 public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAware, Listener extends AppenderListener<Event>> extends UnsynchronizedAppenderBase<Event> {
+
     /**
      * Time in nanos to wait between drain attempts during the shutdown phase
      */
-    private static final long SLEEP_TIME_DURING_SHUTDOWN = 50 * 1_000_000L; // 50ms
+    // 50ms
+    private static final long SLEEP_TIME_DURING_SHUTDOWN = 50 * 1_000_000L;
 
     protected static final String APPENDER_NAME_FORMAT = "%1$s";
+
     protected static final String THREAD_INDEX_FORMAT = "%2$d";
+
     public static final String DEFAULT_THREAD_NAME_FORMAT = "logback-appender-" + APPENDER_NAME_FORMAT + "-" + THREAD_INDEX_FORMAT;
 
     public static final int DEFAULT_RING_BUFFER_SIZE = 8192;
+
     public static final ProducerType DEFAULT_PRODUCER_TYPE = ProducerType.MULTI;
+
     public static final WaitStrategy DEFAULT_WAIT_STRATEGY = new BlockingWaitStrategy();
+
     public static final int DEFAULT_DROPPED_WARN_FREQUENCY = 1000;
 
     private static final RingBufferFullException RING_BUFFER_FULL_EXCEPTION = new RingBufferFullException();
+
     static {
-        RING_BUFFER_FULL_EXCEPTION.setStackTrace(new StackTraceElement[] {new StackTraceElement(AsyncDisruptorAppender.class.getName(), "append(..)", null, -1)});
+        RING_BUFFER_FULL_EXCEPTION.setStackTrace(new StackTraceElement[] { new StackTraceElement(AsyncDisruptorAppender.class.getName(), "append(..)", null, -1) });
     }
 
     /**
@@ -251,7 +257,7 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
      * full.
      */
     private Duration appendRetryFrequency = Duration.buildByMilliseconds(5);
-    
+
     /**
      * How long to wait for in-flight events during shutdown.
      */
@@ -262,21 +268,18 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
      */
     private final ReentrantLock lock = new ReentrantLock();
 
-    
     /**
      * Event wrapper object used for each element of the {@link RingBuffer}.
      */
     protected static class LogEvent<Event> {
+
         /**
          * The logback event.
          */
         public volatile Event event;
-        
-        /**
-         * Recycle the instance before it is reused by the RingBuffer.
-         */
+
         public void recycle() {
-            this.event = null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -288,7 +291,7 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
 
         @Override
         public LogEvent<Event> newInstance() {
-            return new LogEvent<>();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -299,10 +302,7 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
 
         @Override
         public Thread newThread(Runnable r) {
-            Thread t = new Thread(r);
-            t.setName(calculateThreadName());
-            t.setDaemon(useDaemonThread);
-            return t;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -314,7 +314,7 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
 
         @Override
         public void translateTo(LogEvent<Event> logEvent, long sequence, Event event) {
-            logEvent.event = event;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -328,17 +328,17 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
 
         @Override
         public void handleEventException(Throwable ex, long sequence, LogEvent<Event> event) {
-            addError("Unable to process event: " + ex.getMessage(), ex);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void handleOnStartException(Throwable ex) {
-            addError("Unable start disruptor", ex);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void handleOnShutdownException(Throwable ex) {
-            addError("Unable shutdown disruptor", ex);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
@@ -349,6 +349,7 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
     private static class EventClearingEventHandler<Event> implements EventHandler<LogEvent<Event>> {
 
         private final EventHandler<LogEvent<Event>> delegate;
+
         private Sequence sequenceCallback;
 
         EventClearingEventHandler(EventHandler<LogEvent<Event>> delegate) {
@@ -358,178 +359,55 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
 
         @Override
         public void onEvent(LogEvent<Event> event, long sequence, boolean endOfBatch) throws Exception {
-            try {
-                delegate.onEvent(event, sequence, endOfBatch);
-            } finally {
-                /*
-                 * Clear the event so that it can be garbage collected.
-                 */
-                event.recycle();
-                
-                /*
-                 * Notify the BatchEventProcessor that the sequence has progressed.
-                 * Without this callback the sequence would not be progressed
-                 * until the batch has completely finished.
-                 */
-                sequenceCallback.set(sequence);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onStart() {
-            delegate.onStart();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void onShutdown() {
-            delegate.onShutdown();
-
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
 
         @Override
         public void setSequenceCallback(final Sequence sequenceCallback) {
-            this.sequenceCallback = sequenceCallback;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     @Override
     public void start() {
-        if (addDefaultStatusListener && getStatusManager() != null && getStatusManager().getCopyOfStatusListenerList().isEmpty()) {
-            LevelFilteringStatusListener statusListener = new LevelFilteringStatusListener();
-            statusListener.setLevelValue(Status.WARN);
-            statusListener.setDelegate(new OnConsoleStatusListener());
-            statusListener.setContext(getContext());
-            statusListener.start();
-            getStatusManager().add(statusListener);
-        }
-
-        this.disruptor = new Disruptor<>(
-                this.eventFactory,
-                this.ringBufferSize,
-                this.threadFactory,
-                this.producerType,
-                this.waitStrategy);
-
-        /*
-         * Define the exceptionHandler first, so that it applies
-         * to all future eventHandlers.
-         */
-        this.disruptor.setDefaultExceptionHandler(this.exceptionHandler);
-
-        this.disruptor.handleEventsWith(new EventClearingEventHandler<>(createEventHandler()));
-
-        this.disruptor.start();
-        super.start();
-        fireAppenderStarted();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void stop() {
-        /*
-         * Check super.isStarted() instead of isStarted() because subclasses
-         * might override isStarted() to perform other comparisons that we don't
-         * want to check here.  Those should be checked by subclasses
-         * prior to calling super.stop()
-         */
-        if (!super.isStarted()) {
-            return;
-        }
-        
-        /*
-         * Don't allow any more events to be appended.
-         */
-        super.stop();
-
-        
-        /*
-         * Shutdown Disruptor
-         *
-         * Calling Disruptor#shutdown() will wait until all enqueued events are fully processed,
-         * but this waiting happens in a busy-spin. To avoid wasting CPU we wait for at most the configured
-         * grace period before asking the Disruptor for an immediate shutdown.
-         */
-        long deadline = getShutdownGracePeriod().getMilliseconds() < 0 ? Long.MAX_VALUE : System.currentTimeMillis() + getShutdownGracePeriod().getMilliseconds();
-        while (!isRingBufferEmpty() && (System.currentTimeMillis() < deadline)) {
-            LockSupport.parkNanos(SLEEP_TIME_DURING_SHUTDOWN);
-        }
-        
-        this.disruptor.halt();
-
-        if (!isRingBufferEmpty()) {
-            addWarn("Some queued events have not been logged due to requested shutdown");
-        }
-        fireAppenderStopped();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
     /**
      * Create the {@link EventHandler} to process events as they become available from the RingBuffer.
      * This method is invoked when the appender is started by {@link #start()} and a new {@link Disruptor} is initialized.
-     * 
+     *
      * @return a {@link EventHandler} instance.
      */
     protected abstract EventHandler<LogEvent<Event>> createEventHandler();
 
-    
-    /**
-     * Test whether the ring buffer is empty or not
-     * 
-     * @return {@code true} if the ring buffer is empty, {@code false} otherwise
-     */
     protected boolean isRingBufferEmpty() {
-        return this.disruptor.getRingBuffer().hasAvailableCapacity(this.getRingBufferSize());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     @Override
     protected void append(Event event) {
-        long startTime = System.nanoTime();
-        
-        try {
-            prepareForDeferredProcessing(event);
-        } catch (RuntimeException e) {
-            addWarn("Unable to prepare event for deferred processing. Event output might be missing data.", e);
-        }
-
-        try {
-            if (enqueue(event)) {
-                // Log warning if we had drop before
-                //
-                long consecutiveDropped = this.consecutiveDroppedCount.get();
-                if (consecutiveDropped != 0 && this.consecutiveDroppedCount.compareAndSet(consecutiveDropped, 0L) && this.droppedWarnFrequency != 0) {
-                    addWarn("Dropped " + consecutiveDropped + " total events due to ring buffer at max capacity [" + this.ringBufferSize + "]");
-                }
-                
-                // Notify listeners
-                //
-                fireEventAppended(event, System.nanoTime() - startTime);
-                
-            } else {
-                // Log a warning status about the failure
-                //
-                long consecutiveDropped = this.consecutiveDroppedCount.incrementAndGet();
-                if (this.droppedWarnFrequency != 0 && (consecutiveDropped % this.droppedWarnFrequency) == 1) {
-                    addWarn("Dropped " + consecutiveDropped + " events (and counting...) due to ring buffer at max capacity [" + this.ringBufferSize + "]");
-                }
-                
-                // Notify listeners
-                //
-                fireEventAppendFailed(event, RING_BUFFER_FULL_EXCEPTION);
-            }
-            
-        } catch (ShutdownInProgressException e) {
-            // Same message as if Appender#append is called after the appender is stopped...
-            addWarn("Attempted to append to non started appender [" + this.getName() + "].");
-            
-        } catch (InterruptedException e) {
-            // be silent but re-interrupt the thread
-            Thread.currentThread().interrupt();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
     /**
      * Enqueue an event in the ring buffer, retrying if allowed by the configuration.
-     * 
+     *
      * @param event the event to add to the ring buffer
      * @return {@code true} if the event is successfully enqueued, {@code false} if the event
      *         could not be added to the ring buffer.
@@ -543,187 +421,125 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
         if (this.disruptor.getRingBuffer().tryPublishEvent(this.eventTranslator, event)) {
             return true;
         }
-        
         // Drop event immediately when no retry
         //
         if (this.appendTimeout.getMilliseconds() == 0) {
             return false;
         }
-        
         // Limit retries to a single thread at once to avoid burning CPU cycles "for nothing"
         // in CPU constraint environments.
         //
         long deadline = Long.MAX_VALUE;
         if (this.appendTimeout.getMilliseconds() < 0) {
             lock.lockInterruptibly();
-            
         } else {
             deadline = System.currentTimeMillis() + this.appendTimeout.getMilliseconds();
             if (!lock.tryLock(this.appendTimeout.getMilliseconds(), TimeUnit.MILLISECONDS)) {
                 return false;
             }
         }
-        
         // Retry until deadline
         //
         long backoff = 1L;
         long backoffLimit = TimeUnit.MILLISECONDS.toNanos(this.appendRetryFrequency.getMilliseconds());
-        
         try {
             do {
                 if (!isStarted()) {
                     throw new ShutdownInProgressException();
                 }
-
                 if (deadline <= System.currentTimeMillis()) {
                     return false;
                 }
-                
                 if (Thread.currentThread().isInterrupted()) {
                     throw new InterruptedException();
                 }
-                
                 LockSupport.parkNanos(backoff);
                 backoff = Math.min(backoff * 2, backoffLimit);
-                
             } while (!this.disruptor.getRingBuffer().tryPublishEvent(this.eventTranslator, event));
-
             return true;
-            
         } finally {
             lock.unlock();
         }
     }
-    
+
     protected void prepareForDeferredProcessing(Event event) {
-        event.prepareForDeferredProcessing();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
+
     protected String calculateThreadName() {
-        List<Object> threadNameFormatParams = getThreadNameFormatParams();
-        return String.format(threadNameFormat, threadNameFormatParams.toArray());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected List<Object> getThreadNameFormatParams() {
-        return Arrays.asList(
-            getName(),
-            threadNumber.incrementAndGet());
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireAppenderStarted() {
-        safelyFireEvent(l -> l.appenderStarted(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireAppenderStopped() {
-        safelyFireEvent(l -> l.appenderStopped(this));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireEventAppended(Event event, long durationInNanos) {
-        safelyFireEvent(l -> l.eventAppended(this, event, durationInNanos));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void fireEventAppendFailed(Event event, Throwable reason) {
-        safelyFireEvent(l -> l.eventAppendFailed(this, event, reason));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void safelyFireEvent(Consumer<Listener> callback) {
-        for (Listener listener : listeners) {
-            try {
-                callback.accept(listener);
-            } catch (Exception e) {
-                addError("Failed to invoke listener " + listener, e);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setEventFactory(LogEventFactory<Event> eventFactory) {
-        this.eventFactory = eventFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected EventTranslatorOneArg<LogEvent<Event>, Event> getEventTranslator() {
-        return eventTranslator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected void setEventTranslator(EventTranslatorOneArg<LogEvent<Event>, Event> eventTranslator) {
-        this.eventTranslator = eventTranslator;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Disruptor<LogEvent<Event>> getDisruptor() {
-        return disruptor;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getThreadNameFormat() {
-        return threadNameFormat;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    /**
-     * Pattern used by the to set the handler thread names.
-     * Defaults to {@value #DEFAULT_THREAD_NAME_FORMAT}.
-     * <p>
-     *
-     * If you change the {@link #threadFactory}, then this
-     * value may not be honored.
-     * <p>
-     *
-     * The string is a format pattern understood by {@link Formatter#format(String, Object...)}.
-     * {@link Formatter#format(String, Object...)} is used to
-     * construct the actual thread name prefix.
-     * The first argument (%1$s) is the string appender name.
-     * The second argument (%2$d) is the numerical thread index.
-     * Other arguments can be made available by subclasses.
-     * 
-     * @param threadNameFormat the thread name format pattern
-     */
+
     public void setThreadNameFormat(String threadNameFormat) {
-        this.threadNameFormat = Objects.requireNonNull(threadNameFormat);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns the maximum number of events allowed in the queue.
-     * 
-     * @return the size of the ring buffer
-     */
     public int getRingBufferSize() {
-        return ringBufferSize;
-    }
-    
-    /**
-     * Sets the size of the {@link RingBuffer}.
-     * Must be a positive power of 2.
-     * Defaults to {@value #DEFAULT_RING_BUFFER_SIZE}.
-     * 
-     * <p>If the handler thread is not as fast as the producing threads, then the {@link RingBuffer}
-     * will eventually fill up, at which point events will be dropped or the producing threads are
-     * blocked depending on {@link #appendTimeout}.
-     *
-     * @param ringBufferSize the maximum number of entries in the queue.
-     */
-    public void setRingBufferSize(int ringBufferSize) {
-        if (ringBufferSize <= 0 || !isPowerOfTwo(ringBufferSize)) {
-            throw new IllegalArgumentException("ringBufferSize must be a positive power of 2");
-        }
-        this.ringBufferSize = ringBufferSize;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Get the {@link ProducerType} configured for the Disruptor.
-     * 
-     * @return the {@link ProducerType}.
-     */
-    public ProducerType getProducerType() {
-        return producerType;
+    public void setRingBufferSize(int ringBufferSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
+    public ProducerType getProducerType() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
      * The {@link ProducerType} to use to configure the Disruptor.
      * By default this is {@link ProducerType#MULTI}.
-     * 
+     *
      * <p>Can be set to {@link ProducerType#SINGLE} for increase performance if (and only if) only
      * one thread will ever be appending to this appender.</p>
-     * 
+     *
      * <p>WARNING: unexpected behavior may occur if this parameter is set to {@link ProducerType#SINGLE}
      * and multiple threads are appending to this appender.
-     * 
+     *
      * @deprecated ProducerType will be fixed to MULTI in future release and this method removed without any replacement.
      * @param producerType the type of producer
      */
@@ -734,74 +550,79 @@ public abstract class AsyncDisruptorAppender<Event extends DeferredProcessingAwa
     }
 
     public WaitStrategy getWaitStrategy() {
-        return waitStrategy;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setWaitStrategy(WaitStrategy waitStrategy) {
-        this.waitStrategy = Objects.requireNonNull(waitStrategy);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWaitStrategyType(String waitStrategyType) {
-        setWaitStrategy(WaitStrategyFactory.createWaitStrategyFromString(waitStrategyType));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Duration getAppendRetryFrequency() {
-        return appendRetryFrequency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setAppendRetryFrequency(Duration appendRetryFrequency) {
-        if (Objects.requireNonNull(appendRetryFrequency).getMilliseconds() <= 0) {
-            throw new IllegalArgumentException("appendRetryFrequency must be > 0");
-        }
-        this.appendRetryFrequency = appendRetryFrequency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public Duration getAppendTimeout() {
-        return appendTimeout;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setAppendTimeout(Duration appendTimeout) {
-        this.appendTimeout = Objects.requireNonNull(appendTimeout);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setShutdownGracePeriod(Duration shutdownGracePeriod) {
-        this.shutdownGracePeriod = Objects.requireNonNull(shutdownGracePeriod);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public Duration getShutdownGracePeriod() {
-        return shutdownGracePeriod;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public ThreadFactory getThreadFactory() {
-        return threadFactory;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setThreadFactory(ThreadFactory threadFactory) {
-        this.threadFactory = Objects.requireNonNull(threadFactory);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getDroppedWarnFrequency() {
-        return droppedWarnFrequency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setDroppedWarnFrequency(int droppedWarnFrequency) {
-        this.droppedWarnFrequency = droppedWarnFrequency;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isDaemon() {
-        return useDaemonThread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setDaemon(boolean useDaemonThread) {
-        this.useDaemonThread = useDaemonThread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addListener(Listener listener) {
-        this.listeners.add(Objects.requireNonNull(listener));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void removeListener(Listener listener) {
-        this.listeners.remove(listener);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isAddDefaultStatusListener() {
-        return addDefaultStatusListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setAddDefaultStatusListener(boolean addDefaultStatusListener) {
-        this.addDefaultStatusListener = addDefaultStatusListener;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private static boolean isPowerOfTwo(int x) {

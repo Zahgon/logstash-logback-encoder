@@ -26,6 +26,7 @@ import net.logstash.logback.composite.loggingevent.MessageJsonProvider;
  * and the {@link net.logstash.logback.LogstashAccessFormatter}.
  */
 public abstract class LogstashCommonFieldNames {
+
     /**
      * Field name to use in logback configuration files
      * if you want the field to be ignored (not output).
@@ -41,69 +42,62 @@ public abstract class LogstashCommonFieldNames {
     public static final String IGNORE_FIELD_INDICATOR = "[ignore]";
 
     private String timestamp = AbstractFormattedTimestampJsonProvider.FIELD_TIMESTAMP;
+
     private String version = LogstashVersionJsonProvider.FIELD_VERSION;
+
     private String message = MessageJsonProvider.FIELD_MESSAGE;
+
     private String thread = AbstractThreadNameJsonProvider.FIELD_THREAD_NAME;
+
     private String uuid = UuidJsonProvider.FIELD_UUID;
 
     private String context;
-    
+
     public String getTimestamp() {
-        return timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimestamp(String timestamp) {
-        this.timestamp = timestamp;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVersion() {
-        return version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setVersion(String version) {
-        this.version = version;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessage() {
-        return message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessage(String message) {
-        this.message = message;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    /**
-     * The name of the context object field.
-     * <p>
-     * If this returns {@code null}, then the context fields will be written inline at the root level of the JSON event
-     * output (e.g. as a sibling to all the other fields in this class).
-     * <p>
-     * If this returns non-null, then the context fields will be written inside an object with field name returned by
-     * this method.
-     * 
-     * @return The name of the context object field.
-     */
+
     public String getContext() {
-        return context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setContext(String context) {
-        this.context = context;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getThread() {
-        return thread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public void setThread(String thread) {
-        this.thread = thread;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getUuid() {
-        return uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setUuid(String uuid) {
-        this.uuid = uuid;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

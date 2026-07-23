@@ -17,7 +17,6 @@ package net.logstash.logback;
 
 import java.util.Collections;
 import java.util.List;
-
 import net.logstash.logback.composite.ContextJsonProvider;
 import net.logstash.logback.composite.FieldNamesAware;
 import net.logstash.logback.composite.GlobalCustomFieldsJsonProvider;
@@ -41,7 +40,6 @@ import net.logstash.logback.composite.loggingevent.StackTraceJsonProvider;
 import net.logstash.logback.composite.loggingevent.TagsJsonProvider;
 import net.logstash.logback.composite.loggingevent.mdc.MdcEntryWriter;
 import net.logstash.logback.fieldnames.LogstashFieldNames;
-
 import ch.qos.logback.classic.pattern.ThrowableHandlingConverter;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.spi.ContextAware;
@@ -71,11 +69,17 @@ public class LogstashFormatter extends LoggingEventCompositeJsonFormatter {
     protected LogstashFieldNames fieldNames;
 
     private final LoggingEventFormattedTimestampJsonProvider timestampProvider = new LoggingEventFormattedTimestampJsonProvider();
+
     private final LogstashVersionJsonProvider<ILoggingEvent> versionProvider = new LogstashVersionJsonProvider<>();
+
     private final MessageJsonProvider messageProvider = new MessageJsonProvider();
+
     private final LoggerNameJsonProvider loggerNameProvider = new LoggerNameJsonProvider();
+
     private final LoggingEventThreadNameJsonProvider threadNameProvider = new LoggingEventThreadNameJsonProvider();
+
     private final LogLevelJsonProvider logLevelProvider = new LogLevelJsonProvider();
+
     private final LogLevelValueJsonProvider logLevelValueProvider = new LogLevelValueJsonProvider();
 
     /**
@@ -83,25 +87,33 @@ public class LogstashFormatter extends LoggingEventCompositeJsonFormatter {
      * Note: calculating the caller data is an expensive operation.
      */
     private CallerDataJsonProvider callerDataProvider;
+
     private final StackTraceJsonProvider stackTraceProvider = new StackTraceJsonProvider();
+
     private ContextJsonProvider<ILoggingEvent> contextProvider = new ContextJsonProvider<>();
+
     /**
      * When not null, {@link MDC} properties will be included according
      * to the logic in {@link MdcJsonProvider}.
      */
     private MdcJsonProvider mdcProvider = new MdcJsonProvider();
+
     /**
      * When not null, {@link KeyValuePair} properties will be included according
      * to the logic in {@link KeyValuePairsJsonProvider}.
      */
     private KeyValuePairsJsonProvider keyValuePairsProvider = new KeyValuePairsJsonProvider();
+
     private GlobalCustomFieldsJsonProvider<ILoggingEvent> globalCustomFieldsProvider;
+
     /**
      * When not null, markers will be included according
      * to the logic in {@link TagsJsonProvider}
      */
     private TagsJsonProvider tagsProvider = new TagsJsonProvider();
+
     private final LogstashMarkersJsonProvider logstashMarkersProvider = new LogstashMarkersJsonProvider();
+
     private ArgumentsJsonProvider argumentsProvider = new ArgumentsJsonProvider();
 
     public LogstashFormatter(ContextAware declaredOrigin) {
@@ -114,12 +126,9 @@ public class LogstashFormatter extends LoggingEventCompositeJsonFormatter {
 
     public LogstashFormatter(ContextAware declaredOrigin, boolean includeCallerData, JsonNode customFields) {
         super(declaredOrigin);
-
         this.fieldNames = new LogstashFieldNames();
-
         setIncludeCallerData(includeCallerData);
         setCustomFields(customFields);
-
         getProviders().addTimestamp(this.timestampProvider);
         getProviders().addVersion(this.versionProvider);
         getProviders().addMessage(this.messageProvider);
@@ -140,374 +149,241 @@ public class LogstashFormatter extends LoggingEventCompositeJsonFormatter {
 
     @Override
     public void start() {
-        configureProviderFieldNames();
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @SuppressWarnings({ "unchecked", "rawtypes" })
     protected void configureProviderFieldNames() {
-        for (JsonProvider<ILoggingEvent> provider : getProviders().getProviders()) {
-            if (provider instanceof FieldNamesAware) {
-                ((FieldNamesAware) provider).setFieldNames(fieldNames);
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeCallerData() {
-        return callerDataProvider != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeCallerData(boolean includeCallerData) {
-        if (isIncludeCallerData() != includeCallerData) {
-            getProviders().removeProvider(callerDataProvider);
-            if (includeCallerData) {
-                callerDataProvider = new CallerDataJsonProvider();
-                getProviders().addCallerData(callerDataProvider);
-            } else {
-                callerDataProvider = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCustomFieldsAsString() {
-        return globalCustomFieldsProvider == null
-                ? null
-                : globalCustomFieldsProvider.getCustomFields();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomFieldsFromString(String customFields) {
-        if (customFields == null || customFields.isEmpty()) {
-            getProviders().removeProvider(globalCustomFieldsProvider);
-            globalCustomFieldsProvider = null;
-        } else {
-            if (globalCustomFieldsProvider == null) {
-                globalCustomFieldsProvider = new GlobalCustomFieldsJsonProvider<>();
-                getProviders().addGlobalCustomFields(globalCustomFieldsProvider);
-            }
-            globalCustomFieldsProvider.setCustomFields(customFields);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomFields(JsonNode customFields) {
-        if (customFields == null) {
-            getProviders().removeProvider(globalCustomFieldsProvider);
-            globalCustomFieldsProvider = null;
-        } else {
-            if (globalCustomFieldsProvider == null) {
-                globalCustomFieldsProvider = new GlobalCustomFieldsJsonProvider<>();
-                getProviders().addGlobalCustomFields(globalCustomFieldsProvider);
-            }
-            globalCustomFieldsProvider.setCustomFieldsNode(customFields);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public JsonNode getCustomFields() {
-        return globalCustomFieldsProvider == null
-                ? null
-                : globalCustomFieldsProvider.getCustomFieldsNode();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public int getShortenedLoggerNameLength() {
-        return loggerNameProvider.getShortenedLoggerNameLength();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setShortenedLoggerNameLength(int length) {
-        loggerNameProvider.setShortenedLoggerNameLength(length);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeMdc() {
-        return this.mdcProvider != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeMdc(boolean includeMdc) {
-        if (isIncludeMdc() != includeMdc) {
-            if (includeMdc) {
-                mdcProvider = new MdcJsonProvider();
-                addProvider(mdcProvider);
-            } else {
-                getProviders().removeProvider(mdcProvider);
-                mdcProvider = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeKeyValuePairs() {
-        return this.keyValuePairsProvider != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeKeyValuePairs(boolean includeKeyValuePairs) {
-        if (isIncludeKeyValuePairs() != includeKeyValuePairs) {
-            if (includeKeyValuePairs) {
-                keyValuePairsProvider = new KeyValuePairsJsonProvider();
-                addProvider(keyValuePairsProvider);
-            } else {
-                getProviders().removeProvider(keyValuePairsProvider);
-                keyValuePairsProvider = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeTags() {
-        return this.tagsProvider != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeTags(boolean includeTags) {
-        if (isIncludeTags() != includeTags) {
-            if (includeTags) {
-                tagsProvider = new TagsJsonProvider();
-                addProvider(tagsProvider);
-            } else {
-                getProviders().removeProvider(tagsProvider);
-                tagsProvider = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeStructuredArguments() {
-        return this.argumentsProvider.isIncludeStructuredArguments();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeStructuredArguments(boolean includeStructuredArguments) {
-        this.argumentsProvider.setIncludeStructuredArguments(includeStructuredArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeNonStructuredArguments() {
-        return this.argumentsProvider.isIncludeNonStructuredArguments();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeNonStructuredArguments(boolean includeNonStructuredArguments) {
-        this.argumentsProvider.setIncludeNonStructuredArguments(includeNonStructuredArguments);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getNonStructuredArgumentsFieldPrefix() {
-        return this.argumentsProvider.getNonStructuredArgumentsFieldPrefix();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setNonStructuredArgumentsFieldPrefix(String nonStructuredArgumentsFieldPrefix) {
-        this.argumentsProvider.setNonStructuredArgumentsFieldPrefix(nonStructuredArgumentsFieldPrefix);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getIncludeMdcKeyNames() {
-        return isIncludeMdc()
-                ? mdcProvider.getIncludeMdcKeyNames()
-                : Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addIncludeMdcKeyName(String includedMdcKeyName) {
-        if (isIncludeMdc()) {
-            mdcProvider.addIncludeMdcKeyName(includedMdcKeyName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setIncludeMdcKeyNames(List<String> includeMdcKeyNames) {
-        if (isIncludeMdc()) {
-            mdcProvider.setIncludeMdcKeyNames(includeMdcKeyNames);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludeMdcKeyNames() {
-        return isIncludeMdc()
-                ? mdcProvider.getExcludeMdcKeyNames()
-                : Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addExcludeMdcKeyName(String excludedMdcKeyName) {
-        if (isIncludeMdc()) {
-            mdcProvider.addExcludeMdcKeyName(excludedMdcKeyName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setExcludeMdcKeyNames(List<String> excludeMdcKeyNames) {
-        if (isIncludeMdc()) {
-            mdcProvider.setExcludeMdcKeyNames(excludeMdcKeyNames);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addMdcKeyFieldName(String mdcKeyFieldName) {
-        if (isIncludeMdc()) {
-            mdcProvider.addMdcKeyFieldName(mdcKeyFieldName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public List<MdcEntryWriter> getMdcEntryWriters() {
-        return isIncludeMdc()
-                ? mdcProvider.getMdcEntryWriters()
-                : Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addMdcEntryWriter(MdcEntryWriter mdcEntryWriter) {
-        if (isIncludeMdc()) {
-            mdcProvider.addMdcEntryWriter(mdcEntryWriter);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getIncludeKeyValueKeyNames() {
-        return isIncludeKeyValuePairs()
-                ? keyValuePairsProvider.getIncludeKeyNames()
-                : Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addIncludeKeyValueKeyName(String includedKeyValueKeyName) {
-        if (isIncludeKeyValuePairs()) {
-            keyValuePairsProvider.addIncludeKeyName(includedKeyValueKeyName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setIncludeKeyValueKeyNames(List<String> includeKeyValueKeyNames) {
-        if (isIncludeKeyValuePairs()) {
-            keyValuePairsProvider.setIncludeKeyNames(includeKeyValueKeyNames);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public List<String> getExcludeKeyValueKeyNames() {
-        return isIncludeKeyValuePairs()
-                ? keyValuePairsProvider.getExcludeKeyNames()
-                : Collections.emptyList();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addExcludeKeyValueKeyName(String excludedKeyValueKeyName) {
-        if (isIncludeKeyValuePairs()) {
-            keyValuePairsProvider.addExcludeKeyName(excludedKeyValueKeyName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setExcludeKeyValueKeyNames(List<String> excludeKeyValueKeyNames) {
-        if (isIncludeKeyValuePairs()) {
-            keyValuePairsProvider.setExcludeKeyNames(excludeKeyValueKeyNames);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void addKeyValueKeyFieldName(String keyValueKeyFieldName) {
-        if (isIncludeKeyValuePairs()) {
-            keyValuePairsProvider.addKeyFieldName(keyValueKeyFieldName);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeContext() {
-        return contextProvider != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeContext(boolean includeContext) {
-        if (isIncludeContext() != includeContext) {
-            getProviders().removeProvider(contextProvider);
-            if (includeContext) {
-                contextProvider = new ContextJsonProvider<>();
-                getProviders().addContext(contextProvider);
-            } else {
-                contextProvider = null;
-            }
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public ThrowableHandlingConverter getThrowableConverter() {
-        return this.stackTraceProvider.getThrowableConverter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setThrowableConverter(ThrowableHandlingConverter throwableConverter) {
-        this.stackTraceProvider.setThrowableConverter(throwableConverter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteStackTraceAsArray() {
-        return this.stackTraceProvider.isWriteAsArray();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setWriteStackTraceAsArray(boolean writeStackTraceAsArray) {
-        this.stackTraceProvider.setWriteAsArray(writeStackTraceAsArray);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVersion() {
-        return this.versionProvider.getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setVersion(String version) {
-        this.versionProvider.setVersion(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteVersionAsInteger() {
-        return this.versionProvider.isWriteAsInteger();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setWriteVersionAsInteger(boolean writeVersionAsInteger) {
-        this.versionProvider.setWriteAsInteger(writeVersionAsInteger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write the message as a JSON array by splitting the message text using the specified regex.
-     *
-     * @return The regex used to split the message text
-     */
     public String getMessageSplitRegex() {
-        return messageProvider.getMessageSplitRegex();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Write the message as a JSON array by splitting the message text using the specified regex.
-     *
-     * <p>The allowed values are:
-     * <ul>
-     *     <li>Null/Empty : Disable message splitting. This is also the default behavior.</li>
-     *     <li>Any valid regex : Use the specified regex.</li>
-     *     <li>{@code SYSTEM} : Use the system-default line separator.</li>
-     *     <li>{@code UNIX} : Use {@code \n}.</li>
-     *     <li>{@code WINDOWS} : Use {@code \r\n}.</li>
-     * </ul>
-     *
-     * For example, if this parameter is set to the regex {@code #+}, then the logging statement:
-     * <pre>
-     * log.info("First line##Second line###Third line")
-     * </pre>
-     * will produce:
-     * <pre>
-     * {
-     *     ...
-     *     "message": [
-     *         "First line",
-     *         "Second line",
-     *         "Third line"
-     *     ],
-     *     ...
-     * }
-     * </pre>
-     *
-     * @param messageSplitRegex The regex used to split the message text
-     */
     public void setMessageSplitRegex(String messageSplitRegex) {
-        messageProvider.setMessageSplitRegex(messageSplitRegex);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addProvider(JsonProvider<ILoggingEvent> provider) {
-        if (provider instanceof ArgumentsJsonProvider) {
-            getProviders().removeProvider(this.argumentsProvider);
-            this.argumentsProvider = (ArgumentsJsonProvider) provider;
-        } else if (provider instanceof MdcJsonProvider) {
-            getProviders().removeProvider(this.mdcProvider);
-            this.mdcProvider = (MdcJsonProvider) provider;
-        }  else if (provider instanceof KeyValuePairsJsonProvider) {
-            getProviders().removeProvider(this.keyValuePairsProvider);
-            this.keyValuePairsProvider = (KeyValuePairsJsonProvider) provider;
-        }
-        getProviders().addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public LoggingEventJsonProviders getProviders() {
-        return (LoggingEventJsonProviders) super.getProviders();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LogstashFieldNames getFieldNames() {
-        return fieldNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldNames(LogstashFieldNames fieldNames) {
-        this.fieldNames = fieldNames;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimeZone() {
-        return timestampProvider.getTimeZone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setTimeZone(String timeZoneId) {
-        this.timestampProvider.setTimeZone(timeZoneId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public String getTimestampPattern() {
-        return timestampProvider.getPattern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setTimestampPattern(String pattern) {
-        timestampProvider.setPattern(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProviders(JsonProviders<ILoggingEvent> jsonProviders) {
-        if (super.getProviders() != null && !super.getProviders().getProviders().isEmpty()) {
-            addError("Unable to set providers when using predefined composites.");
-        } else {
-            super.setProviders(jsonProviders);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

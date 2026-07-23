@@ -15,17 +15,16 @@
  */
 package net.logstash.logback.util;
 
-
 /**
  * A pool of {@link ReusableByteBuffer}.
- * 
+ *
  * <p>Note: This class is for internal use only and subject to backward incompatible change
  * at any time.
- * 
+ *
  * @author brenuart
  */
 public class ThreadLocalReusableByteBuffer extends ThreadLocalHolder<ReusableByteBuffer> {
-    
+
     /**
      * Create a new instance with an initial capacity of {@code initialSize} bytes.
      *
@@ -33,28 +32,20 @@ public class ThreadLocalReusableByteBuffer extends ThreadLocalHolder<ReusableByt
      */
     public ThreadLocalReusableByteBuffer(int initialCapacity) {
         super(() -> new ReusableByteBuffer(initialCapacity));
-        
         if (initialCapacity <= 0) {
             throw new IllegalArgumentException("initialCapacity must be greater than 0");
         }
     }
-    
+
     /**
      * Create a new instance with an initial capacity set to {@value ReusableByteBuffer#DEFAULT_INITIAL_CAPACITY}
      */
     public ThreadLocalReusableByteBuffer() {
         this(ReusableByteBuffer.DEFAULT_INITIAL_CAPACITY);
     }
-    
-    
-    /**
-     * Return a buffer to the pool after usage.
-     * 
-     * @param buffer the buffer to return to the pool.
-     */
+
     @Override
     protected boolean recycleInstance(ReusableByteBuffer buffer) {
-        buffer.reset();
-        return true;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

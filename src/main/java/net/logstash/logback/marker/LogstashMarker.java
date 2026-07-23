@@ -31,27 +31,9 @@ public abstract class LogstashMarker extends LogstashBasicMarker implements Iter
         super(name);
     }
 
-    /**
-     * Adds the given marker as a reference, and returns this marker.
-     * <p>
-     * This can be used to chain markers together fluently on a log line. For example:
-     *
-     * <pre>
-     * {@code
-     * import static net.logstash.logback.marker.Markers.*
-     *
-     * logger.info(append("name1", "value1).and(append("name2", "value2")), "log message");
-     * }
-     * </pre>
-     *
-     * @param <T> subtype of LogstashMarker
-     * @param reference The marker to add
-     * @return A marker with this marker and the given marker
-     */
     @SuppressWarnings("unchecked")
     public <T extends LogstashMarker> T and(Marker reference) {
-        add(reference);
-        return (T) this;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -75,61 +57,15 @@ public abstract class LogstashMarker extends LogstashBasicMarker implements Iter
 
     @Override
     public void add(Marker reference) {
-        if (reference instanceof EmptyLogstashMarker) {
-            for (Marker m : (EmptyLogstashMarker) reference) {
-                add(m);
-            }
-        } else {
-            super.add(reference);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a String in the form of
-     * <pre>
-     *     self, reference1, reference2, ...
-     * </pre>
-     *
-     * <p>Where <code>self</code> is the value returned by {@link #toStringSelf()},
-     * and <code>reference*</code> are the <code>toString()</code> values of any references.</p>
-     *
-     * <p>It is recommended that subclasses only override {@link #toStringSelf()},
-     * so that references are automatically included in the value returned from {@link #toString()}.</p>
-     *
-     * @return a string representation of the object, which includes references
-     */
     @Override
     public String toString() {
-        String self = toStringSelf();
-        if (!hasReferences()) {
-            return self;
-        }
-
-        StringBuilder sb = new StringBuilder(self);
-        boolean appendSeparator = !self.isEmpty();
-        for (Marker marker : this) {
-            if (appendSeparator) {
-                sb.append(", ");
-            }
-            String referenceToString = marker.toString();
-            if (!referenceToString.isEmpty()) {
-                sb.append(referenceToString);
-                appendSeparator = true;
-            }
-        }
-
-        return sb.toString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Returns a string representation of this object, without including any references.
-     *
-     * <p>Subclasses should override {@link #toStringSelf()} instead of {@link #toString()},
-     * since {@link #toString()} will automatically include the {@link #toStringSelf()} and references.</p>
-     *
-     * @return a string representation of this object, without including any references.
-     */
     protected String toStringSelf() {
-        return getName();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

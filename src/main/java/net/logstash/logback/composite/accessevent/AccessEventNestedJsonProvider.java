@@ -17,17 +17,15 @@ package net.logstash.logback.composite.accessevent;
 
 import net.logstash.logback.composite.AbstractNestedJsonProvider;
 import net.logstash.logback.composite.JsonProviders;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.core.joran.spi.DefaultClass;
 
-public class AccessEventNestedJsonProvider extends
-        AbstractNestedJsonProvider<IAccessEvent> {
-    
+public class AccessEventNestedJsonProvider extends AbstractNestedJsonProvider<IAccessEvent> {
+
     public AccessEventNestedJsonProvider() {
         setProviders(new AccessEventJsonProviders());
     }
-    
+
     /*
      * Overridden to set the DefaultClass so that the classname is not
      * needed in xml configuration.
@@ -35,7 +33,6 @@ public class AccessEventNestedJsonProvider extends
     @Override
     @DefaultClass(AccessEventJsonProviders.class)
     public void setProviders(JsonProviders<IAccessEvent> jsonProviders) {
-        super.setProviders(jsonProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-
 }

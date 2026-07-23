@@ -26,25 +26,18 @@ public abstract class LogbackUtils {
     }
 
     public static void start(Object component) {
-        if (component instanceof LifeCycle) {
-            ((LifeCycle) component).start();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static void stop(Object component) {
-        if (component instanceof LifeCycle) {
-            ((LifeCycle) component).stop();
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static void setContext(Context context, Object component) {
-        if (component instanceof ContextAware) {
-            ((ContextAware) component).setContext(context);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public static void start(Context context, Object component) {
-        setContext(context, component);
-        start(component);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

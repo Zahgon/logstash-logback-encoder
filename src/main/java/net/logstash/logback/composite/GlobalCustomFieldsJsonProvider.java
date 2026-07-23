@@ -17,7 +17,6 @@ package net.logstash.logback.composite;
 
 import java.util.Map.Entry;
 import java.util.Objects;
-
 import ch.qos.logback.core.spi.DeferredProcessingAware;
 import tools.jackson.core.JsonGenerator;
 import tools.jackson.core.exc.StreamReadException;
@@ -26,7 +25,7 @@ import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.node.ObjectNode;
 
 public class GlobalCustomFieldsJsonProvider<Event extends DeferredProcessingAware> extends AbstractJsonProvider<Event> implements ObjectMapperAware {
-    
+
     /**
      * The un-parsed custom fields string to use to initialize customFields
      * when the formatter is started.
@@ -37,7 +36,7 @@ public class GlobalCustomFieldsJsonProvider<Event extends DeferredProcessingAwar
      * When non-null, the fields in this JsonNode will be embedded in the logstash json.
      */
     private ObjectNode customFieldsNode;
-    
+
     /**
      * The ObjectMapper used to convert the JSON string into a valid {@link ObjectNode} when custom
      * fields are set as text instead of a pre-parsed Jackson ObjectNode.
@@ -46,7 +45,7 @@ public class GlobalCustomFieldsJsonProvider<Event extends DeferredProcessingAwar
 
     @Override
     public void writeTo(JsonGenerator generator, Event event) {
-        writeFieldsOfNode(generator, customFieldsNode);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -60,19 +59,12 @@ public class GlobalCustomFieldsJsonProvider<Event extends DeferredProcessingAwar
             }
         }
     }
-    
-    /**
-     * Start the provider.
-     * 
-     * <p>The provider is started even when it fails to parse the {@link #customFields} JSON string.
-     * An ERROR status is emitted instead and no exception is thrown.
-     */
+
     @Override
     public void start() {
-        initializeCustomFields();
-        super.start();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     private void initializeCustomFields() {
         if (customFieldsNode != null || customFields == null) {
             return;
@@ -80,7 +72,6 @@ public class GlobalCustomFieldsJsonProvider<Event extends DeferredProcessingAwar
         if (objectMapper == null) {
             throw new IllegalStateException("objectMapper has not been set");
         }
-        
         try {
             this.customFieldsNode = JsonReadingUtils.readFullyAsObjectNode(this.objectMapper, this.customFields);
         } catch (StreamReadException e) {
@@ -88,33 +79,22 @@ public class GlobalCustomFieldsJsonProvider<Event extends DeferredProcessingAwar
         }
     }
 
-    /**
-     * Set the custom fields as a JSON string.
-     * The string will be parsed when the provider is {@link #start()}.
-     * 
-     * @param customFields the custom fields as JSON string.
-     */
     public void setCustomFields(String customFields) {
-        if (isStarted()) {
-            throw new IllegalStateException("Configuration cannot be changed while the provider is started");
-        }
-        
-        this.customFields = customFields;
-        this.customFieldsNode = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public String getCustomFields() {
-        return customFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
+
     public ObjectNode getCustomFieldsNode() {
-        return this.customFieldsNode;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Set the custom JSON fields.
      * Must be a valid JsonNode that maps to a JSON object structure, i.e. an {@link ObjectNode}.
-     * 
+     *
      * @param customFields a {@link JsonNode} whose properties must be added as custom fields.
      * @deprecated use {@link #setCustomFieldsNode(ObjectNode)} instead.
      * @throws IllegalArgumentException if the argument is not a {@link ObjectNode}.
@@ -126,25 +106,13 @@ public class GlobalCustomFieldsJsonProvider<Event extends DeferredProcessingAwar
         }
         setCustomFieldsNode((ObjectNode) customFields);
     }
-    
-    
-    /**
-     * Use the fields of the given {@link ObjectNode} (may be empty).
-     * 
-     * @param customFields the JSON object whose fields as added as custom fields
-     */
+
     public void setCustomFieldsNode(ObjectNode customFields) {
-        if (isStarted()) {
-            throw new IllegalStateException("Configuration cannot be changed while the provider is started");
-        }
-        
-        this.customFieldsNode = customFields;
-        this.customFields = null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
+
     @Override
     public void setObjectMapper(ObjectMapper objectMapper) {
-        this.objectMapper = Objects.requireNonNull(objectMapper);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -46,14 +46,7 @@ public abstract class FeatureDecorator<T, F extends Enum<F>> implements Decorato
     }
 
     public T decorate(T decoratable) {
-        T decorated = decoratable;
-        for (F feature : enables) {
-            decorated = configure(decorated, feature, true);
-        }
-        for (F feature : disables) {
-            decorated = configure(decorated, feature, false);
-        }
-        return decorated;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
@@ -66,39 +59,19 @@ public abstract class FeatureDecorator<T, F extends Enum<F>> implements Decorato
      */
     protected abstract T configure(T decoratable, F feature, boolean state);
 
-    /**
-     * Enables the feature with the given name.
-     * Reflectively called by logback when reading xml configuration.
-     * @param feature the name of the feature to enable
-     */
     public void addEnable(String feature) {
-        enable(Enum.valueOf(enumType, feature));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Enables the given feature.
-     * Use this method for programmatic configuration.
-     * @param feature the feature to enable
-     */
     public void enable(F feature) {
-        enables.add(feature);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Disables the feature with the given name.
-     * Reflectively called by logback when reading xml configuration.
-     * @param feature the name of the feature to disable
-     */
     public void addDisable(String feature) {
-        disable(Enum.valueOf(enumType, feature));
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * Disables the given feature.
-     * Use this method for programmatic configuration.
-     * @param feature the feature to disable
-     */
     public void disable(F feature) {
-        disables.add(feature);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

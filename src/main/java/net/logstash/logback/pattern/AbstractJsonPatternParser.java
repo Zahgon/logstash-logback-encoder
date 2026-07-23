@@ -23,10 +23,8 @@ import java.util.Objects;
 import java.util.function.Function;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import net.logstash.logback.composite.JsonReadingUtils;
 import net.logstash.logback.util.StringUtils;
-
 import ch.qos.logback.core.Context;
 import ch.qos.logback.core.pattern.PatternLayoutBase;
 import tools.jackson.core.JsonGenerator;
@@ -57,10 +55,10 @@ public abstract class AbstractJsonPatternParser<Event> {
     public static final Pattern OPERATION_PATTERN = Pattern.compile("\\# (\\w+) (?: \\{ (.*) \\} )", Pattern.COMMENTS);
 
     private final Context context;
+
     private final ObjectMapper objectMapper;
 
     private final Map<String, Operation<?>> operations = new HashMap<>();
-
 
     /**
      * When true, fields whose values are considered empty
@@ -79,101 +77,72 @@ public abstract class AbstractJsonPatternParser<Event> {
         addOperation("asNullIfEmpty", new AsNullIfEmptyOperation());
     }
 
-    /**
-     * Register a new {@link Operation} and bind it to the given {@code name}.
-     * 
-     * @param name the name of the operation
-     * @param operation the {@link Operation} instance
-     */
     protected void addOperation(String name, Operation<?> operation) {
-        this.operations.put(name, operation);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected interface Operation<T> extends Function<String, T> {
     }
 
     protected static class AsLongOperation implements Operation<Long> {
+
         @Override
         public Long apply(String value) {
-            try {
-                return Long.parseLong(value);
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("Failed to convert '" + value + "' into a Long numeric value");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     protected static class AsDoubleOperation implements Operation<Double> {
+
         @Override
         public Double apply(String value) {
-            try {
-                return Double.parseDouble(value);
-            } catch (NumberFormatException e) {
-                throw new IllegalArgumentException("Failed to convert '" + value + "' into a Double numeric value");
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     protected static class AsBooleanOperation implements Operation<Boolean> {
+
         @Override
         public Boolean apply(String value) {
-            if (StringUtils.isEmpty(value)) {
-                return null;
-            }
-            return "true".equalsIgnoreCase(value)
-                    || "1".equals(value)
-                    || "yes".equalsIgnoreCase(value)
-                    || "y".equalsIgnoreCase(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
+
     protected class AsJsonOperation implements Operation<JsonNode> {
+
         @Override
         public JsonNode apply(final String value) {
-            try {
-                return JsonReadingUtils.readFully(objectMapper, value);
-            } catch (StreamReadException e) {
-                throw new IllegalArgumentException("Failed to convert '" + value + "' into a JSON object", e);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
     protected class TryJsonOperation implements Operation<Object> {
+
         @Override
         public Object apply(final String value) {
-            try {
-                return JsonReadingUtils.readFully(objectMapper, value);
-            } catch (StreamReadException e) {
-                return value;
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
+
     protected class AsNullIfEmptyOperation implements Operation<Object> {
+
         @Override
         public Object apply(String t) {
-            return StringUtils.isEmpty(t) ? null : t;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
 
-    
     private ValueGetter<Event, ?> makeComputableValueGetter(String pattern) {
         Matcher matcher = OPERATION_PATTERN.matcher(pattern);
-
         if (matcher.matches()) {
             String operationName = matcher.group(1);
-            String operationData = matcher.groupCount() > 1
-                    ? matcher.group(2)
-                    : null;
-
+            String operationData = matcher.groupCount() > 1 ? matcher.group(2) : null;
             Operation<?> operation = this.operations.get(operationName);
             if (operation == null) {
                 throw new IllegalArgumentException("Unknown operation '#" + operationName + "{}'");
             }
-
             final ValueGetter<Event, String> layoutValueGetter = makeLayoutValueGetter(operationData);
             return event -> operation.apply(layoutValueGetter.getValue(event));
-            
         } else {
             // Unescape pattern if needed
             if (pattern != null && pattern.startsWith("\\#")) {
@@ -184,58 +153,23 @@ public abstract class AbstractJsonPatternParser<Event> {
     }
 
     protected ValueGetter<Event, String> makeLayoutValueGetter(final String data) {
-        /*
-         * PatternLayout emits an ERROR status when pattern is null or empty and
-         * defaults to an empty string. Better to handle it here to avoid the error
-         * status.
-         */
-        if (StringUtils.isEmpty(data)) {
-            return g -> "";
-        }
-        
-        PatternLayoutAdapter<Event> layout = buildLayout(data);
-        
-        /*
-         * If layout is constant, get the constant value immediately to avoid rendering it into
-         * a StringBuilder at runtime every time an event is serialized
-         */
-        if (layout.isConstant()) {
-            final String constantValue = layout.getConstantValue();
-            return g -> constantValue;
-        } else {
-            return new LayoutValueGetter<>(layout);
-        }
-    }
-    
-    
-    /**
-     * Initialize a PatternLayout with the supplied format and throw an {@link IllegalArgumentException}
-     * if the format is invalid.
-     * 
-     * @param format the pattern layout format
-     * @return a configured and started {@link PatternLayoutAdapter} instance around the supplied format
-     * @throws IllegalArgumentException if the supplied format is not a valid PatternLayout
-     */
-    protected PatternLayoutAdapter<Event> buildLayout(String format) {
-        PatternLayoutAdapter<Event> adapter = new PatternLayoutAdapter<>(createLayout());
-        adapter.setPattern(format);
-        adapter.setContext(context);
-        adapter.start();
-        
-        return adapter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    
+    protected PatternLayoutAdapter<Event> buildLayout(String format) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
     /**
      * Create a PatternLayout instance of the appropriate type. The returned instance
      * will be further configured with the context and appropriate pattern then started.
-     * 
+     *
      * @return an unstarted {@link PatternLayoutBase} instance
      */
     protected abstract PatternLayoutBase<Event> createLayout();
-    
-    
+
     protected static class LayoutValueGetter<Event> implements ValueGetter<Event, String> {
+
         /**
          * The PatternLayout from which the value is generated
          */
@@ -245,67 +179,30 @@ public abstract class AbstractJsonPatternParser<Event> {
          * ThreadLocal reusable StringBuilder instances
          */
         private static final ThreadLocal<StringBuilder> STRING_BUILDERS = ThreadLocal.withInitial(StringBuilder::new);
-        
+
         /**
          * StringBuilder whose length after use exceeds the maxRecylableSize will be
          * discarded instead of recycled.
          */
         private static final int MAX_RECYCLABLE_SIZE = 1024;
-        
-        
+
         LayoutValueGetter(final PatternLayoutAdapter<Event> layout) {
             this.layout = layout;
         }
 
         @Override
         public String getValue(final Event event) {
-            StringBuilder strBuilder = STRING_BUILDERS.get();
-            try {
-                layout.writeTo(strBuilder, event);
-                return strBuilder.toString();
-                
-            } finally {
-                if (strBuilder.length() <= MAX_RECYCLABLE_SIZE) {
-                    strBuilder.setLength(0);
-                } else {
-                    STRING_BUILDERS.remove();
-                }
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
 
-    /**
-     * Parse a JSON pattern and produce the corresponding {@link NodeWriter}.
-     * Returns <em>null</em> if the pattern is invalid, null or empty. An error status is
-     * logged when the pattern is invalid and parsing failed.
-     * 
-     * @param pattern the JSON pattern to parse
-     * @return a {@link NodeWriter} configured according to the pattern
-     * @throws JsonPatternException denotes an invalid pattern
-     */
     public NodeWriter<Event> parse(String pattern) throws JsonPatternException {
-        if (StringUtils.isEmpty(pattern)) {
-            return null;
-        }
-
-        final ObjectNode node;
-        try {
-            node = JsonReadingUtils.readFullyAsObjectNode(objectMapper, pattern);
-        } catch (StreamReadException e) {
-            throw new JsonPatternException("pattern is not a valid JSON object", e);
-        }
-
-        NodeWriter<Event> nodeWriter = new RootWriter<>(parseObject(JsonPointer.compile("/"), node));
-        if (omitEmptyFields) {
-            nodeWriter = new OmitEmptyFieldWriter<>(nodeWriter);
-        }
-        return nodeWriter;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * Parse a {@link JsonNode} and produce the corresponding {@link NodeWriter}.
-     * 
+     *
      * @param node the {@link JsonNode} to parse.
      * @return a {@link NodeWriter} corresponding to the given JSON node
      * @throws JsonPatternException denotes an invalid pattern
@@ -326,56 +223,47 @@ public abstract class AbstractJsonPatternParser<Event> {
         if (node.isObject()) {
             return parseObject(location, (ObjectNode) node);
         }
-
         // Anything else, we will be just writing as is (nulls, numbers, booleans and whatnot)
         return new ValueWriter<>(g -> node);
     }
-    
-    
+
     /**
      * Parse a JSON array.
-     * 
+     *
      * @param node the {@link ArrayNode} to parse
      * @return a {@link ArrayWriter}
      * @throws JsonPatternException denotes an invalid pattern
      */
     private ArrayWriter<Event> parseArray(JsonPointer location, ArrayNode node) throws JsonPatternException {
         List<NodeWriter<Event>> children = new ArrayList<>();
-        
         int index = 0;
         for (JsonNode item : node) {
             children.add(parseNode(appendPath(location, Integer.toString(index++)), item));
         }
-
         return new ArrayWriter<>(children);
     }
-    
-    
+
     /**
      * Parse an JSON object node
-     * 
+     *
      * @param node the {@link ObjectNode} to parse
      * @return a {@link ObjectWriter}
      * @throws JsonPatternException denotes an invalid pattern
      */
     private ObjectWriter<Event> parseObject(JsonPointer location, ObjectNode node) throws JsonPatternException {
         ObjectWriter<Event> writer = new ObjectWriter<>();
-
         for (Map.Entry<String, JsonNode> property : node.properties()) {
             String propertyName = property.getKey();
             JsonNode propertyValue = property.getValue();
-
             NodeWriter<Event> fieldWriter = parseNode(appendPath(location, propertyName), propertyValue);
             writer.addField(propertyName, fieldWriter);
         }
-        
         return writer;
     }
-    
-    
+
     /**
      * Append a path to an existing {@link JsonPointer}
-     * 
+     *
      * @param ptr the pointer to add the path
      * @param path the path to add
      * @return a new {@link JsonPointer}
@@ -383,50 +271,46 @@ public abstract class AbstractJsonPatternParser<Event> {
     private static JsonPointer appendPath(JsonPointer ptr, String path) {
         return ptr.append(JsonPointer.compile("/" + path));
     }
-    
-    
+
     //
     // -- NodeWriters -----------------------------------------------------------------------------
     //
-    
     protected static class ObjectWriter<Event> implements NodeWriter<Event> {
+
         private final List<Field<Event>> fields = new ArrayList<>();
-        
+
         public void addField(String fieldName, NodeWriter<Event> fieldValue) {
-            this.fields.add(new Field<>(fieldName, fieldValue));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public void write(JsonGenerator generator, Event event) {
-            generator.writeStartObject();
-            writeFields(generator, event);
-            generator.writeEndObject();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         protected void writeFields(JsonGenerator generator, Event event) {
-            for (Field<Event> field: this.fields) {
-                field.write(generator, event);
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         private static class Field<E> {
+
             private final String name;
+
             private final NodeWriter<E> writer;
-            
+
             Field(String name, NodeWriter<E> writer) {
                 this.name = name;
                 this.writer = writer;
             }
-            
+
             public void write(JsonGenerator generator, E event) {
-                generator.writeName(name);
-                writer.write(generator, event);
+                throw new UnsupportedOperationException("STUB: not implemented");
             }
         }
     }
-    
-    
+
     protected static class ArrayWriter<Event> implements NodeWriter<Event> {
+
         private final List<NodeWriter<Event>> items;
 
         ArrayWriter(final List<NodeWriter<Event>> items) {
@@ -434,16 +318,12 @@ public abstract class AbstractJsonPatternParser<Event> {
         }
 
         public void write(JsonGenerator generator, Event event) {
-            generator.writeStartArray();
-            for (NodeWriter<Event> item : items) {
-                item.write(generator, event);
-            }
-            generator.writeEndArray();
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
-    
+
     protected static class ValueWriter<Event> implements NodeWriter<Event> {
+
         private final ValueGetter<Event, ?> getter;
 
         ValueWriter(final ValueGetter<Event, ?> getter) {
@@ -451,9 +331,9 @@ public abstract class AbstractJsonPatternParser<Event> {
         }
 
         public void write(JsonGenerator generator, Event event) {
-            generator.writePOJO(getValue(event));
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         private Object getValue(Event event) {
             try {
                 return this.getter.getValue(event);
@@ -462,102 +342,80 @@ public abstract class AbstractJsonPatternParser<Event> {
             }
         }
     }
-    
-    
+
     private static class RootWriter<Event> implements NodeWriter<Event> {
+
         private final ObjectWriter<Event> delegate;
-        
+
         RootWriter(ObjectWriter<Event> delegate) {
             this.delegate = Objects.requireNonNull(delegate);
         }
-        
+
         @Override
         public void write(JsonGenerator generator, Event event) {
-            delegate.writeFields(generator, event);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
-    
+
     private static class OmitEmptyFieldWriter<Event> implements NodeWriter<Event> {
+
         private static final ThreadLocal<ReusableFilteringGenerator> filteringGenerators = ThreadLocal.withInitial(ReusableFilteringGenerator::new);
+
         private final NodeWriter<Event> delegate;
 
         OmitEmptyFieldWriter(NodeWriter<Event> delegate) {
             this.delegate = Objects.requireNonNull(delegate);
         }
-        
+
         @Override
         public void write(JsonGenerator generator, Event event) {
-            ReusableFilteringGenerator filteringGenerator = filteringGenerators.get();
-            try {
-                filteringGenerator.connect(generator);
-                delegate.write(filteringGenerator, event);
-                
-            } catch (RuntimeException e) {
-                filteringGenerators.remove();
-                throw e;
-                
-            } finally {
-                filteringGenerator.disconnect();
-            }
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
-    
+
     private static class ReusableFilteringGenerator extends FilteringGeneratorDelegate {
+
         ReusableFilteringGenerator() {
-            super(null, NullExcludingTokenFilter.INSTANCE, Inclusion.INCLUDE_ALL_AND_PATH, true /* multiple matches */);
+            super(null, NullExcludingTokenFilter.INSTANCE, Inclusion.INCLUDE_ALL_AND_PATH, true);
         }
-        
+
         public void connect(JsonGenerator generator) {
-            this.delegate = generator;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         public void disconnect() {
-            this.delegate = null;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
-    
+
     private static class NullExcludingTokenFilter extends TokenFilter {
+
         private static final NullExcludingTokenFilter INSTANCE = new NullExcludingTokenFilter();
 
         @Override
         public boolean includeNull() {
-            return false;
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
-        
+
         @Override
         public boolean includeString(String value) {
-            return !StringUtils.isEmpty(value);
+            throw new UnsupportedOperationException("STUB: not implemented");
         }
     }
-    
-    
+
     //
     // -- Public API ------------------------------------------------------------------------------
     //
-    
-    /**
-     * When {@code true}, fields whose values are considered empty will be omitted from JSON output.
-     * 
-     * @return {@code true} if fields with empty values are omitted from JSON output
-     */
     public boolean isOmitEmptyFields() {
-        return omitEmptyFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When {@code true}, fields whose values are considered empty will be omitted from JSON output.
-     * 
-     * @param omitEmptyFields whether fields with empty value should be omitted or not
-     */
     public void setOmitEmptyFields(boolean omitEmptyFields) {
-        this.omitEmptyFields = omitEmptyFields;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-    
-    
+
     public static class JsonPatternException extends Exception {
+
         public JsonPatternException(String message, Throwable cause) {
             super(message, cause);
         }

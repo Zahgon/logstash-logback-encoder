@@ -22,7 +22,6 @@ import net.logstash.logback.composite.JsonProviders;
 import net.logstash.logback.composite.accessevent.HeaderFilter;
 import net.logstash.logback.composite.accessevent.IncludeExcludeHeaderFilter;
 import net.logstash.logback.fieldnames.LogstashAccessFieldNames;
-
 import ch.qos.logback.access.common.spi.IAccessEvent;
 import ch.qos.logback.core.joran.spi.DefaultClass;
 
@@ -30,113 +29,110 @@ public class LogstashAccessLayout extends AccessEventCompositeJsonLayout {
 
     @Override
     protected AbstractCompositeJsonFormatter<IAccessEvent> createFormatter() {
-        return new LogstashAccessFormatter(this);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected LogstashAccessFormatter getFormatter() {
-        return (LogstashAccessFormatter) super.getFormatter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void addProvider(JsonProvider<IAccessEvent> provider) {
-        getFormatter().addProvider(provider);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public LogstashAccessFieldNames getFieldNames() {
-        return getFormatter().getFieldNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setFieldNames(LogstashAccessFieldNames fieldNames) {
-        getFormatter().setFieldNames(fieldNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimeZone() {
-        return getFormatter().getTimeZone();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setTimeZone(String timeZoneId) {
-        getFormatter().setTimeZone(timeZoneId);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getTimestampPattern() {
-        return getFormatter().getTimestampPattern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setTimestampPattern(String pattern) {
-        getFormatter().setTimestampPattern(pattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setCustomFields(String customFields) {
-        getFormatter().setCustomFieldsFromString(customFields);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getCustomFields() {
-        return getFormatter().getCustomFieldsAsString();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean getLowerCaseHeaderNames() {
-        return getFormatter().getLowerCaseHeaderNames();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    /**
-     * When {@code true}, names of headers will be written to JSON output in lower case.
-     *
-     * @param lowerCaseHeaderNames When true, names of headers will be written to JSON
-     *                             output in lower case.
-     */
     public void setLowerCaseHeaderNames(boolean lowerCaseHeaderNames) {
-        getFormatter().setLowerCaseHeaderNames(lowerCaseHeaderNames);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderFilter getRequestHeaderFilter() {
-        return getFormatter().getRequestHeaderFilter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DefaultClass(IncludeExcludeHeaderFilter.class)
     public void setRequestHeaderFilter(HeaderFilter filter) {
-        getFormatter().setRequestHeaderFilter(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public HeaderFilter getResponseHeaderFilter() {
-        return getFormatter().getResponseHeaderFilter();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @DefaultClass(IncludeExcludeHeaderFilter.class)
     public void setResponseHeaderFilter(HeaderFilter filter) {
-        getFormatter().setResponseHeaderFilter(filter);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getMessagePattern() {
-        return getFormatter().getMessagePattern();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setMessagePattern(String messagePattern) {
-        getFormatter().setMessagePattern(messagePattern);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isIncludeContext() {
-        return getFormatter().isIncludeContext();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public void setIncludeContext(boolean includeContext) {
-        getFormatter().setIncludeContext(includeContext);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getVersion() {
-        return getFormatter().getVersion();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setVersion(String version) {
-        getFormatter().setVersion(version);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public boolean isWriteVersionAsInteger() {
-        return getFormatter().isWriteVersionAsInteger();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
+
     public void setWriteVersionAsInteger(boolean writeVersionAsInteger) {
-        getFormatter().setWriteVersionAsInteger(writeVersionAsInteger);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public void setProviders(JsonProviders<IAccessEvent> jsonProviders) {
-        throw new IllegalArgumentException("Using the <providers> configuration property is not allowed. Use <provider> instead to register additional " + JsonProvider.class.getSimpleName() + ".");
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

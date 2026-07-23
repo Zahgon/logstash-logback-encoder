@@ -16,11 +16,9 @@
 package net.logstash.logback.marker;
 
 import java.util.Objects;
-
 import net.logstash.logback.argument.StructuredArgument;
 import net.logstash.logback.composite.loggingevent.ArgumentsJsonProvider;
 import net.logstash.logback.composite.loggingevent.LogstashMarkersJsonProvider;
-
 import org.slf4j.Marker;
 import tools.jackson.core.JsonGenerator;
 
@@ -60,35 +58,21 @@ public class RawJsonAppendingMarker extends SingleFieldAppendingMarker {
 
     @Override
     protected void writeFieldValue(JsonGenerator generator) {
-        generator.writeRawValue(rawJson);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected Object getFieldValue() {
-        return rawJson;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (!super.equals(obj)) {
-            return false;
-        }
-        if (!(obj instanceof RawJsonAppendingMarker other)) {
-            return false;
-        }
-
-        return Objects.equals(this.rawJson, other.rawJson);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        result = prime * result + super.hashCode();
-        result = prime * result + this.rawJson.hashCode();
-        return result;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

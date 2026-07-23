@@ -17,7 +17,6 @@ package net.logstash.logback.composite.loggingevent;
 
 import net.logstash.logback.composite.AbstractCompositeJsonFormatter;
 import net.logstash.logback.composite.JsonProviders;
-
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.joran.spi.DefaultClass;
 import ch.qos.logback.core.spi.ContextAware;
@@ -31,7 +30,7 @@ public class LoggingEventCompositeJsonFormatter extends AbstractCompositeJsonFor
         super(declaredOrigin);
         setProviders(new LoggingEventJsonProviders());
     }
-    
+
     /*
      * Overridden to set the DefaultClass so that the classname is not
      * needed in xml configuration.
@@ -39,6 +38,6 @@ public class LoggingEventCompositeJsonFormatter extends AbstractCompositeJsonFor
     @Override
     @DefaultClass(LoggingEventJsonProviders.class)
     public void setProviders(JsonProviders<ILoggingEvent> jsonProviders) {
-        super.setProviders(jsonProviders);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
